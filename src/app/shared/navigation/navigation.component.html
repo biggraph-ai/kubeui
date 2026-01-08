@@ -1,0 +1,57 @@
+<mat-sidenav-container class="sidenav-container" autosize>
+  <mat-sidenav #sidenav class="sidenav-lists" mode="side" opened="true" (mouseenter)="mouseenter()" (mouseleave)="mouseleave()" autosize>
+    <ng-material-multilevel-menu [items]='appitems' [configuration]='config'>
+      <ng-template #listTemplate let-item="item" let-configuration="configuration">
+        @if (item.hide!==false) {
+          <div class="app-menu-item" [ngClass]="item.class" style="align-items: center;" >
+            <div class="title-and-image" [matTooltip]="item.tooltip" matTooltipClass="nav-tooltip" matTooltipPosition="right">
+              <div class="icon-container">
+                @if (item?.faIcon) {
+                  <span [ngClass]="getClass(item)" class="icon"></span>
+                }
+                @if (item?.customIcon) {
+                  <img [src]="item?.customIcon" class="custom-icon" alt='custom-icon'/>
+                }
+              </div>
+              <div class="label-container">
+                <span class="label">{{item.label}}</span>
+              </div>
+            </div>
+            <div class="d-flex">
+              @if (item.hasChilden) {
+                <div class="icon-arrow-container">
+                  @if (!configuration.rtlLayout) {
+                    <mat-icon [@ExpandedLTR]="item.expanded ? 'yes' : 'no'">
+                      keyboard_arrow_down
+                    </mat-icon>
+                  }
+                </div>
+              }
+            </div>
+            @if (item.showFavourite) {
+              <div>
+                @if (!item.isFavourite) {
+                  <span class="bi bi-star" [ngClass]="{'no-pointer' : item.disabled}" style="margin-right: 5px;" ></span>
+                }
+                @if (item.isFavourite) {
+                  <span class="bi bi-star-fill" [ngClass]="{'no-pointer' : item.disabled}" style="margin-right: 5px;" ></span>
+                }
+              </div>
+            }
+          </div>
+        }
+      </ng-template>
+    </ng-material-multilevel-menu>
+    <div class="d-none d-xl-block menu-toggle-wrapper">
+      <div class="menu-toggle" (click)="closeNavmenu()">
+        @if (isExpanded || isShowing) {
+          <div class="item" >
+            <div class="icon-container">
+              <i class="bi bi-arrow-left-short icon"></i>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  </mat-sidenav>
+</mat-sidenav-container>

@@ -1,0 +1,304 @@
+.container-fluid {
+  position: relative;
+  height: 100vh;
+}
+
+.logo-gainwell {
+  height: 100px;
+  float: right;
+}
+
+.login-form {
+  font-size: 20px;
+  padding-top: 3rem;
+  width: 50%;
+}
+
+.login-input {
+  background: none;
+  border: none;
+  border-bottom: 1px solid #434a52;
+  border-radius: 0;
+  box-shadow: none;
+  outline: none;
+  color: inherit;
+  width: 100%;
+  height: 40px;
+}
+
+.login-button {
+  font: normal normal bold 16px Arial, sans-serif;
+  background-color: #2b3a44;
+  color: #01eeae;
+  cursor: pointer;
+  padding-top: 10px;
+  padding-bottom: 10px;
+  padding-right: 30px;
+  padding-left: 30px;
+  height: 40px;
+}
+
+.login-button:hover {
+  background-color: #00eeae;
+  color: #2b3a44;
+  cursor: pointer;
+}
+
+.vertical-align {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  flex-direction: column;
+  height: 100%;
+}
+
+.margin-input {
+  margin-bottom: 3rem;
+  text-align: left;
+
+  label {
+    padding-bottom: 1rem;
+    color: #2b3a44;
+    font: normal normal bold 18px Arial, sans-serif;
+  }
+}
+
+h2 {
+  font-weight: 500;
+  color: #2B3A44;
+}
+
+.login {
+  align-items: center;
+  justify-content: center;
+  h1 {
+    font-size: 1.70rem;
+    margin-bottom: 5px;
+    border-left: 1px solid #8e99a8;
+    text-align: left;
+    padding-left: 1.5rem;
+    width: 18rem;
+
+    @media screen and (min-width: 1200px) {
+      width: 20rem;
+    }
+  }
+}
+
+.phone {
+  .overlay {
+    top: 15%;
+    max-width: 462px;
+  }
+
+  .login-bg-img{
+    height: 30vh;
+    object-fit: cover;
+  }
+}
+
+.image-border {
+  height: 10px;
+  background: linear-gradient(90deg, #2b3a44, 50%, #01eeae);
+}
+
+.overlay-help {
+  bottom: 3rem;
+}
+
+.logo-container{
+  min-height: 96px;
+  height: 180px;
+}
+
+.logo-image {
+  object-fit: contain;
+  max-width: 280px;
+  max-height: 180px;
+}
+
+.logo-sm {
+  height: 36px;
+  max-width: 128px;
+}
+
+.logo-md {
+  max-width: 160px;
+}
+
+.logo-lg {
+  height: 144px;
+  max-width: 232px;
+}
+
+.logo-xl {
+  height: 180px;
+  max-width: 272px;
+}
+
+@media screen and (max-width: 390px) and (orientation: portrait) {
+  .main-container{
+    margin-right: 0 !important;
+    padding: 1rem 0.15rem;
+  }
+
+  .overlay-help{
+    bottom: 10%;
+    width: 22rem;
+  }
+  @media (max-width: 360px) {
+    .overlay-help {
+      bottom: 10%;
+      width: 20rem;
+    }
+  }
+
+  .logo-container {
+    height: 96px;
+  }
+
+  .logo-image {
+    height: 96px;
+    width: 120px;
+  }
+
+}
+
+@media screen and (max-width: 844px) and (orientation: landscape) {
+  .phone {
+    .overlay {
+      top: 10%;
+    }
+
+    .overlay-help{
+      bottom: 8%;
+      margin: 10rem 0 3rem 0;
+      position: relative !important;
+    }
+
+    .login-bg-img{
+      height: 50vh;
+      object-fit: cover;
+    }
+
+
+    .login-button-container{
+      margin: 0 !important;
+    }
+  }
+
+  .logo-image {
+    height: 96px;
+    width: 120px;
+  }
+
+}
+
+@media screen and (max-height: 361px) and (orientation: landscape) {
+  .phone {
+    .overlay {
+      top: 10%;
+    }
+
+    .overlay-help{
+      bottom: 8%;
+      position: relative !important;
+    }
+  }
+}
+
+@media screen and (min-width: 743.98px) and (max-width: 1200px) and (orientation: portrait) {
+  .overlay-help{
+    bottom: 30% !important;
+    width: 29rem !important;
+  }
+
+  .logo-container {
+    height: 96px;
+  }
+
+  .logo-image {
+    height: 96px;
+    width: 120px;
+  }
+}
+
+@media screen and (min-width: 743.98px) and (max-width: 1200px) and (orientation: landscape) {
+  .overlay-help{
+    bottom: 10% !important;
+    width: 29rem !important;
+  }
+  .logo-image {
+    height: 96px;
+    width: 112px;
+  }
+
+  .logo-container {
+    height: 96px;
+  }
+}
+
+@media screen and (-webkit-min-device-pixel-ratio: 1.25) and (-webkit-max-device-pixel-ratio: 3) and (orientation: landscape) {
+  .overlay-help {
+    bottom: 0.5rem;
+    width: 46rem;
+    .card-body {
+      h5 {
+        font-size: 16px;
+      }
+
+      p {
+        font-size: 12px;
+      }
+    }
+  }
+}
+
+.border-image{
+  background-image: url("../../assets/images/login-bg-2.png");
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+.alert-container {
+  position: fixed;
+  padding: 3rem 8rem;
+  z-index: 1;
+
+  @media screen and (max-width: 1200px) {
+    padding: 1rem 1rem !important;
+  }
+
+  @media screen and (max-height: 361px) and (orientation: landscape){
+    padding: 0.5rem 1rem !important;
+  }
+}
+
+:host ::ng-deep .alert-md-local {
+  background-color: #0062FF;
+  border-color: #0062FF;
+  color: #fff;
+  font-size: 1rem;
+  padding-left: 2rem;
+
+  p {
+    margin: 0;
+    padding: 0;
+    text-wrap: pretty;
+  }
+}
+
+.right-brand-image{
+  background-image: url("../../assets/images/MomM_Girl_Yard3.jpg");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position-x: 1.50rem;
+}
+
+.login-form-container{
+  min-height: 20rem;
+  @media screen and (max-width: 1190px) and (orientation: landscape) {
+      min-height: 12rem;
+  }
+}

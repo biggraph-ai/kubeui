@@ -1,0 +1,25 @@
+[
+  {
+    "type": "summary",
+    "content": [
+      "<h1>Overview</h1>",
+      "The provider inquiry harness interface can be used to verify and validate the product configurations done for masking of data fields and data filtration.",
+      "<div class='snapshot'> <img alt='Interface of the provider inquiry harness used for data validation and masking verification' src='/assets/support/images/provider-harness.jpg' /> </div>"
+    ]
+  },
+  {
+    "type": "summary",
+    "content": [
+      "To validate a provider, you can input the provider ID in the input field and then click on the submit button.",
+      "<div class='snapshot'> <img alt='Input field for entering provider ID in the provider inquiry harness' src='/assets/support/images/provider-harness-input.jpg' /> </div>"
+    ]
+  },
+  {
+    "type": "summary",
+    "content": [
+      "Once you click on submit, the provider details are then loaded for the given provider ID. You can use the collapsible to expand specific provider details and verify the product configurations.",
+      "<div class='snapshot'> <img alt='Loaded provider details for a given provider ID with collapsible sections for further details' src='/assets/support/images/provider-harness-data.jpg' /> </div>",
+      "<div class='snapshot'> <img alt='Expanded provider details with additional information after using the collapsible section' src='/assets/support/images/provider-harness-data-expanded.jpg' /> </div>"
+    ]
+  }
+]

@@ -1,0 +1,46 @@
+.dashboard-card-content {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  flex-grow: 1;
+  cursor: pointer;
+
+  .stat-value {
+    font-size: 4.5rem;
+
+    @media screen and (max-width: 1300px) {
+      font-size: 4rem;
+    }
+
+    @media screen and (max-width: 1300px) {
+      font-size: 3.75rem;
+    }
+  }
+
+}
+
+
+
+.sub-text {
+  position: absolute;
+  bottom: 1rem;
+  right: 1rem;
+  color: #0062FF;
+
+  .color-red {
+    color: greenyellow;
+    &::before {
+      content: '+';
+    }
+  }
+
+  .color-red {
+    color: red;
+    &::before {
+      content: '-';
+    }
+  }
+}

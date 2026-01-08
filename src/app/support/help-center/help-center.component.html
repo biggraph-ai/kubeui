@@ -1,0 +1,118 @@
+<div class="content">
+  <div class="help-desk container-fluid">
+    <div class="d-flex">
+      <a class="back-button me-3" role="button" aria-label="go back to home" title="Back to home"
+        (click)="onBackClick()"><i class="bi bi-arrow-left fs-2" tabindex="0" aria-label="Back to home"></i></a>
+        <h1 class="page-title">Help Center</h1>
+      </div>
+      <p class="font-size--14">
+        Everything you need to know about the Gainwell Connect Integration Platform
+      </p>
+      <hr class="mt-1 mb-1" />
+      <div class="help-container">
+        <div class="row">
+          <div class="col-md-12 d-flex flex-lg-row flex-sm-column flex-column">
+            <div class="col-lg-2 col-sm-12 d-flex flex-lg-column flex-sm-row" role="tablist">
+              @for (option of helpMenuList; track option; let i = $index) {
+                <div class="tab-set help-tab-border w-100" [ngClass]="{ active: activeTab.order == i }" role="tab" id="tab_{{option.code}}"
+                  [attr.aria-controls]="option.code" (click)="onSelectTab(i)" (keyup.enter)="onSelectTab(i)"
+                  (keyup.arrowup)="i > 0 ? onSelectTab(i - 1): onSelectTab(0)"
+                  (keyup.arrowdown)="i >= helpMenuList.length ? onSelectTab(i + 1): onSelectTab(helpMenuList.length)"
+                  (keyup.space)="onSelectTab(i)" tabindex="0"
+                  [attr.aria-selected]="activeTab.order == i ? 'true' : 'false'">
+                  <span class="tab-set-title font-size--14" role="presentation">{{
+                  option.label }}</span>
+                </div>
+              }
+              @if (!isMobile) {
+                <div class="flex-push-bottom">
+                  <img src="/assets/icons/contact-us-icon.svg" alt="" />
+                  <p class="font-weight--600 my-4">Contact Us</p>
+                  <p class="font-size--14">
+                    Didn’t find the answer to your question? Reach out to us and we
+                    will do our best to assist you.
+                  </p>
+                  <div class="contact-us-email d-flex justify-content-center p-2 my-3">
+                    <i class="bi bi-envelope-fill mx-2"></i>
+                    <span class="font-size--14 text-break">
+                      support&#64;gainwelltechnologies.com
+                    </span>
+                  </div>
+                </div>
+              }
+            </div>
+            <div class="offset-lg-1 col-sm-12 col-lg-9 mt-2 mt-md-0 mt-lg-0" role="tabpanel" [attr.id]="activeTab.code"
+              [attr.aria-labelledby]="activeTab.label" tabindex="0">
+              <div class="d-flex justify-content-between">
+                <div class="help-breadcrumbs">
+                  <span class="tab-body-title font-size--22 ms-2" role="heading" aria-level="1">{{ activeTab.label }}</span>
+                  @if (breadcrumbs && breadcrumbs.length) {
+                    <span class="font-size--22">
+                      @for (crumb of breadcrumbs; track crumb) {
+                        > <span class="text-muted"> {{crumb?.label}} </span>
+                      }
+                    </span>
+                  }
+                </div>
+                @if (showBackButton) {
+                  <a class="back-button me-3 text-decoration-none d-flex align-items-center" role="button"
+                    aria-label="go back to dashboard guides" id="backButton" (click)="breadCrumbNavigation()"><i
+                  class="bi bi-arrow-left fs-3" tabindex="0"></i> <span class="font-size--18"> Back
+                </span></a>
+              }
+            </div>
+
+            <div class="answer-container mt-3 pe-1">
+              <div class='col-md-12'>
+                @switch (activeTab.code) {
+                  @case ('dashboard_guides') {
+                    <div>
+                      <app-dashboard-guides (hasChildren)="onHasChildren($event)" (updateBreadcrumbs)="onUpdateBreadcrumb($event)" #dashboardGuide></app-dashboard-guides>
+                    </div>
+                  }
+                  @case ('generic_faq') {
+                    <div>
+                      <app-faq-section [faqs]="[]"></app-faq-section>
+                    </div>
+                  }
+                  @case ('getting_started') {
+                    <div>
+                      <div class="mx-2">
+                        <p class="font-size--16">
+                          The GainwellConnect™ Integration Platform is a comprehensive solution designed to streamline and
+                          enhance various aspects of provider and member management,
+                          application performance monitoring, and platform monitoring.This documentation provides an
+                          overview of the application's features,
+                          deployment locations, and a detailed breakdown of its modules and functionalities.
+                        </p>
+                        <div class="img-container d-flex justify-content-center flex-column align-items-center">
+                          <div class="snapshot">
+                            <img src="/assets/support/images/login-1.png"
+                              alt="GainwellConnect Integration Platform login page">
+                              <div class="snap-desc text-center">
+                                <p class="text-muted"> Image 1. GainwellConnect Integration Platform login page.</p>
+                              </div>
+                            </div>
+                            <div class="snapshot">
+                              <img src="/assets/support/images/home-1.png"
+                                alt="Dashboard page after successful login.">
+                                <div class="snap-desc text-center">
+                                  <p class="text-muted"> Image 2. Dashboard page after successful login.</p>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      }
+                      @default {
+                        <div></div>
+                      }
+                    }
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>

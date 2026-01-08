@@ -1,0 +1,346 @@
+<div class="grid-container p-0 px-lg-3">
+  <div class="page__title__container">
+    <div class="d-flex align-items-center">
+      <button class="back-button btn btn-link" aria-label="go back to home" title="Back to home"
+        (click)="onBackClick()"><i class="bi bi-arrow-left fs-3"></i></button>
+        <h1 class="page__title ms-3"> {{this.pageTitle}} </h1>
+      </div>
+      <div class="page_title__actions">
+        <app-dashboard-filters (onFilterSelect)="onApplyDashboardFilter($event)"
+        [defaultTimeFrame]="'Last 1 Day'"></app-dashboard-filters>
+      </div>
+    </div>
+    <div class="bg-white d-flex flex-lg-row flex-md-row flex-column m-2 p-3 border dashboard__global__filter justify-content-flexstart align-items-center">
+      <div class="col-sm-12 col-md-4 col-lg-2">
+        <div class="form-row">
+          <div class="form-group col-lg-10 col-sm-12 col-md-10">
+            <label for="businessFlowsGlobal">{{ 'select:businessFlows' | dashboardLabel: dashboardId() }}</label>
+            <ng-select [items]="businessFlows" [searchable]="false" [clearable]="false" bindValue="id" bindLabel="name"
+              labelForId="businessFlowsGlobal" placeholder="Select {{ 'select:siTransactionKey' | dashboardLabel: dashboardId() }}" (change)="onChangeBusinessFlow($event)" id="globalBusinessFlow"
+            [(ngModel)]="selectedBusinessFlow"></ng-select>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-3 col-sm-12">
+        <div class="form-row">
+          <div class="form-group col-lg-10 col-sm-12 col-md-10">
+            <label for="siTransactionKeyGlobal">{{ 'select:siTransactionKeys' | dashboardLabel: dashboardId() }}</label>
+            <ng-select [items]="(transactionKey$ | async) ?? []" [clearable]="true" (change)="onTransactionKeyChange($event)"
+              bindLabel="siTransactionKey" placeholder=" Select {{ 'select:siTransactionKeys' | dashboardLabel: dashboardId() }}" bindValue="siTransactionKey"
+              [searchable]="true" labelForId="siTransactionKeyGlobal" [(ngModel)]="selectedTransaction" id="siTransactionKeyGlobal"
+              #transactionSelect>
+              <ng-template ng-option-tmp let-item='item'>
+                <div class="d-inline-flex flex-column">
+                  {{item.siTransactionKey}}
+                  <div class="d-flex flex-row">
+                    <div class='badge bg-light border border-1 border-secondary text-body-secondary me-2'> {{item.businessFlow}} </div>
+                    <span class='badge bg-light border border-1 border-secondary text-body-secondary'> {{item.createdTs}} </span>
+                  </div>
+                </div>
+
+              </ng-template>
+            </ng-select>
+          </div>
+        </div>
+      </div>
+      <div class='ms-auto'>
+        <button type="button" class="reset__button mx-2" (click)="clearGlobalFilter()" id='clearFilterGlobal'> <i
+        class="fa-solid fa-filter-circle-xmark"></i> {{ 'button:clearFilters' | dashboardLabel: dashboardId() }} </button>
+      </div>
+    </div>
+    @if (showNoData) {
+      <div class="d-flex justify-content-center align-items-center my-5">
+        <img src="/assets/images/no-records-mag.png" alt="no records" class="no__records" />
+        <span class="font-weight--bold font-size--24">{{ 'message:noRecords' | dashboardLabel: dashboardId() }}</span>
+      </div>
+    }
+    @if (!showNoData) {
+      @for (widgetGroup of topSummaryAndCharts; track widgetGroup.id;) {
+        <div class="m-3">
+          @if (widgetGroup.widgetGroupType == widgetType.Card) {
+            <div class="group-title ms-1 my-1">
+              <h2 class="font-size--22 font-weight--600">
+                {{widgetGroup.title}}
+              </h2>
+            </div>
+            <div class='widget-container widget__stats my-3'>
+              @for (widget of widgetGroup.widgets; track widget.id) {
+                <div class='card-width'>
+                  @if (widget.type == widgetType.Card) {
+                    <app-stat-card-widget [label]="widget.title"
+                      [color]="getStatColor(widget) || ''">{{widget.data}} {{(widget.valueType == widgetValueType.Percent ? '%' :
+                    '')}}</app-stat-card-widget>
+                  }
+                </div>
+              }
+            </div>
+          }
+          @if (requestDetails && widgetGroup.id === currentModule +'Requests') {
+            <accordion [isAnimated]="true" aria-busy='true' id='{{currentModule}}Requests'>
+              <accordion-group panelClass="panel-class">
+                <div class="justify-content-between d-flex w-100 shadow-none" accordion-heading aria-busy="true">
+                  <div class="pull-left float-left">
+                    <a class="btn btn-link btn-block justify-content-between d-flex w-100 shadow-none panel-title" role="button"
+                      accordion-heading>
+                      <div class="pull-left float-left">
+                        <h2 class="font-size--20 font-weight--600">
+                          {{this.requestDetails.title}}
+                        </h2>
+                      </div>
+                    </a>
+                  </div>
+                  <span class="float-right pull-right" style="margin-top: 8px">
+                    <i class="bi bi-chevron-down"></i>
+                    <i class="bi bi-chevron-up"></i>
+                  </span>
+                </div>
+                @if (widgetGroup.widgetGroupType == widgetType.Doughnut) {
+                  <div class='widget-container widget__charts'>
+                    @for (widget of widgetGroup.widgets || []; track widget.id) {
+                      <div class='card-width'>
+                        @if (widget.type == widgetType.Doughnut) {
+                          <app-doughnut-chart-widget [title]="widget.title"
+                            [refColumnName]="widget.colRef" (onChartClick)="onChartClick($event, widget.colRef, 'REQ')"
+                          [values]="widget.data"></app-doughnut-chart-widget>
+                        }
+                      </div>
+                    }
+                  </div>
+                }
+                <div class='widget-container widget__table my-3'>
+                  <div class='card-width'>
+                    <div class="bg-white d-flex flex-lg-row flex-md-row flex-column m-2 p-3 border dashboard__global__filter justify-content-flexstart align-items-center">
+                      <div class="col-lg-3 col-md-3 col-sm-12">
+                        <div class="form-row">
+                          <div class="form-group col-lg-10 col-sm-12 col-md-10">
+                            <label for="siTransactionKeyReq">{{ 'select:siTransactionKeys' | dashboardLabel: dashboardId() }}</label>
+                            <ng-select [items]="(transactionKey$ | async) ?? []" [clearable]="true" (change)="onSectionFilterChange($event,'si_txn_key','req')" [(ngModel)]='sectionFilter["req"].si_txn_key'
+                              bindValue="siTransactionKey" bindLabel="siTransactionKey" [placeholder]="'placeholder:siTxnKey' | dashboardLabel: dashboardId()" [disabled]="disableSectionFilter"
+                              [searchable]="true" labelForId="siTransactionKeyReq"
+                            #transactionSelect id="siTransactionKeyReq"></ng-select>
+                          </div>
+                        </div>
+                      </div>
+                      <div class='ms-auto'>
+                        <button type="button" class="reset__button mx-2" (click)="clearFilter('req')"  id="clearFilterReq"> <i
+                        class="fa-solid fa-filter-circle-xmark"></i> {{ 'button:clearFilters' | dashboardLabel: dashboardId() }} </button>
+                      </div>
+                    </div>
+                    <app-table-widget [dataSource]="requestDetails.data" [title]="requestDetails.title"
+                      [tableSettings]="requestTableSettings.columns" [id]="'reqDetails'"
+                      [paginationOptions]="requestTableSettings.paginationOptions" (onPageChange)="onPaginationAction($event, 'REQ')"
+                      (onPageSizeChange)="onPaginationAction($event, 'REQ')">
+                    </app-table-widget>
+                  </div>
+                </div>
+              </accordion-group>
+            </accordion>
+          }
+          @if (responseDetails && widgetGroup.id === currentModule +'Responses') {
+            <accordion [isAnimated]="true" aria-busy='true' id='{{currentModule}}Responses'>
+              <accordion-group panelClass="panel-class">
+                <div class="justify-content-between d-flex w-100 shadow-none" accordion-heading aria-busy="true">
+                  <div class="pull-left float-left">
+                    <a class="btn btn-link btn-block justify-content-between d-flex w-100 shadow-none panel-title"
+                      accordion-heading role="button">
+                      <div class="pull-left float-left">
+                        <h2 class="font-size--20 font-weight--600">
+                          {{this.responseDetails.title}}
+                        </h2>
+                      </div>
+                    </a>
+                  </div>
+                  <span class="float-right pull-right" style="margin-top: 8px">
+                    <i class="bi bi-chevron-down"></i>
+                    <i class="bi bi-chevron-up"></i>
+                  </span>
+                </div>
+                @if (widgetGroup.widgetGroupType == widgetType.Doughnut) {
+                  <div class='widget-container widget__charts'>
+                    @for (widget of widgetGroup.widgets || []; track widget.id) {
+                      <div class='card-width'>
+                        @if (widget.type == widgetType.Doughnut) {
+                          <app-doughnut-chart-widget [title]="widget.title"
+                            [refColumnName]="widget.colRef" (onChartClick)="onChartClick($event, widget.colRef, 'RES')"
+                          [values]="widget.data"></app-doughnut-chart-widget>
+                        }
+                      </div>
+                    }
+                  </div>
+                }
+                <div class='widget-container widget__table my-3'>
+                  <div class='card-width'>
+                    <div class="bg-white d-flex flex-lg-row flex-md-row flex-column m-2 p-3 border dashboard__global__filter justify-content-flexstart align-items-center">
+                      <div class="col-lg-3 col-md-3 col-sm-12">
+                        <div class="form-row">
+                          <div class="form-group col-lg-10 col-sm-12 col-md-10">
+                            <label for="siTransactionKeyRes">{{ 'select:siTransactionKeys' | dashboardLabel: dashboardId() }}</label>
+                            <ng-select [items]="(transactionKey$ | async) ?? []" [clearable]="true" (change)="onSectionFilterChange($event,'si_txn_key','res')" [(ngModel)]='sectionFilter["res"].si_txn_key'
+                              bindValue="siTransactionKey" bindLabel="siTransactionKey" [placeholder]="'placeholder:siTxnKey' | dashboardLabel: dashboardId()" [disabled]="disableSectionFilter"
+                            [searchable]="true" labelForId="siTransactionKeyRes" id="siTransactionKeyRes"></ng-select>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="col-sm-12 col-md-4 col-lg-2">
+                        @if(targetSystemOptions.length > 0) {
+                        <div class="form-row">
+                          <div class="form-group col-lg-10 col-sm-12 col-md-10">
+                            <label for="siTargetSystemRes">{{ 'select:targetSystem' | dashboardLabel: dashboardId() }}</label>
+                            <ng-select [items]="targetSystemOptions" [clearable]="true" (change)="onSectionFilterChange($event,'target_system','res')" [(ngModel)]='sectionFilter["res"].target_system'
+                            [placeholder]="'select:targetSystem' | dashboardLabel: dashboardId()" [searchable]="true" labelForId="siTargetSystemRes" id="siTargetSystemRes" [disabled]="disableSectionFilter"></ng-select>
+                          </div>
+                        </div>
+                        }
+
+                      </div>
+                      <div class='ms-auto'>
+                        <button type="button" class="reset__button mx-2" (click)="clearFilter('res')"  id="clearFilterRes"> <i
+                        class="fa-solid fa-filter-circle-xmark"></i> {{'button:clearFilter' | dashboardLabel: dashboardId()}} </button>
+                      </div>
+                    </div>
+                    <app-table-widget [dataSource]="responseDetails.data" [title]="responseDetails.title"
+                      [tableSettings]="responseTableSettings.columns" [id]="'resDetails'"
+                      [paginationOptions]="responseTableSettings.paginationOptions"
+                      (onPageChange)="onPaginationAction($event, 'RES')" (onPageSizeChange)="onPaginationAction($event, 'RES')">
+                    </app-table-widget>
+                  </div>
+                </div>
+              </accordion-group>
+            </accordion>
+          }
+          @if (errorDetails && widgetGroup.id === currentModule +'Errors') {
+            <accordion [isAnimated]="true" aria-busy='true' id='{{currentModule}}Errors'>
+              <accordion-group panelClass="panel-class">
+                <div class="justify-content-between d-flex w-100 shadow-none" accordion-heading aria-busy="true">
+                  <div class="pull-left float-left">
+                    <a class="btn btn-link btn-block justify-content-between d-flex w-100 shadow-none panel-title"
+                      accordion-heading role="button">
+                      <div class="pull-left float-left">
+                        <h2 class="font-size--20 font-weight--600">
+                          {{this.errorDetails.title}}
+                        </h2>
+                      </div>
+                    </a>
+                  </div>
+                  <span class="float-right pull-right" style="margin-top: 8px">
+                    <i class="bi bi-chevron-down"></i>
+                    <i class="bi bi-chevron-up"></i>
+                  </span>
+                </div>
+                @if (widgetGroup.widgetGroupType == widgetType.Doughnut) {
+                  <div class='widget-container widget__charts'>
+                    @for (widget of widgetGroup.widgets || []; track widget.id) {
+                      <div class='card-width'>
+                        @if (widget.type == widgetType.Doughnut) {
+                          <app-doughnut-chart-widget [title]="widget.title"
+                            [refColumnName]="widget.colRef" (onChartClick)="onChartClick($event, widget.colRef, 'ERR')"
+                          [values]="widget.data"></app-doughnut-chart-widget>
+                        }
+                      </div>
+                    }
+                  </div>
+                }
+                <div class='widget-container widget__table my-3'>
+                  <div class='card-width'>
+                    <div class="bg-white d-flex flex-lg-row flex-md-row flex-column m-2 p-3 border dashboard__global__filter justify-content-flexstart align-items-center">
+                      <div class="col-lg-3 col-md-3 col-sm-12">
+                        <div class="form-row">
+                          <div class="form-group col-lg-10 col-sm-12 col-md-10">
+                            <label for="siTransactionKeyErr">{{ 'select:siTransactionKeys' | dashboardLabel: dashboardId() }}</label>
+                            <ng-select [items]="(transactionKey$ | async) ?? []" [clearable]="true" (change)="onSectionFilterChange($event,'si_txn_key','err')" [(ngModel)]='sectionFilter["err"].si_txn_key'
+                              bindValue="siTransactionKey" bindLabel="siTransactionKey" [placeholder]="'placeholder:siTxnKey' | dashboardLabel: dashboardId()" [disabled]="disableSectionFilter"
+                            [searchable]="true" labelForId="siTransactionKeyErr" id="siTransactionKeyErr"></ng-select>
+                          </div>
+                        </div>
+                      </div>
+                      <div class='ms-auto'>
+                        <button type="button" class="reset__button mx-2" (click)="clearFilter('err')" id="clearFilterErr"> <i
+                        class="fa-solid fa-filter-circle-xmark"></i> {{'button:clearFilter' | dashboardLabel: dashboardId()}} </button>
+                      </div>
+                    </div>
+                    <app-table-widget [dataSource]="errorDetails.data" [title]="errorDetails.title"  [id]="'errDetails'"
+                      [tableSettings]="errorTableSettings.columns" [paginationOptions]="errorTableSettings.paginationOptions"
+                      (onPageChange)="onPaginationAction($event, 'ERR')" (onPageSizeChange)="onPaginationAction($event, 'ERR')">
+                    </app-table-widget>
+                  </div>
+                </div>
+              </accordion-group>
+            </accordion>
+          }
+        </div>
+      }
+    }
+  </div>
+
+  <app-loader></app-loader>
+
+  <ng-template #rowDetails let-data>
+    <div class="col-12 p-3">
+      <div class="col-12 d-flex modal__heading justify-content-between">
+        <div class="font-size--18 font-weight--500 modal__title"> {{ 'modal:title' | dashboardLabel: dashboardId() }}  {{data.title}}</div>
+        <button mat-icon-button aria-label="Close" (click)="closeModal()">
+          <i class="bi bi-x-lg"></i>
+        </button>
+      </div>
+      <div class="col-12 modal__body">
+        <div class="col-12 d-flex py-2 pe-2 font-weight--500 font-size--16">
+          <div class="col-3">
+            {{'table:col.detailsKey' | dashboardLabel: dashboardId()}}
+          </div>
+          <div class="col-8">
+            {{'table:col.detailsValue' | dashboardLabel: dashboardId()}}
+          </div>
+        </div>
+        @for (key of data.keys; track key) {
+          <div class="col-12 d-flex py-2 pe-2">
+            <div class="col-3 text-info">
+              {{key}}
+            </div>
+            <div class="col-8 text-light-emphasis">
+              @switch (key) {
+                <!-- Case for 'errors' -->
+                @case ('errors') {
+                  <div>
+                    <table class="table table-fixed" aria-label="Error details" role="table">
+                      <thead>
+                        <tr>
+                          <th scope="col" id="error-code-header">{{ 'table:col.errorCode' | dashboardLabel: dashboardId() }}</th>
+                          <th scope="col" id="error-message-header">{{ 'table:col.errorMessage' | dashboardLabel: dashboardId() }}</th>
+                          <th scope="col" id="error-details-header">{{ 'table:col.errorDetails' | dashboardLabel: dashboardId() }}</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        @for (error of data.rowData[key]; track error) {
+                          <tr>
+                            <td headers="error-code-header">{{error.responseCode}}</td>
+                            <td headers="error-message-header">{{error.responseMessage}}</td>
+                            <td headers="error-details-header">{{error.responseMessageDetails}}</td>
+                          </tr>
+                        }
+                      </tbody>
+                    </table>
+                  </div>
+                }
+                @case ('errorTimestamp') {
+                  {{data.rowData[key] | date: 'long'}}
+                }
+                <!-- Default case for other keys -->
+                @default {
+                  {{data.rowData[key]}}
+                }
+              }
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  </ng-template>
+
+  <ng-template #transactionKeyTemp let-data="data" let-row='row'>
+    <a class="btn btn-link" (click)='viewMoreDetails(row)'> {{ data }} </a>
+  </ng-template>
+
+  <ng-template #errorTemp let-data="data" let-row='row'>
+    <a class="btn btn-link" (click)='viewMoreDetails(row)'> {{ 'label:view' | dashboardLabel: dashboardId() }} </a>
+  </ng-template>
+

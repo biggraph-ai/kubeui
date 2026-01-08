@@ -1,0 +1,40 @@
+.table-fixed {
+  table {
+    display: flex;
+    flex-flow: column;
+    width: 100%;
+  }
+
+  thead {
+    flex: 0 0 auto;
+  }
+
+  tbody {
+    flex: 1 1 auto;
+    display: block;
+    overflow-y: auto;
+    overflow-x: hidden;
+    max-height: 12.5rem;
+  }
+
+  tr {
+    width: 100%;
+    display: table;
+    table-layout: fixed;
+
+    th {
+      color: #fff;
+      background-color: #0062FF;
+    }
+  }
+}
+
+.widget-container {
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: 1fr;
+
+  &.widget__stats {
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)) !important
+  }
+}

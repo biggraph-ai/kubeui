@@ -1,0 +1,71 @@
+<div class="col-12 p-3">
+  <div class="col-12 d-flex modal__heading justify-content-between">
+    <div class="font-size--18 font-weight--500 modal__title">More Details: {{ title }}</div>
+    <button mat-icon-button aria-label="Close" (click)="onClose()">
+          <i class="bi bi-x-lg"></i>
+    </button>
+  </div>
+
+  <div class="col-12 modal__body">
+    <!-- User-provided content gets rendered here -->
+    <ng-content></ng-content>
+
+    <!-- Default content is shown only if user doesn't provide custom content -->
+    @if (!hasProjectedContent) {
+      <div class="col-12 d-flex py-2 pe-2 font-weight--500 font-size--16">
+        <div class="col-3">
+          Column Name
+        </div>
+        <div class="col-8">
+          Value
+        </div>
+      </div>
+      @for (key of keys; track key) {
+        <div class="col-12 d-flex py-2 pe-2">
+          <div class="col-3 text-info">
+            {{ key }}
+          </div>
+          <div class="col-8 text-light-emphasis">
+            @switch (key) {
+              <!-- Case for 'errors' -->
+              @case ('errors') {
+                <div>
+                  <table class="table table-fixed" aria-label="Error details table">
+                    <thead>
+                      <tr>
+                        <th scope="col" width="20%">Error Code</th>
+                        <th scope="col" width="30%">Error Message</th>
+                        <th scope="col">Error Details</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      @for (error of data.rowData[key]; track error) {
+                        <tr>
+                          <td width="20%" aria-label="Error Code">{{error.responseCode}}</td>
+                          <td width="30%" aria-label="Error Message">{{error.responseMessage}}</td>
+                          <td aria-label="Error Details">{{error.responseMessageDetails}}</td>
+                        </tr>
+                      }
+                      @if (!data.rowData[key] || data.rowData[key].length === 0) {
+                        <tr>
+                          <td colspan="3" class="text-center" aria-live="polite">No errors found.</td>
+                        </tr>
+                      }
+                    </tbody>
+                  </table>
+                </div>
+              }
+              @case ('errorTimestamp') {
+                {{data.rowData[key] | date: 'long'}}
+              }
+              <!-- Default case for other keys -->
+              @default {
+                {{data.rowData[key]}}
+              }
+            }
+          </div>
+        </div>
+      }
+    }
+  </div>
+</div>

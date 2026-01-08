@@ -1,0 +1,22 @@
+<mat-card class="dashboard-card mat-elevation-z0" [class]="customCss">
+  <mat-card-header class="stat-card-title">
+    <mat-card-title>
+      <span>{{ chartData.title }}</span>
+    </mat-card-title>
+  </mat-card-header>
+
+  <mat-card-content class="dashboard-card-content">
+    @if (!showNoData) {
+      <div echarts [options]="chartOptions" [initOpts]="initOpts" [theme]="'coolTheme'"
+        (chartInit)="onChartInit($event)" (chartClick)="onChartClick($event)"
+        class="combo-chart d-flex justify-content-center">
+      </div>
+    }
+
+    @if (showNoData) {
+      <div class="text-secondary font-size--14 no-data text-center py-3">
+        No data available.
+      </div>
+    }
+  </mat-card-content>
+</mat-card>

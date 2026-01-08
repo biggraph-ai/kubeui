@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "tileCategories": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "description": { "type": "string" }
+        },
+        "required": ["id", "name"]
+      }
+    },
+    "modules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "code": { "type": "string" },
+          "categoryId": { "type": "string", "enum": ["default", "navlinks"] },
+          "description": { "type": "string" },
+          "icon": { "type": "string" },
+          "link": { "type": "string" },
+          "isEnabled": { "type": "boolean" },
+          "subModules": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "id": { "type": "string" },
+                "name": { "type": "string" },
+                "code": { "type": "string" },
+                "description": { "type": "string" },
+                "link": { "type": "string" },
+                "showModuleGroup": { "type": "boolean" },
+                "moduleGroup": { "type": "string" },
+                "isEnabled": { "type": "boolean" }
+              },
+              "required": ["id", "name", "code", "isEnabled"]
+            }
+          }
+        },
+        "required": ["id", "name", "code", "categoryId",  "icon", "isEnabled"]
+      }
+    },
+    "permissions": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "items": { "type": "string" },
+        "minItems": 1
+      }
+    }
+  },
+  "required": ["tileCategories", "modules", "permissions"]
+}

@@ -1,0 +1,37 @@
+  .grid__search__container {
+    margin: 1rem auto;
+
+    input[type=search] {
+      height: 40px;
+      width: 95%;
+    }
+
+    .searchLabelWrap {
+      display: flex;
+      gap: 0.5rem;
+      background: #fff;
+      padding: 0.5rem 1rem;
+      border-radius: 0.5rem;
+      border: 1px solid #CED4DA;
+      min-width: 18rem;
+
+      &:focus-within {
+        outline: 2px solid var(--focus-blue);
+        outline-offset: 2px;
+      }
+    }
+
+    .searchInput {
+      border: 0;
+      outline: 0;
+      /* focus style on parent */
+      background: transparent;
+      font: inherit;
+    }
+
+    .i {
+      width: 1rem;
+      aspect-ratio: 1;
+      fill: currentColor;
+    }
+  }

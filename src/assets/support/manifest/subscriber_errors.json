@@ -1,0 +1,79 @@
+[
+  {
+    "type": "summary",
+    "content": [
+      "<div>",
+      "<h1>Overview</h1>",
+      "<div class='snapshot'> <img alt='Overview graph showing error counts for subscriber provider service' src='/assets/support/images/apm/counts/subscriber_overview.jpg' /> </div>",
+      "<p>This guide will help you navigate and utilize the dashboard to monitor subscriber errors for the provider service. The dashboard provides insights on errors received from subscribers, errors forwarded to publishers, and errors reported to SI.</p>",
+      "</div>"
+    ]
+  },
+  {
+    "question": "Top Level Summary",
+    "type": "faq",
+    "content": [
+      "Provides the summary of counts of errors received from subscribers, forwarded to publishers, invalid errors reported, and also gives the processing rate of these errors.",
+      "<div class='snapshot'> <img alt='Top-level summary graph displaying counts of errors received, forwarded, invalid, and processing rate for subscriber provider service' src='/assets/support/images/apm/counts/subscriber_top_summary.jpg' /> </div>",
+      "<h2> Received from subscribers - </h2>",
+      "<p class='ms-0'> This metric is the count of errors reported by the subscribers of the provider services. </p>",
+      "<h2> Forwarded to publishers - </h2>",
+      "<p class='ms-0'> This metric is the count of errors that were processed in SI and forwarded to the publishers.</p>",
+      "<h2> Invalid Errors reported to SI - </h2>",
+      "<p class='ms-0'> This metric is the count of errors marked as invalid.</p>",
+      "<h2>Processing Rate - </h2>",
+      "<p class='ms-0'> This metric is a percentage value representing the total errors received versus total processed (forwarded or marked as invalid) </p>"
+    ]
+  },
+  {
+    "question": "Received from subscribers",
+    "type": "faq",
+    "content": [
+      "<div class='snapshot'> <img alt='Graph showing errors received from subscribers categorized by business flow and exchange method for provider service' src='/assets/support/images/apm/counts/subscriber_received.jpg' /> </div>",
+      "<h2> By business flow - </h2>",
+      "<p class='ms-0'> This metric provides the count of errors received, categorized for each business flow.</p>",
+      "<p> The business flows include: </p>",
+      "<ol><li> Create provider </li> <li> Inquire provider</li> <li> Update provider</li></ol>",
+      "<h2> By exchange method - </h2>",
+      "<p class='ms-0'>This metric provides the count of errors received, categorized by the exchange method</p>",
+      "The exchange methods include:",
+      "<ol><li> Real Time </li> <li> Near Real Time </li></ol>",
+      "<h2> Request detail - </h2>",
+      "<p class='ms-0'>This grid shows the request details logged for the errors received from subscribers. </p>"
+    ]
+  },
+  {
+    "question": "Forwarded to publishers",
+    "type": "faq",
+    "content": [
+      "<div class='snapshot'> <img alt='Graph showing errors forwarded to publishers categorized by business flow and exchange method for provider service' src='/assets/support/images/apm/counts/subscriber_forwarded.jpg' /> </div>",
+      "<h2> By business flow - </h2>",
+      "<p class='ms-0'> This metric provides the count of errors forwarded to publishers, categorized for each business flow.</p>",
+      "<p> The business flows include: </p>",
+      "<ol><li> Create provider </li> <li> Inquire provider</li> <li> Update provider</li></ol>",
+      "<h2> By exchange method - </h2>",
+      "<p class='ms-0'>This metric provides the count of errors forwarded to publisher, categorized by the exchange method</p>",
+      "The exchange methods include:",
+      "<ol><li> Real Time </li> <li> Near Real Time </li></ol>",
+      "<h2> Request detail - </h2>",
+      "<p class='ms-0'>This grid shows the request details logged for the errors forwarded to publishers. </p>"
+    ]
+  },
+  {
+    "question": "Invalid errors reported to SI",
+    "type": "faq",
+    "content": [
+      "<div class='snapshot'> <img alt='Graph showing invalid errors reported to SI categorized by business flow and exchange method for provider service' src='/assets/support/images/apm/counts/subscriber_invalid.jpg' /> </div>",
+      "<h2> By business flow - </h2>",
+      "<p class='ms-0'> This metric provides the count of errors reported as invalid to SI, categorized for each business flow.</p>",
+      "<p> The business flows include: </p>",
+      "<ol><li> Create provider </li> <li> Inquire provider</li> <li> Update provider</li></ol>",
+      "<h2> By exchange method - </h2>",
+      "<p class='ms-0'>This metric provides the count of errors reported as invalid to SI, categorized by the exchange method</p>",
+      "The exchange methods include:",
+      "<ol><li> Real Time </li> <li> Near Real Time </li></ol>",
+      "<h2> Request detail - </h2>",
+      "<p class='ms-0'>This grid shows the request details logged for the errors reported as invalid to SI. </p>"
+    ]
+  }
+]

@@ -1,0 +1,93 @@
+<div class="dashboard-container container-fluid">
+  <!-- Page Title and Back Button -->
+  <div class="page__title__container">
+    <div class="d-flex align-items-center">
+      <button class="back-button btn btn-link" aria-label="go back to home" title="Back to home"
+        (click)="onBackClick()"><i class="bi bi-arrow-left fs-3"></i></button>
+        <h1 class="page__title ms-3">{{pageTitle}}</h1>
+      </div>
+
+      <!--  Only show filters and overlay if proxy is NOT in error -->
+      @if (!proxyAvailableError) {
+        <div class="page_title__actions d-flex">
+          <div class="filter__text mx-3 p-2">
+            {{ selectedFilterLabel }}
+          </div>
+          <button class="custom__button filter__button" type="button" cdkOverlayOrigin #trigger="cdkOverlayOrigin" [ngClass]="{'show' : showFilters, 'hide': !showFilters}"
+            (click)="detailsOpen = !detailsOpen" [class.open]="detailsOpen" title="Dashboard Filters">
+            Filters <i class="bi bi-filter"></i>
+          </button>
+          <button class="custom__button refresh__button" type="button" (click)="onFilterApply()" title="Reload dashboard">
+            Refresh <i class="bi bi-arrow-clockwise"></i>
+          </button>
+          <!--  Overlay template moved inside this block -->
+          <ng-template cdkConnectedOverlay
+            [cdkConnectedOverlayOrigin]="trigger"
+            [cdkConnectedOverlayOpen]="detailsOpen"
+            cdkConnectedOverlayWidth="auto"
+            (overlayOutsideClick)="detailsOpen = false"
+            cdkConnectedOverlayPush="true"
+            [cdkConnectedOverlayViewportMargin]="3">
+            <div class="overlay__container mat-elevation-z2">
+              <div class="col-md-12 d-flex flex-row">
+                <div class="my-2">
+                  <span> <strong> Time Range </strong> </span>
+                  <mat-divider></mat-divider>
+                  <mat-radio-group aria-label="Select an option" class="mat-primary filter-radio-group">
+                    @for (option of dateRanges; track option) {
+                      <mat-radio-button [value]="option.value" class="filter-radio-button" color="primary"
+                        (click)="setDateRange(option.value)" [checked]="option.value === currentFilter" (keyup)="setDateRange(option.value)">
+                        {{option.label}}
+                      </mat-radio-button>
+                    }
+                  </mat-radio-group>
+                </div>
+              </div>
+              <div class="col-md-12 d-flex flex-row-reverse">
+                <button class="m-2 apply__button" mat-raised-button color="primary" (click)="onFilterApply()"> Apply </button>
+                <button class="m-2 cancel__button" mat-stroked-button color="primary" (click)="detailsOpen = false"> Cancel </button>
+              </div>
+            </div>
+          </ng-template>
+        </div>
+      }
+    </div>
+
+    <!--  Show proxy error if it exists -->
+    @if (proxyAvailableError) {
+      <div class="alert alert-danger alert-dismissible font-size--16 mt-3 text-black" role='alert'>
+        <i class="fa-solid fa-ban me-2" aria-hidden='true' title='Error'></i> {{ proxyErrorMessage }}
+      </div>
+    } @else {
+      @if (showIframe) {
+        <div class="frame-container">
+          <iframe [src]="isProxyEnabled ? proxyUrl : currentDashboardUrl"
+            width="100%"
+            name="dashboardFrame"
+            title="Metrics dashboard of {{ pageTitle }}"
+            #iframeRef>
+          </iframe>
+        </div>
+      } @else {
+        <div class="font-size--24 font-weight--600 text-secondary-emphasis d-flex justify-content-center w-100 col-md-12">
+          Loading...
+        </div>
+      }
+    }
+
+    <!--  Dashboard iframe content or loading state -->
+
+    <!--  Loading State -->
+    <ng-template #loading>
+      <div class="font-size--24 font-weight--600 text-secondary-emphasis d-flex justify-content-center w-100 col-md-12">
+        Loading...
+      </div>
+    </ng-template>
+
+    <!--  No Data Template (optional) -->
+    <ng-template #noContent>
+      <div class="font-size--24 font-weight--600 text-secondary-emphasis d-flex justify-content-center w-100 col-md-12">
+        No data available
+      </div>
+    </ng-template>
+  </div>

@@ -1,0 +1,216 @@
+<app-loader></app-loader>
+<div class="grid-container">
+  <gwt-title-bar
+    [title]="pageTitle"
+    [showBackNavigation]="true"
+    [attr.id]="pageTitle"
+    role="heading"
+    aria-level="2"
+    (backClick)="onBackClick()">
+    <div page-title-actions>
+      <app-dashboard-filters
+        (onFilterSelect)="onSelectTimeFrame($event)"
+      [defaultTimeFrame]="'Last 1 Day'"></app-dashboard-filters>
+    </div>
+  </gwt-title-bar>
+  @if (showNoData) {
+    <div class="d-flex justify-content-center align-items-center my-5">
+      <img [src]="notFoundImage" alt="no records" class="no__records" />
+      <span class="font-weight--bold font-size--24">
+        {{ 'message:noRecords' | dashboardLabel : dashboardId() : 'No records available for the selected time range.' }}
+      </span>
+    </div>
+  }
+  @if (!showNoData) {
+    @for (widgetGroup of summaryWidgets; track trackByWidgetGroup(i, widgetGroup); let i = $index) {
+      <div class="mt-4">
+        <div class="group-title ms-3 my-1">
+          <h2 class="font-size--22 font-weight--600">
+            {{ widgetGroup.title }}
+          </h2>
+        </div>
+        <div class="widget-container widget__stats my-3">
+          @if (widgetGroup.widgetGroupType == WidgetType.Card) {
+            @for (widget of widgetGroup.widgets; track widget) {
+              <div class="card-width">
+                <app-stat-card-widget
+                  [label]="widget.title"
+                  [timeFilter]="timeInterval"
+                  [color]="getStatColor(widget)">
+                  {{ widget.data }}
+                </app-stat-card-widget>
+              </div>
+            }
+          }
+        </div>
+      </div>
+    }
+    @for (widgetGroup of visualizationWidgets; track trackByWidgetGroup($index, widgetGroup)) {
+      <div class="mt-5">
+        <div class="group-title ms-3 my-1">
+          <h2 class="font-size--22 font-weight--600">
+            {{ widgetGroup.title }}
+          </h2>
+        </div>
+        <div class="widget-container widget__charts my-3">
+          @if (widgetGroup.widgetGroupType === WidgetType.Charts) {
+            @for (widget of widgetGroup.widgets; track widget) {
+              <div
+                class="card-width">
+                @if (isMultiSeriesChart(widget)) {
+                  <gwt-combo-chart-widget
+                    [chartData]="widget.data"
+                    [refColumnName]="widget.colRef"
+                    [customCss]="'custom-widget-height'"
+                  (chartClick)="onChartClick($event, widget)"></gwt-combo-chart-widget>
+                }
+                @if (widget.type === WidgetType.Pie) {
+                  <gwt-pie-chart-widget
+                    [values]="widget.data"
+                    [refColumnName]="widget.colRef"
+                    [title]="widget.title"
+                    [customColorMap]="widget.colorMap || {}"
+                    [customCss]="'custom-widget-height'"
+                  (onChartClick)="onChartClick($event, widget)"></gwt-pie-chart-widget>
+                }
+              </div>
+            }
+          }
+        </div>
+        @if (transactionDetailsWidget) {
+          <div class="mt-5">
+            <div class="group-title ms-3 my-1">
+              <h2 class="font-size--22 font-weight--600">
+                {{ transactionDetailsWidget.title }}
+              </h2>
+            </div>
+            <div
+              class="grid__search__container col-12 d-flex flex-grow-1 justify-content-end"
+              role="search"
+              [attr.aria-label]="'aria:searchAndFilter' | dashboardLabel : dashboardId() : 'Search and filter'">
+              @if (showClearButton) {
+                <button
+                  type="button"
+                  class="reset__button mx-2"
+                  (click)="clearFilter()"
+                  id="clearFilterGrid"
+                  [attr.aria-label]="'button:clearFilters' | dashboardLabel : dashboardId() : 'Clear filters'">
+                  <i class="fa-solid fa-filter-circle-xmark" aria-hidden="true"></i>
+                  {{ 'button:clearFilters' | dashboardLabel : dashboardId() : 'Clear filters' }}
+                </button>
+              }
+              <label class="searchLabelWrap" for="searchInput">
+                <span class="visually-hidden">{{ 'aria:searchFilename' | dashboardLabel : dashboardId() : 'Search filename' }}</span>
+                <img
+                  [src]="iconSearchMagnifying"
+                  alt="Search magnifying glass image"
+                  aria-hidden="true" />
+                  <input
+                    id="searchInput"
+                    type="search"
+                    [placeholder]="'placeholder:search' | dashboardLabel : dashboardId() : 'Search filename'"
+                    class="searchInput"
+                    name="searchInput"
+                    [(ngModel)]="searchText"
+                    (ngModelChange)="onSearchInput($event)"
+                    autocomplete="off"
+                    [attr.aria-label]="'aria:searchFilename' | dashboardLabel : dashboardId() : 'Search filename'" />
+                  </label>
+                </div>
+                <div class="widget-container widget__table">
+                  <div class="card-width">
+                    <app-table-widget
+                      [dataSource]="transactionDetailsWidget.data"
+                      [title]="transactionDetailsWidget.title"
+                      [tableSettings]="tableOptions.columns"
+                      [id]="'reqDetails'"
+                      [paginationOptions]="tableOptions.paginationOptions"
+                      (onPageChange)="onPageChange($event)"
+                    (onPageSizeChange)="onPageSizeChange($event)"></app-table-widget>
+                  </div>
+                </div>
+              </div>
+            }
+          </div>
+        }
+      }
+    </div>
+    <ng-template #statusTemplate let-data="data">
+        <strong class="status__chip"
+          [class.success]="data === STATUS_MAP.Success"
+          [class.warning]="data === STATUS_MAP.Failure"
+          [class.info]="data === null || data === undefined">
+          {{ (data || 'invalid') | titlecase }}
+        </strong>
+    </ng-template>
+    <ng-template #detailsTemplate let-data="data" let-row="row">
+      <a class="btn btn-link" (click)="openModal(row)">{{ 'label:view' | dashboardLabel : dashboardId() : 'View details' }}</a>
+    </ng-template>
+
+    <ng-template #rowDetails let-data>
+      <div class="col-12 p-3">
+        <div class="col-12 d-flex modal__heading justify-content-between">
+          <div class="font-size--18 font-weight--500 modal__title">{{ 'modal:title' | dashboardLabel : dashboardId() : 'More Details:' }} {{ data.title }}</div>
+          <button mat-icon-button aria-label="Close" (click)="closeModal()">
+            <i class="bi bi-x-lg"></i>
+          </button>
+        </div>
+        <div class="col-12 modal__body">
+          <div class="col-12 d-flex py-2 pe-2 font-weight--500 font-size--16">
+            <div class="col-3">{{ 'table:col.detailsKey' | dashboardLabel : dashboardId() : 'Column Name' }}</div>
+            <div class="col-8">{{ 'table:col.detailsValue' | dashboardLabel : dashboardId() : 'Value' }}</div>
+          </div>
+          @for (key of data.keys; track key) {
+            <div class="col-12 d-flex py-2 pe-2">
+              <div class="col-3 text-info">
+                {{ key }}
+              </div>
+              <div class="col-8 text-light-emphasis">
+                @switch (key) {
+                  <!-- Case for 'errors' -->
+                  @case ('Errors') {
+                    <div>
+                      <table class="table table-fixed" role="table" [attr.aria-label]="'table:errors' | dashboardLabel : dashboardId() : 'Error details table'">
+                        <thead>
+                          <tr>
+                            <th scope="col">{{ 'table:col.errorCode' | dashboardLabel : dashboardId() : 'Error Code' }}</th>
+                            <th scope="col">{{ 'table:col.errorMessage' | dashboardLabel : dashboardId() : 'Error Message' }}</th>
+                            <th scope="col">{{ 'table:col.errorDetails' | dashboardLabel : dashboardId() : 'Error Details' }}</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          @for (error of data.rowData[key]; track trackByError($index)) {
+                            <tr>
+                              <td>{{ error.responseCode }}</td>
+                              <td>{{ error.responseMessage }}</td>
+                              <td>{{ error.responseMessageDetails }}</td>
+                            </tr>
+                          }
+                          @if (!data.rowData[key].length) {
+                            <tr>
+                              <td colspan="3">
+                                {{ 'table:noErrorRecords' | dashboardLabel : dashboardId() : 'No records' }}
+                              </td>
+                            </tr>
+                          }
+                        </tbody>
+                      </table>
+                    </div>
+                  }
+                  @case ('errorTimestamp') {
+                    {{ data.rowData[key] | date : "long" }}
+                  }
+                  @case ('timeTaken') {
+                    {{ data.rowData[key] | number : "1.0-0" }} ms
+                  }
+                  <!-- Default case for other keys -->
+                  @default {
+                    {{ data.rowData[key] }}
+                  }
+                }
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    </ng-template>

@@ -1,0 +1,142 @@
+.widget-container {
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: 1fr;
+
+  &.widget__stats {
+    grid-column-gap: 0.5rem;
+    grid-row-gap: 0.5rem;
+    @media screen and (max-width: 500px) and (orientation: portrait) {
+      grid-template-columns: repeat(1, 1fr) !important;
+      grid-template-rows: repeat(1, 1fr) !important;
+    }
+
+    @media screen and (min-width: 501px) and (max-width: 1198px){
+      grid-template-columns: repeat(2, 1fr) !important;
+      grid-template-rows: repeat(2, 1fr) !important;
+    }
+
+    @media screen and (min-width: 1199px) {
+      grid-template-columns: repeat(5, 1fr) !important;
+      grid-template-rows: 1fr !important;
+    }
+  }
+
+  &.widget__charts {
+    grid-column-gap: 0.5rem;
+    grid-row-gap: 0.5rem;
+    .card-width {
+      min-width: 25rem;
+    }
+
+    @media screen and (max-width: 500px) and (orientation: portrait) {
+      grid-template-columns: repeat(1, 1fr) !important;
+      grid-template-rows: repeat(1, 1fr) !important;
+      .card-width {
+        min-width: 20rem;
+      }
+    }
+
+    @media screen and (min-width: 501px) and (max-width: 1198px){
+      grid-template-columns: repeat(2, 1fr) !important;
+      grid-template-rows: repeat(1, 1fr) !important;
+      .card-width {
+        min-width: 20rem;
+      }
+    }
+
+    @media screen and (min-width: 1199px) {
+      grid-template-columns: repeat(4, 1fr) !important;
+      grid-template-rows: 1fr;
+    }
+
+
+  }
+}
+
+
+.dashboard__global__filter{
+  border-radius: 0.25rem;
+}
+
+
+::ng-deep .panel-heading.card-header {
+  background-color: #ffffff;
+  color: #2b3a44;
+  font-family: var(--primary-font);
+  font-weight: 600 !important;
+  padding: 1rem !important;
+}
+
+::ng-deep .panel {
+  .bi-chevron-down {
+    display: none;
+  }
+  .bi-chevron-up {
+    display: block;
+    font-size: 1.5rem;
+  }
+
+  &.panel-open {
+    .bi-chevron-down {
+      display: block;
+      font-size: 1.5rem;
+    }
+    .bi-chevron-up {
+      display: none;
+    }
+    .panel-class {
+      border-top: 2px solid #009681;
+    }
+  }
+}
+
+::ng-deep .panel-class {
+  border-top: 1px solid #ced4da;
+  border-left: 1px solid #ced4da;
+  border-right: 1px solid #ced4da;
+  border-radius: 0;
+
+  @media screen and (max-width: 700px) and (orientation: portrait) {
+    .panel-body {
+      padding: 0 !important;
+    }
+  }
+}
+
+
+.panel-title {
+  font-family: var(--primary-font);
+}
+
+
+.table-fixed {
+  table {
+    display: flex;
+    flex-flow: column;
+    width: 100%;
+  }
+
+  thead {
+    flex: 0 0 auto;
+  }
+
+  tbody {
+    flex: 1 1 auto;
+    display: block;
+    overflow-y: auto;
+    overflow-x: hidden;
+    max-height: 12.5rem;
+  }
+
+  tr {
+    width: 100%;
+    display: table;
+    table-layout: fixed;
+
+    th {
+      color: #fff;
+      background-color: #0062FF;
+    }
+  }
+}

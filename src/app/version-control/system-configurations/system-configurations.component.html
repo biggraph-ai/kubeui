@@ -1,0 +1,29 @@
+<!-- Master Data Loading State -->
+@if (isMasterDataLoading()) {
+<div class="d-flex col-12 justify-content-center align-items-center mt-5">
+ {{vcText.LOADING}}
+</div>
+}
+@else if(hasMasterDataError()){
+<div class="no-filters" data-testId="no-filters-message">
+  <div class="alert alert-warning" role="alert">
+    <i class="bi bi-exclamation-triangle me-2"></i>
+   {{vcText.FILTER_DATA_NOT_AVAILABLE}}
+  </div>
+</div>
+}
+@else {
+<div class="version-filters" data-testId="version-control-form">
+  <category-filters [masterData]="masterData()!" (onFilterApply)="onFilterApply($event)" [category]="category()"></category-filters>
+</div>
+<div class="version-data-table mt-5" data-testId="version-control-table-container">
+  <app-table-widget [dataSource]="changeLogs()" [title]="'Change Log'" [attr.data-testId]="'versionControlTable'"
+    [tableSettings]="tableOptions.columns" [id]="'reqDetails'" [paginationOptions]="tableOptions.paginationOptions"
+    (onPageChange)="onPageChange($event)" (onPageSizeChange)="onPageSizeChange($event)"
+    [emptyMessage]="tableEmptyMessage" [expandableRowTemplate]="expansionTemplate">
+  </app-table-widget>
+</div>
+}
+<ng-template #expansionTemplate let-row>
+  <span>Expanded content for row</span>
+</ng-template>

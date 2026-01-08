@@ -1,0 +1,8 @@
+@if (isVisible) {
+  <div class="lightbox-overlay" (click)="close()">
+    <div class="lightbox-content" (click)="$event.stopPropagation()">
+      <img [src]="currentImage" alt="image preview">
+      <button class="close" aria-label="Close" type="button" (click)="close()">&#10005;</button>
+    </div>
+  </div>
+}

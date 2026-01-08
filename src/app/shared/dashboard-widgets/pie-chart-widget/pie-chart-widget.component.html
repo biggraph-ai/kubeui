@@ -1,0 +1,22 @@
+<mat-card class="dashboard-card mat-elevation-z0" [ngClass]='customCss'>
+  <mat-card-header class="stat-card-title">
+    <mat-card-title>
+      <span>{{ title }}</span>
+    </mat-card-title>
+  </mat-card-header>
+  <mat-card-content class="dashboard-card-content">
+    @if (!showNoData) {
+      <div
+        echarts
+        [options]="chartOptions"
+        (chartInit)="onChartInit($event)"
+        [initOpts]="initOpts"
+        [theme]="'coolTheme'"
+        (chartClick)="onChartClick($event)"
+      class="pie-chart d-flex justify-content-center"></div>
+    }
+    @if (showNoData) {
+      <div class="text-secondary font-size--14">No data available.</div>
+    }
+  </mat-card-content>
+</mat-card>

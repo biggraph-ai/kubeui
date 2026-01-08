@@ -1,0 +1,35 @@
+.filter-radio-group {
+  display: flex;
+  flex-direction: column;
+}
+
+:host {
+  display: flex;
+  position: relative;
+}
+
+.overlay__container {
+  display: flex;
+  flex-wrap: wrap;
+  flex-direction: column;
+  padding: 1rem;
+  margin: 1rem auto;
+  border-radius: 0.5rem;
+  background-color: #fff;
+  min-height: 10rem;
+  gap: 1rem;
+}
+
+.filter__button {
+  font-size: 14px;
+  color: #0062FF;
+  border-radius: 5px;
+  border: 1px solid #0062FF;
+  background-color: #fff;
+  padding: 0.5rem 1rem;
+}
+
+
+.filter__text {
+  color: #2B3A44;
+}

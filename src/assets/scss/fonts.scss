@@ -1,0 +1,40 @@
+/** Material and Fallback Fonts **/
+
+@use '@fontsource/material-icons' as *;
+@use '@fontsource-variable/roboto' as *;// Supports weights 100-900
+@use '@fontsource/poppins/100.css' as *;
+@use '@fontsource/poppins/500.css' as *;
+@use '@fontsource/poppins/400.css' as *;
+@use '@fontsource/poppins/600.css' as *;
+@use '@fontsource/poppins/700.css' as *;
+
+/***Gainwell Fonts***/
+@font-face {
+  font-family: "GraphikTT";
+  src: url("../fonts/GraphikTT-Regular.woff2") format("woff2");
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "GraphikTT-Light";
+  src: url("../fonts/GraphikTT-Light.woff2") format("woff2");
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "GraphikTT-Medium";
+  src: url("../fonts/GraphikTT-Medium.woff2") format("woff2");
+  font-style: normal;
+}
+@font-face {
+  font-family: "GraphikTT-Semibold";
+  src: url("../fonts/GraphikTT-Semibold.woff2") format("woff2");
+  font-style: normal;
+}
+@font-face {
+  font-family: "GraphikTT-Bold";
+  src: url("../fonts/GraphikTT-Bold.woff") format("woff");
+  font-style: normal;
+}

@@ -1,0 +1,12 @@
+.content {
+  height: calc(100vh - 66px);
+  background: #f7f7fa;
+  margin-top: 60px;
+  padding: 2rem;
+}
+
+
+.frame{
+  display: flex;
+  flex-direction: row;
+}

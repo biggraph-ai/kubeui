@@ -1,0 +1,49 @@
+[
+  {
+    "type": "summary",
+    "content": [
+      "<div>",
+      "<h1>Overview</h1>",
+      "<p>This comprehensive guide will help you navigate and utilize the dashboard to monitor and optimize Managed File Transfer (MFT) processes. The dashboard provides crucial insights into file transfer volumes, success rates, and patterns, enabling efficient and reliable file transfers.</p>",
+      "</div>",
+      "<div>"
+    ]
+  },
+  {
+    "question": "Dashboard Components",
+    "type": "faq",
+    "content": [
+      "<div>",
+      "<h1>1. Top Level Summary: </h1>",
+      "<div class='snapshot'> <img alt='Overview of the top-level MFT summary showing file transfer statistics such as received, success, and failure counts' src='/assets/support/images/mft/top-summary.jpg' /> </div>",
+      "<h2>MFT - Files Received - </h2>",
+      "<p class='ms-0'>This metric represents the total number of files received by the MFT system for processing during a specified time period. It provides an overview of the workload and helps you understand the volume of files entering the system. Monitor this count to gauge the incoming file traffic and ensure the system is equipped to handle the load.</p>",
+      "<h2>MFT - Successes - </h2>",
+      "<p class='ms-0'>Shows the number of files that were successfully transferred from the source to the destination. Indicates the effectiveness of the file transfer process. A high number of successes reflects a well-functioning system. Use this metric to track performance and identify trends in successful transfers.</p>",
+      "<h2>MFT - Failures - </h2>",
+      "<p class='ms-0'>Displays the count of file transfers that failed due to various issues such as network problems, file corruption, or system errors. Helps in identifying and troubleshooting issues that are preventing successful file transfers. Review this data to investigate the causes of failures and implement corrective measures.</p>",
+      "<h2>MFT - Success Rate -</h2>",
+      "<p class='ms-0'>Represents the percentage of successful file transfers compared to the total number of attempts. Provides a quick overview of the efficiency and reliability of the file transfer system. Track this rate to assess overall system performance and to spot any declining trends in success rates.</p>",
+      "<h1>2. File Move Status: </h1>",
+      "<div class='snapshot'> <img alt='File move status overview, showing file transfer progress and completion metrics' src='/assets/support/images/mft/filemove-status.jpg' /> </div>",
+      "<h1>Successes/Failures -</h1>",
+      "<div class='snapshot'> <img alt='Graph showing successes and failures in file transfers, with a breakdown of processed files' src='/assets/support/images/mft/success-failure.jpg' /> </div>",
+      "<p class='ms-0'>Indicates the number of files that were successfully processed and transferred without issues as well as shows the count of files that failed to process correctly. Provides an understanding of the success rate within the total processed files. Track successful transfers to measure the effectiveness of your file handling processes.</p>",
+      "<h1>Files Sent By -</h1>",
+      "<div class='snapshot'> <img alt='Chart showing files sent by different departments or systems within the organization' src='/assets/support/images/mft/file-sent-by.jpg' /> </div>",
+      "<p class='ms-0'>Displays the total number of files sent by all departments or systems within the organization. Provides an aggregated view of file output from various sources. Use this metric to understand the contribution of different departments or systems to the overall file transfer activity.</p>",
+      "<p class='ms-0'>Lists modules or systems that are sending files, such as DMS, Electronic Visit Verification, Claims, Member, and Provider systems. Allows you to break down file transfers by source to assess performance and volume from specific modules. Review this breakdown to identify which sources are generating the most files and to ensure they are operating efficiently.</p>",
+      "<h1>Files Sent To - </h1>",
+      "<div class='snapshot'> <img alt='Chart showing the destinations where files are being sent within the organization' src='/assets/support/images/mft/file-sent-to.jpg' /> </div>",
+      "<p class='ms-0'>Represents the total number of files sent to all destination departments or systems. Provides a view of how files are distributed across different destinations. Monitor this to understand the volume of data being sent to various parts of the organization.</p>",
+      "<p class='ms-0'>Lists destination modules or systems, including DMS, Electronic Visit Verification, Claims, Member, and Provider. Helps in tracking the receipt of files by different destinations and ensures that files are reaching their intended locations. Analyze the data to confirm that all destination modules are receiving files as expected and address any discrepancies.</p>",
+      "<h1>File Frequency - </h1>",
+      "<div class='snapshot'> <img alt='Overview of file transfer frequency, categorizing transfers by daily, weekly, monthly, and yearly frequency' src='/assets/support/images/mft/file-frequency.jpg' /> </div>",
+      "Shows the total number of files categorized by their transfer frequency, such as daily, weekly, monthly, or yearly.",
+      "<h1>Log Details -</h1>",
+      "<div class='snapshot'> <img alt='Detailed log of file transfers, including source, destination, and transfer status information' src='/assets/support/images/mft/log-details.jpg' /> </div>",
+      "<p class='ms-0'> The log details section lists the file transfer logs which include data like source, destination, file move status, file name, and frequency information. </p>",
+      "</div>"
+    ]
+  }
+]

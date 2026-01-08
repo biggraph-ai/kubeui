@@ -1,0 +1,161 @@
+.username {
+  padding: 6px;
+  border: 1px solid;
+  border-radius: 20px;
+}
+
+.divider {
+  border-left: 2px solid #ccc;
+  padding-left: 8px;
+  font-family: "Poppins", "GraphikTT-medium", Arial, sans-serif;
+  color: #2b3a44;
+  line-height: 1.2rem;
+  font-size: 1rem;
+
+  @media screen and (max-width: 1198.98px) {
+    font-size: 0.875rem; //14px
+  }
+}
+
+.navigation-logo img {
+  width: 160px;
+}
+
+header {
+  height: 4rem;
+  background-color: #fff;
+  border-bottom: 1px solid #2b3a44;
+}
+
+.heading {
+  font-size: 14px;
+  color: #2b3a44;
+  font-weight: 600;
+  font-family: "Poppins", "GraphikTT-Semibold", Arial, sans-serif;
+}
+
+ul.nav {
+  padding-left: 52px;
+  height: 56px;
+  padding-top: 16px;
+  li {
+    padding-left: 8px;
+    padding-right: 8px;
+    border-bottom: 2px solid #009681;
+  }
+}
+
+.name {
+  padding-left: 0.4rem;
+  padding-right: 0.75rem;
+  font-size: 1rem;
+  text-align: center;
+  font-family: "Poppins", "GraphikTT", Arial, sans-serif;
+  letter-spacing: 0px;
+  color: #2b3a44;
+
+  i {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: #2B3A44;
+    }
+}
+
+.logout {
+  cursor: pointer;
+}
+
+.environment {
+  padding-right: 5rem;
+  font-size: 14px;
+  color: #2b3a44;
+  font-family: "Poppins", "GraphikTT", Arial, sans-serif;
+  letter-spacing: 0px;
+}
+
+.logo-container {
+  max-height: 60px;
+  .header-logo {
+    margin: 0px 8px;
+    img {
+      object-fit: contain;
+      width: 132px;
+      padding: 4px;
+    }
+
+    .handheld-header {
+      width: 104px !important;
+      padding: 8px;
+    }
+  }
+}
+.avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: #0062FF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  color: #fff;
+  font-size: 1rem;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.menu-item-size {
+  min-width: 12rem;
+}
+.profile-container-grid {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  justify-content: center;
+
+  .user-info {
+    display: grid;
+    grid-template-columns: auto auto;
+    gap: 0.5rem;
+    align-items: center;
+  }
+
+  .name {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .name button {
+    padding: 0;
+  }
+
+}
+
+
+@media screen and (max-width: 1198.98px) {
+  .dropdown > .environment {
+    display: none !important;
+  }
+}
+
+.icon-button {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  white-space: nowrap;
+  padding: 0 0.5rem;
+
+  i {
+    width: 1.25rem;
+  }
+
+}
+
+.header-padding {
+  padding: 0 5rem;
+
+  @media screen and (max-width: 1198.98px) {
+    padding: 0 1.5rem;
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "FilterList": [
+    {
+      "Module": "R0001",
+      "Filter": "No records found for input criteria provided. Please check the criteria or re-try with different values"
+    },
+    {
+      "Module": "R0002",
+      "Filter": "Provider selection criteria needed for this event. Either NPI or Provider ID or TAX Id must be specified."
+    },
+    {
+      "Module": "R0003",
+      "Filter": "If Service Location ID is provided, provider ID must be specified"
+    },
+    {
+      "Module": "R0004",
+      "Filter": "If ProviderBusinessName is provided, NPI/Provider/TAX Id must be provided"
+    },
+    {
+      "Module": "R0005",
+      "Filter": "If FirstName is provided, NPI/Provider/TAX Id must be provided"
+    },
+    {
+      "Module": "R0006",
+      "Filter": "If LastName is provided, NPI/Provider/TAX Id must be provided"
+    },
+    {
+      "Module": "R0007",
+      "Filter": "If LocationStatusCode is provided, NPI/Provider/TAX Id must be provided"
+    },
+    {
+      "Module": "R0009",
+      "Filter": "Provider Management System could not retrieve data due to connection failure"
+    }
+  ]
+}

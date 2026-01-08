@@ -1,0 +1,136 @@
+<div class="grid-container px-3" >
+  <div class="page__title__container">
+    <div class="d-flex align-items-center">
+      <button class="back-button btn btn-link" aria-label="go back to home" title="Back to home"
+        (click)="onBackClick()"><i class="bi bi-arrow-left fs-3"></i></button>
+        <h1 class="page__title ms-3"> {{ 'dashboard:title' | dashboardLabel: dashboardId() }} </h1>
+      </div>
+      <div class="page_title__actions">
+        <app-dashboard-filters (onFilterSelect)="onApplyDashboardFilter($event)" [defaultTimeFrame]="'Last 1 Day'"></app-dashboard-filters>
+      </div>
+    </div>
+    <div class="module-filter">
+      @if(selectedModule && selectedModule !== 'All') {
+        <button type="button" class="reset__button mx-2" (click)="clearModule()" id='clearModule'> <i
+        class="fa-solid fa-filter-circle-xmark"></i> {{ 'button:clearFilter' | dashboardLabel: dashboardId() }} </button>
+      }
+      <div class="form-group">
+        <label for="moduleSelect" class="required">{{ 'filter:module' | dashboardLabel: dashboardId() }}</label>
+        <ng-select [items]="moduleOptions"  bindLabel="name"
+          bindValue="id" [clearable]="false" labelForId="moduleSelect"
+          [notFoundText]="'No options available'"
+          placeholder="Select module" (change)="selectModule($event)" [attr.data-testId]="'moduleSelect'" [(ngModel)]="selectedModule"
+          (clear)="clearModule()"></ng-select>
+      </div>
+    </div>
+    @if (showNoData) {
+      <div class="d-flex justify-content-center align-items-center my-5">
+        <img src="/assets/images/no-records-mag.png" alt="no records" class="no__records"/>
+        <span class="font-weight--bold font-size--24">{{ 'messages:noRecords' | dashboardLabel: dashboardId() }}</span>
+      </div>
+    }
+
+    @if (!showNoData) {
+      @for (widgetGroup of mftDashboardSummaryData; track widgetGroup; let i = $index) {
+        <div class="m-3">
+          <div class="group-title ms-3 my-1">
+            <h2 class="font-size--22 font-weight--600">
+              {{widgetGroup.title}}
+            </h2>
+          </div>
+          <div class='widget-container widget__stats my-3'>
+            @if (widgetGroup.widgetGroupType == widgetType.Card) {
+              @for (widget of widgetGroup.widgets; track widget) {
+                <div class='card-width'>
+                  @if (widget.type == widgetType.Card) {
+                    <app-stat-card-widget [label]="widget.title" [value]="widget.data" [prevStatValue]="widget.subText || 0" [timeFilter]="selectTimeFilter"
+                      [color]="getStatColor(widget)">{{widget.data}} {{(widget.valueType == widgetValueType.Percent ? '%' :
+                    '')}}</app-stat-card-widget>
+                  }
+                </div>
+              }
+            }
+          </div>
+          <div class='widget-container widget__charts'>
+            @if (widgetGroup.widgetGroupType == widgetType.Doughnut) {
+              @for (widget of widgetGroup.widgets || []; track widget) {
+                <div class='card-width'>
+                  @if (widget.type == widgetType.Doughnut) {
+                    <app-doughnut-chart-widget [customColorMap]="widget.colorMap || {}" [title]="widget.title" [refColumnName]="widget.colRef" (onChartClick)="onChartClick($event, widget.colRef)"
+                    [values]="widget.data"></app-doughnut-chart-widget>
+                  }
+                </div>
+              }
+            }
+          </div>
+        </div>
+      }
+      @if (this.mftDashboardDetails) {
+        <div class="m-3">
+          <div class="group-title ms-3 my-1">
+            <h2 class="font-size--22 font-weight--600">
+              {{this.mftDashboardDetails.title}}
+            </h2>
+          </div>
+          <div class='widget-container widget__table'>
+            <div class='card-width'>
+              <div class="grid__search__container d-flex justify-content-end">
+                @if (showClearButton) {
+                  <button type="button" class="reset__button mx-2" (click)="clearFilter()" id="clearFilterGrid"> <i
+                  class="fa-solid fa-filter-circle-xmark"></i> {{ 'button:clearFilter' | dashboardLabel: dashboardId() }} </button>
+                }
+                <label class="searchLabelWrap">
+                  <span class="visually-hidden">{{ 'placeholder:search' | dashboardLabel: dashboardId() }}</span>
+                  <img src="/assets/images/icons/search-magnifying.svg" alt="{{ 'placeholder:noRecordsImage' | dashboardLabel: dashboardId() }}"/>
+                  <input type="search" placeholder="{{ 'placeholder:search' | dashboardLabel: dashboardId() }}" class="searchInput" name="searchFileName" [(ngModel)]="searchText"
+                    (ngModelChange)="onSearchModelChange($event)" autocomplete="off">
+                  </label>
+                </div>
+                <app-table-widget [dataSource]="mftDashboardDetails.data" [title]="mftDashboardDetails.title" [tableSettings]="mftTableSettings" [paginationOptions]="paginationOptions"
+                  (onPageChange)="onPaginationAction($event)" (onPageSizeChange)="onPaginationAction($event)" [id]="'mftDetails'">
+                </app-table-widget>
+              </div>
+            </div>
+          </div>
+        }
+      }
+    </div>
+    <ng-template #statusTemplate let-data="data">
+      <strong class="status__chip" [ngClass]="{'success': data === 'Success', 'warning': data === 'Failure'}"> {{ data}} </strong>
+    </ng-template>
+    <ng-template #fileNameTemplate let-data="data" let-row='row'>
+      <a class="btn btn-link" (click)='viewMoreDetails(row)'> {{ data }} </a>
+    </ng-template>
+
+    <ng-template #rowDetails let-data>
+      <div class="col-12 p-3">
+        <div class="col-12 d-flex modal__heading justify-content-between">
+          <div class="font-size--18 font-weight--500 modal__title">{{ 'modal:title' | dashboardLabel: dashboardId() }} {{data.title}}</div>
+          <button mat-icon-button aria-label="Close" color="primary" (click)="closeModal()">
+            <i class="bi bi-x-lg"></i>
+          </button>
+        </div>
+        <div class="col-12 modal__body">
+          <div class="col-12 d-flex py-2 pe-2 font-weight--500 font-size--16">
+            <div class="col-3">
+              {{ 'table:col.detailsKey' | dashboardLabel: dashboardId() }}
+            </div>
+            <div class="col-8">
+              {{ 'table:col.detailsValue' | dashboardLabel: dashboardId() }}
+            </div>
+          </div>
+          @for (key of data.keys; track key) {
+            <div class="col-12 d-flex py-2 pe-2">
+              <div class="col-3 text-info">
+                {{key}}
+              </div>
+              <div class="col-8 text-light-emphasis">
+                {{data.rowData[key]}}
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    </ng-template>
+    <app-loader></app-loader>
+

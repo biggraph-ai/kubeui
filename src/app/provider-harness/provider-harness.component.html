@@ -1,0 +1,108 @@
+<div class="content">
+  <div class="container-fluid header-top">
+    <div class="page-title d-flex">
+      <a class="back-button me-3" role="button" aria-label="go back to home" title="Back to home" (click)="onBackClick()"><i class="bi bi-arrow-left fs-2"></i></a>
+      <h1>Provider Inquiry Harness</h1>
+      <hr />
+    </div>
+
+    <form (submit)="onSubmit()" class="form-inline pb-5">
+      <div class="row">
+        <div class="col-lg-2 col-sm-12">
+          <Label for="provider">Provider ID</Label>
+          <input
+            class="form-control login-input"
+            type="text"
+            name="id"
+            id="provider"
+            required="required"
+            maxlength="10"
+            placeholder="Provider ID"
+            required="true"
+            [(ngModel)]="provider.id"
+            />
+          </div>
+          <div class="col-lg-2 col-sm-12 padding button-container">
+            <button type="submit" class="btn submit-button" id="btnSubmitHarness">Submit</button>
+          </div>
+        </div>
+      </form>
+      @if (settingsData) {
+        <div>
+          @for (item of settingsData.sections; track item) {
+            <div>
+              <accordion [isAnimated]="true" aria-busy="true">
+                <accordion-group panelClass="panel-class">
+                  <div
+                    class="justify-content-between d-flex w-100 shadow-none"
+                    accordion-heading
+                    aria-busy="true"
+                    >
+                    <div class="pull-left float-left">
+                      <button
+                        class="btn btn-link btn-block justify-content-between d-flex w-100 shadow-none title"
+                        accordion-heading
+                        type="button"
+                        >
+                        <div class="pull-left float-left">
+                          {{ item.title }}
+                        </div>
+                      </button>
+                    </div>
+                    <span class="float-right pull-right" style="margin-top: 8px">
+                      <i class="bi bi-chevron-down"></i>
+                      <i class="bi bi-chevron-up"></i>
+                    </span>
+                  </div>
+                  <div>
+                    <div>
+                      @switch (item.id) {
+                        @case ('ProviderAddress') {
+                          <div
+                            style="height: 44rem; overflow: auto; overflow-x: hidden"
+                            >
+                            @for (row of item.rows; track row; let i = $index) {
+                              <div class="row">
+                                <h4>Address {{ i + 1 }}</h4>
+                                <hr class="solid" />
+                                @for (field of row; track field) {
+                                  <div class="col-6">
+                                    <dl class="row">
+                                      <dt class="col-sm-5 word-wrap--normal">{{ field.label }}</dt>
+                                      <dd class="col-sm-7">
+                                        {{ field.value }}
+                                      </dd>
+                                    </dl>
+                                  </div>
+                                }
+                              </div>
+                            }
+                          </div>
+                        }
+                        @case ('default') {
+                          <div>
+                            <div class="row">
+                              @for (field of item.fields; track field) {
+                                <div class="col-6">
+                                  <dl class="row">
+                                    <dt class="col-sm-5 word-wrap--normal">{{ field.label }}</dt>
+                                    <dd class="col-sm-7">
+                                      {{ field.value }}
+                                    </dd>
+                                  </dl>
+                                </div>
+                              }
+                            </div>
+                          </div>
+                        }
+                      }
+                    </div>
+                  </div>
+                </accordion-group>
+              </accordion>
+            </div>
+          }
+        </div>
+      }
+    </div>
+  </div>

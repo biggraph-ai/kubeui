@@ -1,0 +1,338 @@
+{
+  "ProviderInformation": {
+      "ProviderDemographics": {
+          "ProviderId": "2000",
+          "TaxId": "324234",
+          "NationalProviderIdentifier": "11",
+          "Prefix": "123",
+          "FirstName": "JOSH",
+          "MiddleName": "ROGER",
+          "LastName": "SMITH",
+          "Suffix": "CNP",
+          "SSN": "45324512",
+          "Gender": "M",
+          "EntityType": "I",
+          "ProviderName": "JOSHROGERSMITH",
+          "ProviderBusinessName": "JOSHROGERSMITH",
+          "ProviderTaxName": "JOSH",
+          "DateOfBirth": "2018-04-25T14:05:15.953Z",
+          "DateOfDeath": "2018-04-25T14:05:15.953Z",
+          "MedicareInd": "1"
+      },
+      "ProviderAddress": {
+          "Address": [
+              {
+                  "AddressType": "S",
+                  "AddressLine1": "2400CORPORATEEXCHANGEDR",
+                  "AddressLine2": "2400CORPORATEEXCHANGEDR",
+                  "City": "NJ",
+                  "State": "NY",
+                  "CountyCode": "25",
+                  "ZipCode5": "43231",
+                  "ZipCode4": "4323",
+                  "Country": "US",
+                  "AddressLatitude": -23.5,
+                  "AddressLongitude": 246.5,
+                  "AddressName": "GIRISH",
+                  "PhoneNumber1": "6145555555",
+                  "PhoneNumberExt1": "5555",
+                  "PhoneNumber2": "614666666",
+                  "PhoneNumberExt2": "3242345",
+                  "AddressContactName": "PRIMARYSERVICEMANGER",
+                  "AddressContactEmail": "PRIMARYSERVICE@MAXIMUS.COM",
+                  "EffectiveDate": "2018-04-25T14:05:15.953Z",
+                  "EndDate": "2018-04-25T14:05:15.953Z",
+                  "BorderStateIndicator": "s",
+                  "PracticeLocAdrAsscnKEY": "string",
+                  "AddressKEY": "string"
+              }
+
+          ]
+      },
+      "ProviderContact": {
+          "Contact": [
+              {
+                  "PreferredCommunicationMethod": "",
+                  "PhoneNumber": "6145555555",
+                  "PhoneNumberExt": "6666",
+                  "EmailAddress": "PRIMARYSERVICE@MAXIMUS.COM",
+                  "ProviderServiceLocationKEY": "Key1",
+                  "PracticeLocationKEY": "Key2"
+              }
+          ]
+      },
+      "ProviderApplication": {
+          "Application": [
+              {
+                  "ApprovalDate": "2018-04-25T14:05:15.953Z",
+                  "ApplicationCreatedDate": "2018-04-25T14:05:15.953Z",
+                  "ApplicationId": "539992",
+                  "EnrollMethodCode": "",
+                  "StatePlanEnrollCode": "",
+                  "ProvEnrollStatusCode": "",
+                  "EffectiveDate": "2018-04-25T14:05:15.953Z",
+                  "EndDate": "2018-04-25T14:05:15.953Z",
+                  "CountyCode": "25",
+                  "ProvApplicationKEY": ""
+              }
+          ]
+      },
+      "ProviderServiceLocation": {
+          "ServiceLocation": [
+              {
+                  "LocationName": "JOSHSMITH",
+                  "EffectiveDate": "2022-06-07T23:27:35.775Z",
+                  "EndDate": "2022-06-07T23:27:35.775Z",
+                  "ProviderTypeCode": "72",
+                  "NPI": "",
+                  "NewPatientIndicator": "N",
+                  "EnrollmentType": "I",
+                  "PCPStatusCode": "",
+                  "ProviderServiceLocationKEY": "KEY1",
+                  "PracticeLocationKEY": "KEY2",
+                  "PreferredCommunicationMethod": "string",
+                  "PhoneNumber": "6145555555",
+                  "PhoneNumberExt": "9999",
+                  "EmailAddress": "PRIMARYSERVICE@MAXIMUS.COM",
+                  "ServiceLocationAddress": {
+                      "Address": [
+                          {
+                              "AddressType": "M",
+                              "AddressLine1": "2400CORPORATEEXCHANGEDR",
+                              "AddressLine2": "",
+                              "City": "COLUMBUS",
+                              "State": "OH",
+                              "CountyCode": "25",
+                              "ZipCode5": "43231",
+                              "ZipCode4": "7605",
+                              "Country": "US",
+                              "AddressLatitude": 40.100689,
+                              "AddressLongitude": -82.946665,
+                              "AddressName": "PRIMARYSERVICEMANGER",
+                              "PhoneNumber1": "6145555555",
+                              "PhoneNumberExt1": "999",
+                              "PhoneNumber2": "614666666",
+                              "PhoneNumberExt2": "8888",
+                              "AddressContactName": "RIMARYSERVICEMANGER",
+                              "AddressContactEmail": "PRIMARYSERVICE@MAXIMUS.COM",
+                              "EffectiveDate": "2022-06-07T23:27:35.775Z",
+                              "EndDate": "2022-06-07T23:27:35.775Z",
+                              "BorderStateIndicator": "",
+                              "PracticeLocAdrAsscnKEY": "key1",
+                              "AddressKEY": "key1"
+                          }
+                      ]
+                  },
+                  "ProviderOwnership": {
+                      "OwnershipDetails": [
+                          {
+                              "OwnerType": "D",
+                              "EffectiveDate": "2022-06-07T23:27:35.775Z",
+                              "EndDate": "2022-06-07T23:27:35.775Z",
+                              "OwnPercentage": 50,
+                              "OwnershipKEY": "key1"
+                          }
+                      ],
+                      "OwnerOrganization": [
+                          {
+                              "OrgTaxIdNumber": "123",
+                              "OwnerOrgName": "Director"
+                          }
+                      ],
+                      "OwnerIndividual": [
+                          {
+                              "FirstName": "GIRISH",
+                              "MiddleName": "ROGER",
+                              "LastName": "MANJUNATH",
+                              "DateOfBirth": "2022-06-07T23:27:35.775Z",
+                              "SSN": "45324512"
+                          }
+                      ],
+                      "OwnerAddress": {
+                          "Address": [
+                              {
+                                  "AddressLine1": "2400CORPORATEEXCHANGEDR",
+                                  "AddressLine2": "",
+                                  "City": "COLUMBUS",
+                                  "State": "OH",
+                                  "CountyCode": "25",
+                                  "ZipCode5": "43231",
+                                  "ZipCode4": "7605"
+                              }
+                          ],
+                          "OwnerRelationship": {
+                              "Relationship": [
+                                  {
+                                      "Relationship1SSN": "123",
+                                      "RelationType": "",
+                                      "EffectiveDate": "2022-06-07T23:27:35.775Z",
+                                      "EndDate": "2022-06-07T23:27:35.775Z",
+                                      "OwnerRelationshipKEY": ""
+                                  }
+                              ]
+                          }
+                      }
+                  },
+                  "ProviderManagedEmployees": {
+                      "ManagedEmployee": [
+                          {
+                              "FirstName": "GIRISH",
+                              "MiddleName": "ROGER",
+                              "LastName": "MANJUNATH",
+                              "DateOfBirth": "2022-06-07T23:27:35.775Z",
+                              "SSN": "45324512",
+                              "EffectiveDate": "2022-06-07T23:27:35.775Z",
+                              "EndDate": "2022-06-07T23:27:35.775Z",
+                              "ProvMngdEmplykey": ""
+                          }
+                      ]
+                  },
+                  "ProviderContracts": {
+                      "Contracts": [
+                          {
+                              "AffiliatedProgramId": "",
+                              "EffectiveDate": "2022-06-07T23:27:35.775Z",
+                              "EndDate": "2022-06-07T23:27:35.775Z",
+                              "AffiliationStatusReason": "",
+                              "PgmContractKEY": ""
+                          }
+                      ]
+                  },
+                  "ProviderEFTEnrollment": {
+                      "EFTEnrollment": [
+                          {
+                              "EFTEnrollmentId": "",
+                              "EffectiveDate": "2022-06-07T23:27:35.775Z",
+                              "EndDate": "2022-06-07T23:27:35.775Z",
+                              "FinancialInstitutionAccountNumber": "",
+                              "FinancialInstitutionAccountType": "",
+                              "FinancialInstitutionName": "",
+                              "FinancialInstitutionRoutingNumber": "",
+                              "ProviderContactFirstName": "",
+                              "ProviderContactLastName": "",
+                              "ProviderContactMiddleName": "",
+                              "ProviderContactPhoneNumber": "",
+                              "ProviderContactPhoneNumberExtension": "",
+                              "ProviderContactTitle": "",
+                              "ProvEFTEnrollmentSrcKey": ""
+                          }
+                      ]
+                  },
+                  "ProviderCategoryServices": {
+                      "CategoryServices": [
+                          {
+                              "ProviderServiceCategory": "",
+                              "EffectiveDate": "2022-06-07T23:27:35.775Z",
+                              "EndDate": "2022-06-07T23:27:35.775Z",
+                              "ProvServicesKEY": ""
+                          }
+                      ]
+                  },
+                  "ProviderLanguage": {
+                      "Language": [
+                          {
+                              "Language": "",
+                              "IsActive": "",
+                              "ProvLangKEY": ""
+                          }
+                      ]
+                  },
+                  "ProviderLicense": {
+                      "License": [
+                          {
+                              "LicenseNumber": "",
+                              "LicenseStateCode": "",
+                              "LicenseIssueBoardNotes": "",
+                              "EffectiveDate": "2022-06-07T23:27:35.775Z",
+                              "EndDate": "2022-06-07T23:27:35.775Z",
+                              "ProvLicenseKEY": ""
+                          }
+                      ]
+                  },
+                  "ProviderCertification": {
+                      "Certification": [
+                          {
+                              "CertificateNumber": "",
+                              "CertificateType": "",
+                              "EffectiveDate": "2022-06-07T23:27:35.775Z",
+                              "EndDate": "2022-06-07T23:27:35.775Z",
+                              "ProvCertificationKEY": ""
+                          }
+                      ]
+                  },
+                  "ProviderIdentifier": {
+                      "Identifier": [
+                          {
+                              "IdentifierTypeCode": "",
+                              "IdentifierID": "",
+                              "EffectiveDate": "2022-06-07T23:27:35.775Z",
+                              "EndDate": "2022-06-07T23:27:35.775Z",
+                              "ProvIdentifierKEY": ""
+                          }
+                      ]
+                  },
+                  "ProviderFacility": {
+                      "Facility": [
+                          {
+                              "BedTypeCode": "",
+                              "BedCount": 1,
+                              "EffectiveDate": "2022-06-07T23:27:35.775Z",
+                              "EndDate": "2022-06-07T23:27:35.775Z",
+                              "ProvFacilityKEY": ""
+                          }
+                      ]
+                  },
+                  "ProviderTaxonomy": {
+                      "Taxonomy": [
+                          {
+                              "TaxonomyCode": "",
+                              "EffectiveDate": "2022-06-07T23:27:35.775Z",
+                              "EndDate": "2022-06-07T23:27:35.775Z",
+                              "ProvTaxonomyKEY": ""
+                          }
+                      ]
+                  },
+                  "ProviderSpecialty": {
+                      "Specialty": [
+                          {
+                              "PrimarySpecialtyIndicator": "",
+                              "SpecialtyCode": "",
+                              "EffectiveDate": "2022-06-07T23:27:35.775Z",
+                              "EndDate": "2022-06-07T23:27:35.775Z",
+                              "ProvSpecialtyKEY": ""
+                          }
+                      ]
+                  },
+                  "ProviderRestrictions": {
+                      "Restriction": [
+                          {
+                              "ReviewType": "",
+                              "ReviewReason": "",
+                              "RestrictionClass": "",
+                              "ClaimType": "",
+                              "IncludeExcludeIndicator": "",
+                              "LowCode": "",
+                              "HighCode": "",
+                              "EffectiveDate": "2022-06-07T23:27:35.775Z",
+                              "EndDate": "2022-06-07T23:27:35.775Z",
+                              "ProvRestrictionKEY": ""
+                          }
+                      ]
+                  }
+              }
+          ]
+      }
+  },
+  "SITransactionKey": "f953f3c5-c546-4ddc-a4ac-3fe0c8c52791",
+  "ModuleTransactionId": "123333",
+  "AdditionalModuleTransactionId": "32423456g",
+  "ResponseCode": "1001",
+  "ResponseType": "Success",
+  "ResponseSource": "PRV",
+  "ResponseMessage": "Record(s) Found",
+  "ResponseDetails": "Response Details",
+  "BusinessFlow": "InquireProvider",
+  "StateCode": "NJ",
+  "RequestorSystem": "MEM",
+  "RequestTimestamp": "1111"
+}

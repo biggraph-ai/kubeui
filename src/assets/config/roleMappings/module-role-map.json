@@ -1,0 +1,11 @@
+{
+  "moduleAccess": {
+    "mem": ["gwt_int_si_appmetrics_batch_mem_user"],
+    "prv": ["gwt_int_si_appmetrics_batch_prv_user"],
+    "clm": ["gwt_int_si_appmetrics_batch_clm_user"],
+    "evv": ["gwt_int_si_appmetrics_batch_evv_user"],
+    "cmm": ["gwt_int_si_appmetrics_batch_cmm_user"],
+    "dms": ["gwt_int_si_appmetrics_batch_dms_user"]
+  },
+  "adminAccess": ["gwt_int_si_appmetrics_batch_user", "gwt_int_si_gwt_internal"]
+}

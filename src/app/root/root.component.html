@@ -1,0 +1,5 @@
+@if (authService.isAuthenticated$ | async) {
+  <app-header (hamburger)="menuSlide()"></app-header>
+  <router-outlet></router-outlet>
+}
+

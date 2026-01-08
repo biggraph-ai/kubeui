@@ -1,0 +1,64 @@
+.content {
+  position: relative;
+  height: calc(100vh - 66px);
+  display: flex;
+  background: #f7f7fa;
+  margin-top: 60px;
+  overflow: auto;
+}
+
+.title {
+  font-size: 34px;
+  font-family: "Poppins", Arial, sans-serif;
+  font-weight: 900;
+}
+
+.login-button {
+  width: 10%;
+  background-color: #2b3a44;
+  color: #01eeae;
+  cursor: pointer;
+  padding: 5px;
+}
+
+.login-button:hover {
+  background-color: #00eeae;
+  color: #2b3a44;
+  cursor: pointer;
+}
+
+@media screen and (max-width: 390px) and (orientation: portrait) {
+  .container {
+    display: flex;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .login-button {
+    width: 100%;
+  }
+}
+
+@media screen and (min-width: 743px) and (max-width: 1157px) and (orientation: landscape) {
+  .login-button {
+    width: 40%;
+  }
+
+  .container {
+    display: flex;
+    justify-content: center;
+  }
+}
+
+@media screen and (min-width: 400px) and (max-width: 800.02px) and (orientation: portrait) {
+  .container {
+    display: flex;
+    justify-content: center;
+  }
+
+  .login-button {
+    width: 100%;
+  }
+}
+
+

@@ -1,0 +1,53 @@
+@if (announcements().length) {
+  <div class="user-annoucements" role="alert" (mouseover)="onMouseOver()" (mouseout)="onMouseOut()">
+    <div class="row annoucement__container">
+      <div class="col-2 d-flex justify-content-end align-items-center">
+        <button type="button" class="btn alert__navigation h-50" aria-label="Previous announcement" id="btnPrev" (click)="navigateAnnouncement(Navigation.prev)">
+          <i class="fa-solid fa-chevron-left fs-5"></i>
+        </button>
+      </div>
+      <div class="col-8 d-flex flex-column align-items-center">
+        <div
+          #alertBody
+          class="alert__body font-size--16 font-weight--400 alert__body__truncate w-100"
+          role="alert"
+          [popover]="isTextTruncated() ? currentAnnouncement().Body : ''"
+          triggers="mouseenter:mouseleave"
+          popoverClass="custom-popover">
+          <i class="fa-solid fa-circle-info"></i>
+          @if (currentAnnouncement().Title && currentAnnouncement().Title.length > 0) {
+            <span class="font-weight--500 ms-1">
+              {{currentAnnouncement().Title}}:
+            </span>
+          }
+          <span class="ms-1">
+            {{currentAnnouncement().Body}}
+          </span>
+          <div class="sr-only sr-only-focusable">{{currentAnnouncement().Body}}</div>
+        </div>
+        <div class="alert__navigation mt-auto">
+          @if (announcements().length > 1) {
+            <div>
+              {{current() + 1}} of {{announcements().length}}
+            </div>
+          } @else {
+            <div class="d-flex">
+              @for (item of announcements(); track item; let idx = $index) {
+                <i class="me-1 fa-solid"
+                   [class.fa-circle]="idx !== current()"
+                   [class.fa-circle-dot]="idx === current()"></i>
+              }
+            </div>
+          }
+        </div>
+      </div>
+      <div class="col-2 d-flex justify-content-start align-items-center">
+        <button type="button" class="btn alert__navigation h-50" aria-label="Next announcement" id="btnNext" (click)="navigateAnnouncement(Navigation.next)">
+          <i class="fa-solid fa-chevron-right fs-5"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+}
+
+

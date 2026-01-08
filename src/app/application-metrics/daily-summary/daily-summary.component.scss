@@ -1,0 +1,64 @@
+:host {
+  display: block;
+  padding: 1rem;
+}
+
+.widget-container {
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: 1fr;
+
+  &.widget__stats {
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)) !important
+  }
+}
+
+::ng-deep .panel-heading.card-header {
+  background-color: #ffffff;
+  color: #2b3a44;
+  font-family: var(--primary-font);
+  font-weight: 600 !important;
+  padding: 1rem !important;
+}
+
+::ng-deep .panel {
+  .bi-chevron-down {
+    display: none;
+  }
+  .bi-chevron-up {
+    display: block;
+    font-size: 1.5rem;
+  }
+
+  &.panel-open {
+    .bi-chevron-down {
+      display: block;
+      font-size: 1.5rem;
+    }
+    .bi-chevron-up {
+      display: none;
+    }
+    .panel-class {
+      border-top: 2px solid #009681;
+    }
+  }
+}
+
+::ng-deep .panel-class {
+  border-top: 1px solid #ced4da;
+  border-left: 1px solid #ced4da;
+  border-right: 1px solid #ced4da;
+  border-radius: 0;
+
+  @media screen and (max-width: 700px) and (orientation: portrait) {
+    .panel-body {
+      padding: 0 !important;
+    }
+  }
+}
+
+.panel-title {
+  font-family: var(--primary-font);
+}
+
+

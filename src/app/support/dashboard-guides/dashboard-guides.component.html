@@ -1,0 +1,74 @@
+<div class="dasbhoard-guides m-2">
+  <div class="card-container col-md-12 col-sm-12 flex-wrap d-flex gap-4">
+    @for (guide of dashboards; track guide) {
+      @if (!showGuideCard) {
+        <div class="guide-card col-md-3 col-sm-2 card"
+          [attr.aria-label]="guide.label">
+          <div class="align-items-center card-body d-flex flex-column" (click)="onCardClick(guide)" id="guideCard_{{guide.code}}">
+            @if (guide.logo) {
+              <img [src]="guide.logo || '../../../assets/icons/settings-icon.svg'" height="55px" class="my-2"
+                alt="logo for {{guide.label}}">
+            }
+            <h1 class="font-size--20 text-center"> {{guide.label}}</h1>
+            <p class="font-size--12 font-size--14 mt-2 text-center">
+              {{guide.description}}
+            </p>
+          </div>
+        </div>
+      }
+    }
+    @if (showGuideCard) {
+      <div>
+        <ng-container [ngTemplateOutlet]="guideCard"></ng-container>
+      </div>
+    }
+  </div>
+</div>
+
+<ng-template #guideCard>
+  <div class="card content-card">
+    <div class="card-body">
+      <div class="card-header col-md-12 d-flex flex-row justify-content-between py-3">
+        <div class="d-flex align-items-center">
+          @if (currentGuide.logo) {
+            <img [src]="currentGuide.logo || '../../../assets/icons/settings-icon.svg'" height="40px" class="mx-2"
+              alt="logo for {{currentGuide.label}}">
+          }
+          <span>
+            <h2 class="font-size--20"> {{currentGuide.label}}</h2>
+          </span>
+        </div>
+        <div class="close">
+          <button type="button" class="btn btn-link" id="btnClose" title="close" [attr.aria-label]="'close'"
+            (click)="onCardClose(currentGuide.code)"><i class="bi bi-x-lg"></i></button>
+          </div>
+        </div>
+        <div class="card-content  m-2">
+          <div class="card-overview px-3">
+            @if (showNoContent && !currentGuideContent) {
+              <div class="d-flex justify-content-center align-items-center p-5">
+                <h3> Help content is not available for this dashboard. </h3>
+              </div>
+            }
+            @for (item of currentGuideContent?.summary; track item) {
+              @if ((item.content | typeCheck) === 'string') {
+                <p [innerHtml]="item.content | safeHtml" class="card-summary"></p>
+              }
+              @if ((item.content | typeCheck) === 'array') {
+                @for (item of item.content; track item) {
+                  <p [innerHtml]="item | safeHtml" class="card-summary"></p>
+                }
+              }
+            }
+          </div>
+          <div class="card-faq">
+            <app-faq-section [faqs]="currentGuideContent?.faqs"></app-faq-section>
+          </div>
+        </div>
+      </div>
+    </div>
+  </ng-template>
+  @if (showImagePreview && previewImageSrc.length) {
+    <app-image-preview [currentImage]="previewImageSrc" (closeLightbox)="onPreviewClose()"
+    [isVisible]="showImagePreview"></app-image-preview>
+  }

@@ -1,0 +1,10 @@
+{
+  "gwt_int_si_gwt_internal": "aad-sip-nj-dev-gwt-internal,si-nj-dev2-gwt-internal",
+  "gwt_int_si_opentext_user": "aad-sip-nj-dev-opentext-user,si-nj-dev2-opentext-user",
+  "gwt_int_si_appmetrics_user": "aad-sip-nj-dev-appmetrics-user",
+  "gwt_int_si_apm_user": "aad-sip-nj-dev-apm-user",
+  "gwt_int_si_prv_admin": "aad-sip-nj-dev-prv-admin,kc-sip-nj-dev-prv-admin,si-nj-dev2-prv-admin",
+  "gwt_int_si_mem_admin": "aad-sip-nj-dev-mem-admin,si-nj-dev2-mem-admin",
+  "gwt_int_si_prv_app_user": "aad-sip-nj-dev-prv-app-user",
+  "gwt_int_si_mem_app_user": "aad-sip-nj-dev-mem-app-user"
+}

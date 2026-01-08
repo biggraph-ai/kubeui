@@ -1,0 +1,63 @@
+[
+  {
+    "type": "summary",
+    "content": [
+      "<h1>Overview</h1>",
+      "<p>The User Monitoring Dashboard, a powerful tool designed to give you comprehensive insights into user behavior and application performance. This dashboard is crafted to help you understand your users better, optimize their experience, and make data-driven decisions.</p>",
+      "<h2>User Demographics</h2>",
+      "<p>Gain valuable insights into who your users are with detailed demographic data including continent, country and state.</p>",
+      "<h2>Sessions</h2>",
+      "<p>Track user engagement with metrics showing how often users interact with your application, session durations, and visit frequencies. Gauge user activity levels and identify engagement trends.</p>",
+      "<h2>Trends</h2>",
+      "<p>Analyze emerging patterns over time to understand shifts in peak usage times, growing interest in features, or evolving user preferences. Use these insights to adapt and stay ahead of user needs.</p>",
+      "<h2>Application Usage</h2>",
+      "<p>Explore how different features of your application are utilized. Break down usage statistics to see which functionalities are most popular and how users navigate your platform.</p>"
+    ]
+  },
+  {
+    "question": "User Sessions",
+    "type": "faq",
+    "content": [
+      "<div class='snapshot'> <img alt='Graph showing user sessions metrics such as total sessions, session duration, and page views per session' src='/assets/support/images/platform/rum_user_sessions.jpg' /> </div>",
+      "<p class='ms-0'> This section provides an overview of user engagement with your site through various metrics such as total sessions, average session duration, page views per session, top visited pages, and browser/device insights.</p>",
+      "<h2> Session Trends - </h2>",
+      "<p class='ms-0'> Here you can see how user sessions fluctuate over time with line graphs that display trends in number of user sessions over the current week and the past week.</p>",
+      "<h2> Pages Insights - </h2>",
+      "<p class='ms-0'> This widget shows which pages have the highest view hits. This metric helps to understand what page a user spends most time on and could help you to identify potential areas for improvements.</p>",
+      "<h2> Operating Systems - </h2>",
+      "<p class='ms-0'> The bar graph breaks down the operating systems users are on during their sessions.</p>",
+      "<h2> Devices Usage- </h2>",
+      "<p class='ms-0'> The bar graph breaks down the devices (Desktop/Mobile/Tablet) users are on during their sessions.</p>",
+      "<h2> Browser Usage Timeline - </h2>",
+      "<p class='ms-0'> This timeline gives insights into browser usage over selected periods. It's useful for ensuring compatibility across frequently used browsers.</p>"
+    ]
+  },
+  {
+    "question": "User Trends",
+    "type": "faq",
+    "content": [
+      "<div class='snapshot'> <img alt='Graph displaying user trends and UI funnel analysis over different stages of website interaction' src='/assets/support/images/platform/rum_user_trends.jpg' /> </div>",
+      "<h2> UI Funnel Analysis - </h2>",
+      "<p class='ms-0'> This section provides a visual representation of user interactions through different stages of your website. It helps in identifying where users drop off and how many proceed through each stage.</p>",
+      "<h2> Conversion and Drop-off Rates - </h2>",
+      "<p class='ms-0'> The right side of the funnel shows the overall conversion rate and the drop-off rate. These metrics are crucial for understanding user engagement and identifying areas for improvement.</p>"
+    ]
+  },
+  {
+    "question": "Application Usage",
+    "type": "faq",
+    "content": [
+      "<div class='snapshot'> <img alt='Graph showing application usage metrics such as session duration, page views per session, and actions performed per session' src='/assets/support/images/platform/rum_application_usage.jpg' /> </div>",
+      "<h2> Session Metrics - </h2>",
+      "<p class='ms-0'> This metric provides the metrics on session duration, page views per sessions, actions performed per session, and errors logged per session.</p>",
+      "<h2> Usage metrics based on first visited page: </h2>",
+      "<p class='ms-0'> This grid metric shows the application usage based on users' first visited page. It shows the counts of visits, average time spent on each view, average view time, and average count of actions performed on each page.</p>",
+      "<h2> Usage metrics based on last visited page: </h2>",
+      "<p class='ms-0'> This grid metric shows the application usage based on users' last visited page. It shows the counts of visits, average time spent on each view, average view time, and average count of actions performed on each page.</p>",
+      "<h2> Sessions by Device Type: </h2>",
+      "<p class='ms-0'> The radar graph shows the distribution of sessions based on device types (Desktop/Mobile).</p>",
+      "<h2> Page view comparison:  </h2>",
+      "<p class='ms-0'> This trend chart shows the page view counts from the previous week versus the current week.</p>"
+    ]
+  }
+]

@@ -1,0 +1,25 @@
+<mat-accordion multi>
+  @for (faq of faqContent; track faq) {
+    <mat-expansion-panel class="expansion-panel-custom" expanded="true">
+      <mat-expansion-panel-header>
+        <mat-panel-title>
+          <h1 class="font-size--22 font-weight--500">
+            {{ faq.question }}
+          </h1>
+        </mat-panel-title>
+      </mat-expansion-panel-header>
+      @if ((faq.content | typeCheck) === 'string') {
+        <p [innerHtml]="faq.content | safeHtml" class="faq-content"></p>
+      }
+      @if ((faq.content | typeCheck) === 'array') {
+        @for (item of faq.content; track item) {
+          <p [innerHtml]="item | safeHtml" class="faq-content"></p>
+        }
+      }
+    </mat-expansion-panel>
+  }
+</mat-accordion>
+@if (showImagePreview && previewImageSrc.length) {
+  <app-image-preview [currentImage]="previewImageSrc" (closeLightbox)="onPreviewClose()"
+  [isVisible]="showImagePreview"></app-image-preview>
+}

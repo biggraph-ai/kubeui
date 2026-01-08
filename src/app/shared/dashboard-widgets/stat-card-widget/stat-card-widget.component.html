@@ -1,0 +1,19 @@
+<mat-card appearance="outlined" class="dashboard-card mat-elevation-z0" [id]='id'>
+  <mat-card-header class="stat-card-title">
+    <mat-card-title>
+      <span> {{label}} </span>
+    </mat-card-title>
+  </mat-card-header>
+
+  <mat-card-content class="dashboard-card-content font-weight--600" [ngStyle]="{'color': color != '' ? color : ''}" (click)='onCardContentClick()'>
+    <div class='stat-value font-weight--600'>
+      <ng-content></ng-content>
+    </div>
+    @if (mainStatValue >= 0 && prevStatValue >=0) {
+      <div class="sub-text font-size--14">
+        {{ getTimeFilterText() }} :
+        <span> {{ prevStatValue }}</span>
+      </div>
+    }
+  </mat-card-content>
+</mat-card>

@@ -1,0 +1,113 @@
+<div class="grid-container px-3">
+  <div class="page__title__container mb-4">
+    <div class="d-flex align-items-center">
+      <button class="back-button btn btn-link" aria-label="go back to home" title="Back to home"
+        (click)="onBackClick()"><i class="bi bi-arrow-left fs-3"></i></button>
+        <h1 class="page__title ms-3"> {{ this.pageTitle }}</h1>
+      </div>
+      <div class="page_title__actions d-flex">
+        <div class="filter__text mx-3 p-2">
+          {{this.selectTimeFilter}}
+        </div>
+        <button class="custom__button reset__button" type="button" (click)="refreshDailySummary()" title="{{'placeholder:refresh' | dashboardLabel: dashboardId() }}">
+          {{'button:refresh' | dashboardLabel: dashboardId() }} <i class="bi bi-arrow-clockwise"></i>
+        </button>
+      </div>
+    </div>
+    @if (showNoData) {
+      <div class="d-flex justify-content-center align-items-center my-5">
+        <img src="/assets/images/no-records-mag.png" alt="no records" class="no__records" />
+        <span class="font-weight--bold font-size--24">{{'messages:noRecords' | dashboardLabel: dashboardId() }}</span>
+      </div>
+    }
+
+    @if (!showNoData) {
+      @if (mftSummary) {
+        <div>
+          <div class="group-title ms-1 my-1">
+            <h2 class="font-size--22 font-weight--600">
+              {{mftSummary.title}}
+            </h2>
+          </div>
+          <div class='widget-container widget__stats my-3'>
+            @for (widget of mftSummary.widgets; track widget) {
+              <div class='card-width'>
+                @if (widget.type == widgetType.Card) {
+                  <app-stat-card-widget [label]="widget.title"
+                    [prevStatValue]="widget.subText || 0" [value]="widget.data" [timeFilter]='selectTimeFilter'
+                    [color]="getStatColor(widget) || ''">{{widget.data}} {{(widget.valueType == widgetValueType.Percent ? '%' :
+                    '')}}
+                  </app-stat-card-widget>
+                }
+              </div>
+            }
+          </div>
+        </div>
+      }
+      @if (dailySummaryWidgets && showModuleLevelSummary) {
+        <accordion [isAnimated]="true" aria-busy='true'>
+          @for (item of modules; track item) {
+            <accordion-group panelClass="panel-class" [isOpen]='true' class='my-3'>
+              <div class="justify-content-between d-flex w-100 shadow-none" accordion-heading aria-busy="true">
+                <div class="pull-left float-left">
+                  <a class="btn btn-link btn-block justify-content-between d-flex w-100 shadow-none panel-title"
+                    accordion-heading role="button">
+                    <div class="pull-left float-left">
+                      <h2 class="font-size--20 font-weight--600">
+                        {{item.name}}
+                      </h2>
+                    </div>
+                  </a>
+                </div>
+                <span class="float-right pull-right" style="margin-top: 8px">
+                  <i class="bi bi-chevron-down"></i>
+                  <i class="bi bi-chevron-up"></i>
+                </span>
+              </div>
+              @if (dailySummaryWidgets[item.code]) {
+                <div>
+                  @if (dailySummaryWidgets[item.code].transactions) {
+                    <div class="group-title ms-1 my-1">
+                      <h2 class="font-size--22 font-weight--600">
+                        {{dailySummaryWidgets[item.code].transactions.title}}
+                      </h2>
+                    </div>
+                    <div class='widget-container widget__stats my-3'>
+                      @for (widget of dailySummaryWidgets[item.code].transactions.widgets; track widget) {
+                        <div class='card-width'>
+                          <app-stat-card-widget [label]="widget.title"
+                            [prevStatValue]="widget.subText || 0" [value]="widget.data" [timeFilter]='selectTimeFilter'
+                            [color]="getStatColor(widget) || ''">{{widget.data}} {{(widget.valueType == widgetValueType.Percent ? '%' :
+                            '')}}
+                          </app-stat-card-widget>
+                        </div>
+                      }
+                    </div>
+                  }
+                  @if (dailySummaryWidgets[item.code].errors) {
+                    <div class="group-title ms-1 my-1">
+                      <h2 class="font-size--22 font-weight--600">
+                        {{dailySummaryWidgets[item.code].errors.title}}
+                      </h2>
+                    </div>
+                    <div class='widget-container widget__stats my-3'>
+                      @for (widget of dailySummaryWidgets[item.code].errors.widgets; track widget) {
+                        <div class='card-width'>
+                          <app-stat-card-widget [label]="widget.title"
+                            [prevStatValue]="widget.subText || 0" [value]="widget.data" [timeFilter]='selectTimeFilter'
+                            [color]="getStatColor(widget) || ''">{{widget.data}} {{(widget.valueType == widgetValueType.Percent ? '%' :
+                            '')}}
+                          </app-stat-card-widget>
+                        </div>
+                      }
+                    </div>
+                  }
+                </div>
+              }
+            </accordion-group>
+          }
+        </accordion>
+      }
+    }
+  </div>
+  <app-loader></app-loader>

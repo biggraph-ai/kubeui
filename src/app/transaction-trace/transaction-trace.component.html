@@ -1,0 +1,199 @@
+<div class="mx-3 grid-container container-fluidic">
+  <div class="page__title__container mb-4">
+    <div class="d-flex align-items-center">
+      <button
+        class="back-button btn btn-link"
+        [attr.aria-label]="'aria:goBackToHome' | dashboardLabel : dashboardId() : 'go back to home'"
+        [title]="'button:back' | dashboardLabel : dashboardId() : 'Back to home'"
+        (click)="onBackClick()">
+        <i class="bi bi-arrow-left fs-3"></i>
+      </button>
+      <h1 class="page__title ms-3">{{ pageTitle }}</h1>
+    </div>
+  </div>
+
+  <div class="transaction-trace">
+    <form>
+      <fieldset>
+        <div class="row d-flex">
+          <div class='align-items-end'>
+            <label for="siTxnKey" class="form-label txn-label">
+              {{ 'form:transactionKeyLabel' | dashboardLabel : dashboardId() : 'Transaction Key' }}
+              <input
+                type="text"
+                class="form-control"
+                id="siTxnKey"
+                aria-describedby="siTxnKeyHelp"
+                [placeholder]="'form:transactionKeyPlaceholder' | dashboardLabel : dashboardId() : 'Enter SI Transaction Key'"
+                [(ngModel)]="siTxnKey"
+                name="siTxnKey">
+            </label>
+            <button
+              type="button"
+              class="btn btn-primary ms-2"
+              (click)='onFindAction()'
+              id='btnFindTxn'
+              [title]="'button:findTransaction' | dashboardLabel : dashboardId() : 'Find Transaction'"
+              [attr.aria-label]="'aria:findTransaction' | dashboardLabel : dashboardId() : 'Find transaction'">
+              {{ 'button:findTransaction' | dashboardLabel : dashboardId() : 'Find Transaction' }}
+            </button>
+          </div>
+        </div>
+      </fieldset>
+    </form>
+
+    <mat-divider class='my-3'></mat-divider>
+
+    @if (transactionResponse &&  transactionResponse.txnTraces && transactionResponse.txnTraces.length) {
+      <div class="col-12 trace-information">
+        <section [attr.aria-label]="'aria:transactionInformationSection' | dashboardLabel : dashboardId() : 'Transaction information section'">
+          <mat-card class='py-4'>
+            <mat-card-title [attr.aria-label]="'aria:transactionInformation' | dashboardLabel : dashboardId() : 'Transaction information'">
+              {{ 'sections:transactionInformation' | dashboardLabel : dashboardId() : 'Transaction Information' }}
+            </mat-card-title>
+            <mat-divider inset></mat-divider>
+            @if (transactionDetail) {
+              <div class='trace-detail mb-4'>
+                <div class='details-tile'>
+                  @for (card of traceCards; track card) {
+                    <ng-container [ngTemplateOutlet]="cardTemplate"
+                      [ngTemplateOutletContext]="{ card: card}">
+                    </ng-container>
+                  }
+                </div>
+              </div>
+            }
+          </mat-card>
+          <mat-card class='mt-4' tabindex='0'>
+            <div class='mt-2 trace-table'>
+              <mat-card-title [attr.aria-label]="'aria:transactionTraceGrid' | dashboardLabel : dashboardId() : 'Transaction trace grid'">
+                {{ 'sections:traces' | dashboardLabel : dashboardId() : 'Traces' }}
+              </mat-card-title>
+              <mat-divider inset></mat-divider>
+              <div class="my-3">
+                <app-table-widget [dataSource]="transactionResponse.txnTraces" [title]="''"
+                  [tableSettings]="traceTable.columns"></app-table-widget>
+              </div>
+            </div>
+          </mat-card>
+        </section>
+
+        <section [attr.aria-label]="'aria:transactionTimelineSection' | dashboardLabel : dashboardId() : 'Transaction timeline section'" tabindex='0'>
+          <mat-card>
+            <mat-card-title [attr.aria-label]="'aria:transactionTimeline' | dashboardLabel : dashboardId() : 'Transaction timeline'">
+              {{ 'sections:timeline' | dashboardLabel : dashboardId() : 'Timeline' }}
+            </mat-card-title>
+            <mat-divider inset></mat-divider>
+            @if (events) {
+              <div class='trace-timeline'>
+                <p-timeline [value]="events" [align]="'left'" [layout]="'vertical'" styleClass="customized-timeline">
+                  <ng-template pTemplate="marker" let-event>
+                    <span class="custom-marker p-shadow-2" [style.backgroundColor]="event.color">
+                      <i [ngClass]="event.icon"></i>
+                    </span>
+                  </ng-template>
+                  <ng-template pTemplate="content" let-event>
+                    <div class="card">
+                      <div class="card-body">
+                        <h5 class="card-title">{{event.status}}</h5>
+                        <p class="card-text">
+                          {{ 'timeline:eventTime' | dashboardLabel : dashboardId() : 'Event Time' }}: {{event.date}}
+                        </p>
+                        <p class="card-text">
+                          {{ 'timeline:targetSystem' | dashboardLabel : dashboardId() : 'Target System' }}: {{event.details.targetSystem}}
+                        </p>
+                      </div>
+                    </div>
+                  </ng-template>
+                </p-timeline>
+              </div>
+            }
+          </mat-card>
+        </section>
+      </div>
+    }
+    @if (transactionResponse) {
+      <div class="col-12 transaction-details" tabindex='0'>
+      @if (requestDetails && requestDetails.length) {
+        <div>
+          <mat-card class='py-4' [attr.aria-label]="'aria:transactionDetailsSection' | dashboardLabel : dashboardId() : 'Transaction details section'">
+            <mat-card-title [attr.aria-label]="'aria:transactionDetails' | dashboardLabel : dashboardId() : 'Transaction details'">
+              {{ 'sections:transactionDetails' | dashboardLabel : dashboardId() : 'Transaction Details' }}
+            </mat-card-title>
+            <mat-divider inset></mat-divider>
+            <div class='trace-detail mb-4'>
+              @if (requestDetails.length) {
+                <div>
+                  <h3 class='my-3 font-size--20'>
+                    {{ 'sections:requestDetails' | dashboardLabel : dashboardId() : 'Request Details' }}
+                  </h3>
+                  <app-table-widget
+                    [dataSource]="requestDetails"
+                    [title]="'sections:requestDetails' | dashboardLabel : dashboardId() : 'Request Details'"
+                    [tableSettings]="requestTable.columns"
+                    [id]="'txnReqDetails'">
+                  </app-table-widget>
+                </div>
+              }
+              @if (responseDetails.length) {
+                <div>
+                  <h3 class='my-3 font-size--20'>
+                    {{ 'sections:responseDetails' | dashboardLabel : dashboardId() : 'Response Details' }}
+                  </h3>
+                  <app-table-widget
+                    [dataSource]="responseDetails"
+                    [title]="'sections:responseDetails' | dashboardLabel : dashboardId() : 'Response Details'"
+                    [tableSettings]="responseTable.columns"
+                    [id]="'txnResDetails'">
+                  </app-table-widget>
+                </div>
+              }
+              @if (errorDetails.length) {
+                <div>
+                  <h3 class='my-3 font-size--20'>
+                    {{ 'sections:errorDetails' | dashboardLabel : dashboardId() : 'Error Details' }}
+                  </h3>
+                  <app-table-widget
+                    [dataSource]="errorDetails"
+                    [title]="'sections:errorDetails' | dashboardLabel : dashboardId() : 'Error Details'"
+                    [tableSettings]="errorsTable.columns"
+                    [id]="'txnErrDetails'">
+                  </app-table-widget>
+                </div>
+              }
+            </div>
+          </mat-card>
+        </div>
+      }
+      </div>
+    }
+    <ng-template #cardTemplate let-card='card'>
+      <div class="card border-left-primary shadow h-100 py-2">
+        <div class="card-body">
+          <div class="row no-gutters align-items-center">
+            <div class="col mr-2">
+              <div class="text-xs font-weight-bold text-primary text-uppercase mb-3"
+                   [attr.aria-label]="card?.title">
+                {{card?.title}}
+              </div>
+              <div class="card-body-text mb-0 font-weight-bold text-gray-800 font-size--14"
+                   [attr.aria-label]="transactionDetail[card?.key]">
+                {{transactionDetail[card?.key]}}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </ng-template>
+  </div>
+</div>
+
+<ng-template #transactionKeyTemp let-data="data" let-row='row'>
+  <a class="btn btn-link" (click)='viewMoreDetails(row)'>{{ data }}</a>
+</ng-template>
+
+<ng-template #errorTemp let-data="data" let-row='row'>
+  <a class="btn btn-link" (click)='viewMoreDetails(row)'>
+    {{ 'label:view' | dashboardLabel : dashboardId() : 'View' }}
+  </a>
+</ng-template>

@@ -1,0 +1,139 @@
+:host {
+  display: block;
+  margin-bottom: 4rem;
+  font-family: var(--primary-font);
+  padding-top: 5rem;
+  background-color: #ffffff;
+  &::ng-deep {
+    &.mat-grid-tile-content {
+      align-items: start;
+    }
+  }
+
+  .page__title__container {
+    border: 1px solid #CED4DA;
+    border-left: 1rem solid #01EEAE;
+    border-radius: 5px;
+    padding: 10px 1rem;
+    gap: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .page__title {
+    font-size: 1.35rem;
+    font-weight: 600;
+    font-family: 'Poppins', 'GraphikTT', system-ui;
+    margin: 0;
+    padding: 0;
+  }
+
+  .grid-container {
+    min-height: 30rem;
+    padding: 0rem 5rem !important;
+  }
+}
+
+.column__filter {
+  color: darkgray;
+}
+
+.status__chip {
+  padding: 0.25rem 0.75rem;
+  text-align: center;
+  border: 1px solid;
+  border-radius: 1rem;
+  color: #2B3A44;
+  background-color: #FAFAFA;
+  border-color: #5A6978;
+
+  &.success {
+    background-color: #EAF6E9;
+    border-color: #1CAB3B;
+  }
+
+  &.warning {
+    background-color: #FFF4D3;
+    border-color: #FFCE1F;
+  }
+
+  &.info {
+    background-color: #E5EFFF;
+    border-color: #0062FF;
+  }
+}
+.no__records {
+  height: 4rem;
+}
+
+
+.card-width {
+  min-width: 20rem;
+  min-height: 15rem;
+}
+
+.widget-container {
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: 1fr;
+
+  &.widget__stats {
+    grid-column-gap: 0.5rem;
+    grid-row-gap: 0.5rem;
+    @media screen and (max-width: 500px) and (orientation: portrait) {
+      grid-template-columns: repeat(1, 1fr);
+      grid-template-rows: repeat(1, 1fr);
+    }
+
+    @media screen and (min-width: 501px) and (max-width: 1198px){
+      grid-template-columns: repeat(2, 1fr);
+      grid-template-rows: repeat(2, 1fr);
+    }
+
+    @media screen and (min-width: 1199px) {
+      grid-template-columns: repeat(6, 1fr);
+      grid-template-rows: 1fr;
+    }
+  }
+
+  &.widget__charts {
+    grid-column-gap: 0.5rem;
+    grid-row-gap: 0.5rem;
+    grid-template-columns: repeat(6, 1fr);
+    grid-template-rows: 1fr;
+    .card-width {
+      min-width: 25rem;
+    }
+
+    @media screen and (max-width: 500px) and (orientation: portrait) {
+      grid-template-columns: repeat(1, 1fr);
+      grid-template-rows: repeat(1, 1fr);
+      .card-width {
+        min-width: 20rem;
+      }
+    }
+
+    @media screen and (min-width: 501px) and (max-width: 1198px){
+      grid-template-columns: repeat(2, 1fr);
+      grid-template-rows: repeat(2, 1fr);
+      .card-width {
+        min-width: 20rem;
+      }
+    }
+
+    @media screen and (min-width: 1199px) and (max-width: 1600px) {
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: 1fr;
+    }
+  }
+}
+
+.reset__button {
+  font-size: 14px;
+  color: #0062FF;
+  border-radius: 5px;
+  border: 1px solid #0062FF;
+  background-color: #fff;
+  padding: 0.5rem 0.5rem;
+}

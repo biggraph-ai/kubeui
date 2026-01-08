@@ -1,0 +1,71 @@
+[
+  {
+    "content": "<h1>Overview</h1><p>This guide will help you navigate and utilize the dashboard to monitor member service. The dashboard provides insights into the member request, response and error counts for different business flow and exchange methods.</p>",
+    "type": "summary"
+  },
+  {
+    "question": "Top Level Summary",
+    "type": "faq",
+    "content": [
+      "Provides the overall summary of transactions for the member modules.",
+      "<div class='snapshot'> <img alt='Summary of member module transactions: received, successes, and errors' src='/assets/support/images/apm/counts/member-top-summary.jpg' /> </div>",
+      "<h2> Transaction Received - </h2>",
+      "<p class='ms-0'>This metric represents the total number of transactions received by the member module.</p>",
+      "<h2> Successes - </h2>",
+      "<p class='ms-0'>This metric represents the total number of transactions that were successfully processed by the member module.</p>",
+      "<h2> Errors- </h2>",
+      "<p class='ms-0'> This metric represents the total number of transactions that failed to get processed by the member module.</p>",
+      "<h2>Success Rate - </h2>",
+      "<p class='ms-0'>Represents the percentage of successful member transactions compared to total transactions received.</p>"
+    ]
+  },
+  {
+    "question": "Requests",
+    "type": "faq",
+    "content": [
+      "<div class='snapshot'> <img alt='Count of member requests by business flow and exchange method' src='/assets/support/images/apm/counts/member-requests.jpg' /> </div>",
+      "<h2> By business flow - </h2>",
+      "<p class='ms-0'> This metric provides the count of requests categorized for each business flow.</p>",
+      "<p> The business flows include: </p>",
+      "<ol><li> Create member </li> <li> Inquire member</li> <li> Update member</li></ol>",
+      "<h2> By exchange method - </h2>",
+      "<p class='ms-0'>This metric provides the count of requests categorized by the exchange method</p>",
+      "The exchange methods include:",
+      "<ol><li> Real Time </li> <li> Near Real Time </li></ol>"
+    ]
+  },
+  {
+    "question": "Responses",
+    "type": "faq",
+    "content": [
+      "<div class='snapshot'> <img alt='Count of member responses by business flow, exchange method, and target system' src='/assets/support/images/apm/counts/member-responses.jpg' /> </div>",
+      "<h2> By business flow - </h2>",
+      "<p class='ms-0'> This metric provides the count of responses categorized for each business flow.</p>",
+      "<p> The business flows include: </p>",
+      "<ol><li> Create member </li> <li> Inquire member</li> <li> Update member</li></ol>",
+      "<h2> By exchange method - </h2>",
+      "<p class='ms-0'>This metric provides the count of responses categorized by the exchange method</p>",
+      "The exchange methods include:",
+      "<ol><li> Real Time </li> <li> Near Real Time </li></ol>",
+      "<h2> By target system - </h2>",
+      "<p class='ms-0'>This metric provides the count of responses categorized by the target system.</p>",
+      "The target systems include:",
+      "<ol><li>Claims</li><li>Pharmacy</li><li>Member</li><li>TPL</li></ol>"
+    ]
+  },
+  {
+    "question": "Errors",
+    "type": "faq",
+    "content": [
+      "<div class='snapshot'> <img alt='Count of member errors by business flow and exchange method' src='/assets/support/images/apm/counts/member-errors.jpg' /> </div>",
+      "<h2> By business flow - </h2>",
+      "<p class='ms-0'> This metric provides the count of errored transactions, categorized into each business flow.</p>",
+      "<p> The business flows include: </p>",
+      "<ol><li> Create member </li> <li> Inquire member</li> <li> Update member</li></ol>",
+      "<h2> By exchange method - </h2>",
+      "<p class='ms-0'>This metric provides the count of errored transactions categorized by the exchange method</p>",
+      "The exchange methods include:",
+      "<ol><li> Real Time </li> <li> Near Real Time </li></ol>"
+    ]
+  }
+]

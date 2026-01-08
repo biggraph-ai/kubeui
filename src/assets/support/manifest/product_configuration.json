@@ -1,0 +1,45 @@
+[
+  {
+    "content": [
+      "Users can select a module and customize the data filtering rules by providing the filtering conditions. The application provides validation to ensure the filtering conditions are not empty.",
+      "<div class='snapshot'><img alt='Module selection dropdown for adding data filters' src='/assets/support/images/prd-config/pr-config-2.png' /><p class='desc'> Select the module which you want to add the filter for from the drop down. </p></div>",
+      "<div class='snapshot'><img alt='Radio buttons for selecting the flow type (Inquiry, Create, Update)' src='/assets/support/images/prd-config/pr-config-6.png' /><p class='desc'> Select the flow required from the radio buttons.</p></div>",
+      "Click on edit to update or add filters for specific modules",
+      "<div class='snapshot'><img alt='Example configuration screen for the Inquiry flow data filter' src='/assets/support/images/prd-config/pr-config-3.png' /><p class='desc'> Example configuration for the Inquiry flow.</p></div>",
+      "<div class='snapshot'><img alt='Example configuration screen for the Create flow data filter' src='/assets/support/images/prd-config/pr-config-4.png' /><p class='desc'> Example configuration for the Create flow.</p></div>",
+      "<div class='snapshot'><img alt='Example configuration screen for the Update flow data filter' src='/assets/support/images/prd-config/pr-config-5.png' /><p class='desc'> Example configuration for the Update flow.</p></div>",
+      "Click on the submit button to save the data filtering changes"
+    ],
+    "question": "How can I configure data filtering rules?",
+    "type": "faq"
+  },
+  {
+    "content": [
+      "Users can select a module and customize the additional logging values. The application allows editing and submitting the changes to the logging values.",
+      "<div class='snapshot'><img alt='Module selection dropdown for adding logging values' src='/assets/support/images/prd-config/pr-config-13.jpg' /><p class='desc'> Select the module which you want to add the filter for from the drop down. </p></div>",
+      "<div class='snapshot'><img alt='Radio buttons for selecting the flow type (Inquiry, Create, Update) for logging values' src='/assets/support/images/prd-config/pr-config-6.png' /><p class='desc'> Select the flow required from the radio buttons.</p></div>",
+      "Click on edit to update or add filters for specific modules",
+      "Click on the submit button to save the data logging configurations",
+      "<div class='snapshot'><img alt='Example configuration screen for the Inquiry flow logging values' src='/assets/support/images/prd-config/pr-config-7.jpg' /><p class='desc'> Example configuration for the Inquiry flow.</p></div>",
+      "<div class='snapshot'><img alt='Example configuration screen for the Create flow logging values' src='/assets/support/images/prd-config/pr-config-8.jpg' /><p class='desc'> Example configuration for the Create flow.</p></div>",
+      "<div class='snapshot'><img alt='Example configuration screen for the Update flow logging values' src='/assets/support/images/prd-config/pr-config-9.jpg' /><p class='desc'> Example configuration for the Update flow.</p></div>",
+      "Click on the submit button to save the data filtering changes"
+    ],
+    "question": "How do I customize logging values?",
+    "type": "faq"
+  },
+  {
+    "content": [
+      "Users can select a module and customize the error messages by providing the error descriptions. The application provides validation to ensure the error descriptions are not empty. Users can edit and submit the changes to the error messages.",
+      "<div class='snapshot'><img alt='Module selection dropdown for customizing error messages' src='/assets/support/images/prd-config/pr-config-14.jpg' /><p class='desc'> Select the module which you want to add the filter for from the drop down. </p></div>",
+      "<div class='snapshot'><img alt='Radio buttons for selecting the flow type (Inquiry, Create, Update) for error message customization' src='/assets/support/images/prd-config/pr-config-6.png' /><p class='desc'> Select the flow required from the radio buttons.</p></div>",
+      "Click on edit to update or add filters for specific modules",
+      "<div class='snapshot'><img alt='Example configuration screen for the Inquiry flow error messages' src='/assets/support/images/prd-config/pr-config-10.jpg' /><p class='desc'> Example configuration for the Inquiry flow.</p></div>",
+      "<div class='snapshot'><img alt='Example configuration screen for the Create flow error messages' src='/assets/support/images/prd-config/pr-config-11.jpg' /><p class='desc'> Example configuration for the Create flow.</p></div>",
+      "<div class='snapshot'><img alt='Example configuration screen for the Update flow error messages' src='/assets/support/images/prd-config/pr-config-12.jpg' /><p class='desc'> Example configuration for the Update flow.</p></div>",
+      "Click on the submit button to save the data filtering changes"
+    ],
+    "question": "How can I customize error messages?",
+    "type": "faq"
+  }
+]

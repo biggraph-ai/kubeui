@@ -1,0 +1,62 @@
+<div class="filter__container bg-white border">
+  <form [formGroup]="form" (ngSubmit)="applyFilters()">
+    <div class="form-grid">
+      <div class="form-group">
+        <label for="subCategorySelect" class="required">{{vcText.SUB_CATEGORY}}</label>
+        <ng-select [items]="subCategories()" [searchable]="false" [clearable]="true" labelForId="subCategorySelect"
+          placeholder="Select {{vcText.SUB_CATEGORY}}" formControlName="subCategory" (change)="onSelectSubCategory($event)" [attr.data-testId]="'subCategorySelect'"
+          (clear)="onClearSubCategory()"></ng-select>
+        @if (form.get('subCategory')?.invalid && (form.get('subCategory')?.dirty ||
+        form.get('subCategory')?.touched)) {
+        <div class="text-danger mt-1">{{vcText.VALIDATION_MESSAGES.SUB_CATEGORY_REQUIRED}}</div>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="subCategoryTypeSelect">{{vcText.SUB_CATEGORY_TYPE}}</label>
+        <ng-select [items]="subCategoryTypes()" [searchable]="false" [clearable]="true" class="mt-1"
+          labelForId="subCategoryTypeSelect" placeholder="Select {{vcText.SUB_CATEGORY_TYPE}}" formControlName="subCategoryType" [attr.data-testId]="'subCategoryTypeSelect'"
+          (change)="onSelectSubCategoryType($event)" (clear)="onClearSubCategoryType()"></ng-select>
+      </div>
+
+      <div class="form-group">
+        <label class="required" for="dateRange">{{vcText.DATE_RANGE}}</label>
+        <mat-form-field appearance="outline" class="custom-date-range">
+          <mat-date-range-input [rangePicker]="rangePicker" formGroupName="dateRange" readonly [max]="maxDate" [min]="minDate">
+            <input matStartDate placeholder="{{vcText.START_DATE}}" formControlName="start" readonly />
+            <input matEndDate placeholder="{{vcText.END_DATE}}" formControlName="end" readonly  />
+          </mat-date-range-input>
+          @if(form.get('dateRange.start')?.dirty || form.get('dateRange.end')?.dirty){
+          <mat-datepicker-toggle matSuffix (click)="clearDateRange()" (keydown.enter)="clearDateRange()" (keydown.space)="clearDateRange()">
+            <mat-icon matDatepickerToggleIcon>clear</mat-icon>
+          </mat-datepicker-toggle>
+          }
+          <mat-datepicker-toggle matSuffix [for]="rangePicker"></mat-datepicker-toggle>
+          <mat-date-range-picker #rangePicker>
+            <mat-date-range-picker-actions>
+              <div class="date-range-actions gap-2">
+                <button type="button" class="btn btn-link" (click)="clearDateRange()">
+                  {{vcText.CLEAR}}
+                </button>
+                <button type="button" class="btn btn-link" matDateRangePickerApply>
+                  {{vcText.APPLY}}
+                </button>
+              </div>
+            </mat-date-range-picker-actions>
+          </mat-date-range-picker>
+        </mat-form-field>
+        @if ( (form.get('dateRange.start')?.invalid && (form.get('dateRange.start')?.dirty ||
+        form.get('dateRange.start')?.touched)) || (form.get('dateRange.end')?.invalid &&
+        (form.get('dateRange.end')?.dirty || form.get('dateRange.end')?.touched)) ) {
+        <div class="text-danger pt-1">{{vcText.VALIDATION_MESSAGES.DATE_RANGE_REQUIRED}}</div>
+        }
+      </div>
+
+      <div class="form-action-buttons">
+        <button type="submit" class="btn btn-primary" title="Search version history" id="btnVersionSearch">
+          {{vcText.SEARCH}}
+        </button>
+      </div>
+    </div>
+  </form>
+</div>

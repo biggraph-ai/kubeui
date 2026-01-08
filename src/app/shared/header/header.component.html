@@ -1,0 +1,90 @@
+<header>
+  <div class="align-items-center d-lg-flex d-sm-block h-100 header-padding">
+    <div class="d-flex h-100"
+      [ngClass]="{'align-items-center col-10 col-md-8 flex-row ': !(isMobileScreen$ | async), 'col-md-12 ': (isMobileScreen$ | async)}">
+      <div [ngClass]="{'col-10': (isMobileScreen$ | async)}" class="d-flex logo-container">
+        <a href="/" class="text-decoration-none d-flex ms-0 header-logo" tabindex="0" id="logoRefresh">
+          <img src="{{this.logoUrl}}" alt="gainwell_logo" [ngClass]="{'handheld-header': (isMobileScreen$ | async)}" (error)="handleLogoError()" />
+        </a>
+        <div class="d-flex flex-column justify-content-center">
+          <span class="divider" [innerHTML]="siBrandingName || 'GainwellConnect&#x2122; Integration Platform' | safeHtml"></span>
+        </div>
+      </div>
+
+      @if ((isMobileScreen$ | async); as isMobileScreen) {
+        <div class="p-2" [ngClass]="{'col-2 d-flex justify-content-end': isMobileScreen}">
+          <div class='avatar' [matMenuTriggerFor]="menu"> {{authService.username$ | async | initials }} </div>
+          <!-- <button mat-icon-button class="me-3" [matMenuTriggerFor]="menu"><mat-icon>account_circle</mat-icon></button> -->
+          <mat-menu #menu="matMenu">
+            <div mat-menu-item>
+              <div class="font-weight-bold p-2"> <span>{{ authService.username$ | async }}</span></div>
+            </div>
+            <div mat-menu-item>
+              <div class="p-2 environment" mat-list-item>@if (environments) {
+                <span>{{
+                "Env: " + environments | uppercase}}</span>
+              }</div>
+            </div>
+            <mat-divider class="mt-3"></mat-divider>
+            <button (click)="logout()" class="text-decoration-none logout" mat-menu-item id="btnLogout">
+              <i class="fa-solid fa-arrow-right-from-bracket me-3"></i> Logout
+            </button>
+          </mat-menu>
+        </div>
+      }
+
+
+      @if (pageTitle) {
+        <ul class="nav col-12 col-lg-auto me-lg-auto mb-2 justify-content-center mb-md-0">
+          <li>
+            <span class="heading">{{ pageTitle }}</span>
+          </li>
+        </ul>
+      }
+    </div>
+    @if (!(isMobileScreen$ | async); as isMobileScreen) {
+      <div class="align-items-center col-2 col-md-4 d-lg-flex justify-content-end d-none">
+        <div class="dropdown text-end">
+          @if (authService.username$ | async; as userName) {
+            <div class="profile-container-grid">
+              @if (environments) {
+                <span class="environment font-weight--600">
+                  {{ "Env: " + environments | uppercase }}
+                </span>
+              }
+              <div class="user-info">
+                <div class="avatar" [matMenuTriggerFor]="profileMenu" [id]='"profileAvatar"'>
+                  {{ userName | initials }}
+                </div>
+                <div class="name">
+                  {{ userName }}
+                  <button mat-icon-button title="Profile menu" [matMenuTriggerFor]="profileMenu" [id]='"profileMenu"'>
+                    <i class="fa-solid fa-chevron-down"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    }
+  </div>
+</header>
+<mat-menu #profileMenu="matMenu">
+  <div class='menu-item-size'>
+    <button mat-menu-item [id]="'help-center'" class='font-size--16' (click)="menuClick('help-center')"
+      [attr.aria-label]="'Help center'">
+      <div class="icon-button">
+        <i class="fa-solid fa-circle-question"></i>
+        Help Center
+      </div>
+    </button>
+    <mat-divider></mat-divider>
+    <button mat-menu-item [id]="'linkLogout'" class='font-size--16' (click)="logout()" [attr.aria-label]="'Signout'">
+      <div class="icon-button">
+        <i class="fa-solid fa-arrow-right-from-bracket"></i>
+        Sign Out
+      </div>
+    </button>
+  </div>
+</mat-menu>

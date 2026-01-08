@@ -1,0 +1,119 @@
+[
+  {
+    "label": "Main Dashboard",
+    "logo": "/assets/icons/main_dashboard.svg",
+    "order": 1,
+    "code": "main_dashboard",
+    "description": "This module allows user to access various dashboards and settings."
+  },
+  {
+    "label": "Product Configuration",
+    "logo": "/assets/icons/settings-icon.svg",
+    "order": 2,
+    "code": "product_configuration",
+    "description": "This module allows users to customize the filtering, logging and also customize error messages"
+  },
+  {
+    "label": "Application Metrics",
+    "logo": "/assets/icons/application-metrics-icon.svg",
+    "order": 2,
+    "code": "app_metrics_dashboards",
+    "description": "These modules allows the users monitor metrics on the different services available on Gainwell Connect Platform.",
+    "children": [
+      {
+        "label": "MFT Dashboard",
+        "logo": "/assets/icons/application-metrics-icon.svg",
+        "order": 5,
+        "code": "mft_dashboard",
+        "description": "This module allows users to view metrics related Managed File Transfer (MFT) processes."
+      },
+      {
+        "label": "Member Counts Summary",
+        "logo": "/assets/icons/application-metrics-icon.svg",
+        "order": 1,
+        "code": "member_count_dashboard",
+        "description": "This module allows users to view metrics related to member service transactions."
+      },
+      {
+        "label": "Provider Counts Summary",
+        "logo": "/assets/icons/application-metrics-icon.svg",
+        "order": 3,
+        "code": "provider_counts_dashboard",
+        "description": "This module allows users to view metrics related to member service transactions."
+      },
+      {
+        "label": "Provider Details Dashboard",
+        "logo": "/assets/icons/application-metrics-icon.svg",
+        "order": 4,
+        "code": "provider_details_dashboard",
+        "description": "This module allows users to view detailed metrics related to member service transactions."
+      },
+      {
+        "label": "Member Details Dashboard",
+        "logo": "/assets/icons/application-metrics-icon.svg",
+        "order": 2,
+        "code": "member_details_dashboard",
+        "description": "This module allows users to view detailed metrics related to member service transactions."
+      },
+      {
+        "label": "Subscriber Errors For Provider",
+        "logo": "/assets/icons/application-metrics-icon.svg",
+        "order": 6,
+        "code": "subscriber_errors_dashboard",
+        "description": "This module allows users to view detailed metrics related to subscriber errors for provider service transactions."
+      }
+      ,
+      {
+        "label": "Subscriber Errors For Member",
+        "logo": "/assets/icons/application-metrics-icon.svg",
+        "order": 7,
+        "code": "subscriber_errors_member_dashboard",
+        "description": "This module allows users to view detailed metrics related to subscriber errors for member service transactions."
+      }
+    ]
+  },
+  {
+    "label": "Platform Metrics",
+    "logo": "/assets/icons/platform-metrics-icon.svg",
+    "order": 2,
+    "code": "platform_dashboards",
+    "description": "These modules allows the users to monitor the platform performance.",
+    "children": [
+      {
+        "label": "Application Performance Monitoring",
+        "logo": "/assets/icons/platform-metrics-icon.svg",
+        "order": 1,
+        "code": "apm_dashboard",
+        "description": "This module allows users to view the overall performance metrics for different services and application infrastructure."
+      },
+      {
+        "label": "Infrastructure Monitoring",
+        "logo": "/assets/icons/platform-metrics-icon.svg",
+        "order": 2,
+        "code": "infra_dashboard",
+        "description": "This module allows users to view metrics and insights related to the application infrastructure."
+      },
+      {
+        "label": "Real User Monitoring (RUM)",
+        "logo": "/assets/icons/platform-metrics-icon.svg",
+        "order": 3,
+        "code": "rum_dashboard",
+        "description": "This module allows users to monitor and gain insights on application users and user interactions."
+      }
+    ]
+  },
+  {
+    "label": "Daily Summary",
+    "logo": "/assets/icons/settings-icon.svg",
+    "order": 3,
+    "code": "daily_summary",
+    "description": "This module allows users to look at a daily summary of SI transactions."
+  },
+  {
+    "label": "Provider Harness",
+    "logo": "/assets/icons/settings-icon.svg",
+    "order": 4,
+    "code": "provider_harness",
+    "description": "This module allows users to verify product configuration by performing a provider inquiry."
+  }
+]

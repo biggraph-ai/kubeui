@@ -1,0 +1,14 @@
+.dashboard-card-content {
+  text-align: center;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  max-height: 75%;
+  justify-content: center;
+  align-items: stretch;
+
+
+  .doughnut-chart {
+    height: auto !important;
+  }
+}

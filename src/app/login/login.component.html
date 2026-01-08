@@ -1,0 +1,143 @@
+@if (!isMobile) {
+  <div class="container-fluid d-none d-md-block d-lg-block p-0" >
+    <ng-container *ngTemplateOutlet="headerInfo"></ng-container>
+    <div class="col-12 d-flex">
+      <div class="col-md-6 col-sm-6">
+        <div class="align-items-center d-flex flex-column h-100 justify-content-center text-center mobile-layout">
+          <div class="d-flex flex-column justify-content-end my-3 row w-100">
+            <div class="col-md-12 col-sm-12">
+              <div class="d-flex flex-row flex-wrap g-0 login logo-container">
+                <div class="col-md-6 pe-4">
+                  <img [src]="logoUrl" class="float-lg-end float-sm-none logo-image" alt="Logo_Gainwell" (error)="handleLogoError()" [ngClass]="{'logo-xl': logoSize=== 'x-large','logo-lg': logoSize === 'large', 'logo-md': logoSize === 'medium', 'logo-sm': logoSize === 'small'}"/>
+                </div>
+                <div class="col-md-6 d-flex d-lg-flex flex-md-column justify-content-center">
+                  <h1 class="border-1 border-start" [innerHTML]="siBrandingName || 'GainwellConnect&#x2122; Integration Platform' | safeHtml"></h1>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="row my-3 w-100">
+            <div class="col-md-12 col-sm-12">
+              <h2 class="login-heading font-weight--400">
+                Log in to your account
+              </h2>
+            </div>
+            <div class="col-md-12 d-flex justify-content-center">
+              <div class="login-form">
+                <div class="margin-input">
+                  <label id="emailLabel" for="email">Email Address</label>
+                  <input id="email" name="email" type="email" class="login-input" [(ngModel)]="userName"
+                    label="Email Address" />
+                  </div>
+                  <div>
+                    <button class="btn login-button w-100" type="button" (click)="loginCall(userName)" id="btnLogin">
+                      Log in
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="col px-0 d-none d-md-block border-image">
+            <div class="d-flex flex-column justify-content-end pb-4 right-brand-image vh-100 w-100" role="img" aria-label="Branding image">
+              <div class="overlay-help">
+                <div class="col-12 d-flex justify-content-center">
+                  <div class="d-flex flex-row flex-wrap g-0 col-10">
+                    @if (bannerMessages.isFooterEnabled) {
+                      <div class="card mx-3 gw-shadow--s">
+                        <div class="card-body">
+                          <ng-container *ngTemplateOutlet="infoPanel"></ng-container>
+                        </div>
+                      </div>
+                    }
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  }
+
+  @if (isMobile) {
+    <div class="d-flex flex-column justify-content-between vh-100 phone">
+      <div class="col-12">
+        <ng-container *ngTemplateOutlet="headerInfo"></ng-container>
+        <div class="d-flex">
+          <img src="assets/images/MomM_Girl_Yard3.jpg" alt="logo" class="w-100 login-bg-img" />
+        </div>
+        <div class="image-border"></div>
+      </div>
+      <div class="col-12 d-flex justify-content-center login-form-container">
+        <div class="position-absolute overlay">
+          <ng-container *ngTemplateOutlet="loginForm"></ng-container>
+        </div>
+      </div>
+      <div class="col-12 d-flex flex-column justify-content-center mb-2 text-center text-muted">
+        @if (bannerMessages.isFooterEnabled) {
+          <div class="mb-3">
+            <div class="card gw-shadow--s mx-3">
+              <div class="card-body">
+                <ng-container *ngTemplateOutlet="infoPanel"></ng-container>
+              </div>
+            </div>
+          </div>
+        }
+        <span class="m-1 p2 font-size--14"> &copy; 2024 Gainwell Technologies. All rights reserved.</span>
+      </div>
+    </div>
+  }
+
+  <ng-template #infoPanel>
+    @if (bannerMessages.isFooterEnabled) {
+      <div class="col-12 text-start">
+        <p class="font-size--16 mb-0">
+          <i class="bi bi-info-circle-fill pe-1"></i>
+          {{bannerMessages.footerMessage}}
+        </p>
+      </div>
+    }
+  </ng-template>
+
+  <ng-template #headerInfo>
+    @if (bannerMessages.isHeaderEnabled) {
+      <div class="col-md-12 d-flex justify-content-center alert-container">
+        <alert type="md-local" class="w-100 custom-alert" [dismissible]="isMobile">
+          <p><i class="bi bi-info-circle-fill pe-1"></i> {{bannerMessages.headerMessage}}</p>
+        </alert>
+      </div>
+    }
+  </ng-template>
+
+  <ng-template #loginForm>
+    <div class="card gw-shadow--m mx-3">
+      <div class="card-body">
+        <div class="col-12 d-flex align-items-center my-2">
+          <div class="align-content-end col-5 d-flex justify-content-end logo-container">
+            <img [src]="logoUrl" class="float-start logo-image" alt="Logo_Gainwell" (error)="handleLogoError()" [ngClass]="{'logo-xl': logoSize=== 'x-large','logo-lg': logoSize === 'large', 'logo-md': logoSize === 'medium', 'logo-sm': logoSize === 'small'}" />
+          </div>
+          <div class="border-1 border-dark-subtle border-start col-7 ms-2">
+            <h1 class="ps-2 font-size--16" [innerHTML]="siBrandingName || 'GainwellConnect&#x2122; Integration Platform' | safeHtml"></h1>
+          </div>
+        </div>
+        <div class="mt-2">
+          <h2 class="mb-3 text-muted font-size--16"> Log in to your account</h2>
+          <form novalidate="" autocomplete="off">
+            <div class="mb-3">
+              <label class="mb-2 text-muted" for="email"><strong>E-Mail Address</strong></label>
+              <input id="email" name="email" type="email" class="login-input" [(ngModel)]="userName"
+                label="Email Address" />
+              </div>
+              <div class="my-2 d-flex align-items-center w-100 mt-3 mb-4 login-button-container">
+                <button class="btn login-button w-100" type="button" (click)="loginCall(userName)" id="btnLogin">
+                  Log in
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </ng-template>

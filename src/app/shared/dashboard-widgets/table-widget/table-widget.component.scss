@@ -1,0 +1,186 @@
+
+$light-divider-color: #eaeaeb;
+:host {
+  width: 100%;
+  display: block;
+  --focus-blue: #CB1AC6;
+
+  ::ng-deep .mat-sort-header-arrow[style] {
+
+    // Hide default arrow stem
+    .mat-sort-header-stem {
+      display: none;
+    }
+
+    .mat-sort-header-indicator {
+      opacity: 1;
+      color: black;
+      font-weight: bold;
+
+      // Hide default arrow as its composed of left, right and middle
+      .mat-sort-header-pointer-left,
+      .mat-sort-header-pointer-right,
+      .mat-sort-header-pointer-middle {
+        display: none;
+      }
+    }
+  }
+
+  // My custom ascending arrow
+  [aria-sort='ascending'] {
+    ::ng-deep .mat-sort-header-arrow {
+      .mat-sort-header-indicator {
+        &::before {
+          content: '\25B4';
+          top: -0em;
+          position: absolute;
+          color: #fff;
+          font-size: 20px;
+          line-height: 10px;
+        }
+      }
+    }
+  }
+
+  // My custom descending arrow
+  [aria-sort='descending'] {
+    ::ng-deep .mat-sort-header-arrow {
+      .mat-sort-header-indicator {
+        &::before {
+          content: '\25BE';
+          top: -15px;
+          position: absolute;
+          color: #fff;
+          font-size: 20px;
+        }
+      }
+    }
+  }
+
+}
+
+
+.full-width-table {
+  width: 100%;
+}
+
+.dashboard-card {
+  padding: 0.5rem;
+  background-color: #eee;
+}
+
+
+:host ::ng-deep .mat-mdc-header-cell {
+  font-size: 14px;
+  font-weight: bold;
+  color: fff;
+  width: auto;
+  max-width: 12rem;
+  word-wrap: break-word;
+  background-color: #0062FF !important
+}
+
+.mat-mdc-table {
+  font-family: var(--primary-font);
+
+  th.mat-mdc-header-cell {
+    &:last-of-type {
+      border-top-right-radius: 0.5rem;
+    }
+
+    &:first-of-type {
+      border-top-left-radius: 0.5rem;
+    }
+  }
+
+  tr.mat-mdc-row,
+  tr.mat-mdc-footer-row {
+    height: 48px;
+  }
+
+  tr.mat-mdc-header-row {
+    margin-bottom: 0.5rem;
+  }
+
+  tr.mat-mdc-row:hover {
+    cursor: pointer;
+    background-color: #E5EFFF;
+  }
+
+  tr:last-child .mat-mdc-cell:first-child {
+    border-bottom-left-radius: 10px;
+  }
+
+  tr:last-child .mat-mdc-cell:last-child {
+    border-bottom-right-radius: 10px;
+  }
+
+  td.mat-mdc-cell:first-of-type {
+    border-left: 1px solid #CED4DA
+  }
+
+  td.mat-mdc-cell:last-of-type {
+    border-right: 1px solid #CED4DA
+  }
+
+  td.mat-mdc-cell:not(:first-child):not(:last-child) {
+    text-align: left;
+  }
+
+  td.mat-mdc-cell:first-of-type, td.mat-mdc-footer-cell:first-of-type {
+    text-align: left;
+  }
+
+  .mdc-data-table__row:last-child .mat-mdc-cell {
+    border-bottom: 1px solid $light-divider-color;
+  }
+}
+
+.no__records {
+  height: 4rem;
+}
+
+.table__pagination {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 1rem;
+
+  .pagination__size {
+    select {
+      max-width: 5rem;
+      max-height: 2.5rem;
+    }
+  }
+}
+
+::ng-deep .table__paginator  {
+  .pagination-page {
+    margin: 0 0.25rem;
+  }
+
+  .page-link {
+    min-width: 2.5rem;
+    text-align: center;
+    border-radius: 0.3125rem;
+
+    &.active {
+      background-color: #0062FF;
+    }
+  }
+}
+
+.expansion__container {
+  padding: 1.5rem 1rem;
+}
+
+.expansion__row {
+  background: #FAFAFA;
+  &:hover {
+    background-color: #FAFAFA !important;
+  }
+}
+
+.expanded__row {
+  background: #E5EFFF;
+}
+

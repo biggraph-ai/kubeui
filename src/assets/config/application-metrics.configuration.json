@@ -1,0 +1,514 @@
+{
+  "mft-dashboard": {
+    "title": "Batch MFT Metrics Dashboard",
+    "filters": [
+      {
+        "key": "siModules",
+        "name": "Modules",
+        "options": [
+          {
+            "id": "All",
+            "name": "All"
+          },
+          {
+            "id": "MEM",
+            "name": "Member"
+          },
+          {
+            "id": "PRV",
+            "name": "Provider"
+          },
+          {
+            "id": "CLM",
+            "name": "Claims"
+          },
+          {
+            "id": "EVV",
+            "name": "Electronic Visit Verification"
+          },
+          {
+            "id": "CMM",
+            "name": "Care Management"
+          },
+          {
+            "id": "DMS",
+            "name": "Document Management System"
+          }
+        ],
+        "defaultValue": "All"
+      }
+    ],
+    "labels": {
+      "dashboard:title": "Batch MFT Metrics Dashboard",
+      "sections:summary": "Top Level Summary",
+      "sections:fileMoveStatus": "File Move Status",
+      "sections:details": "File Transfer Details",
+      "summary:filesReceived": "Files Received",
+      "summary:success": "Success",
+      "summary:failures": "Failures",
+      "summary:successRate": "Success Rate",
+      "chart:srcModule": "Source Module",
+      "chart:dstModule": "Destination Module",
+      "chart:frequency": "Frequency",
+      "chart:status": "Status",
+      "table:col.srcModule": "Source Module",
+      "table:col.dstModule": "Destination Module",
+      "table:col.frequency": "Frequency",
+      "table:col.timestamp": "File Time Stamp",
+      "table:col.filename": "File Name",
+      "table:col.status": "Status",
+      "table:col.detailsKey": "Column Name",
+      "table:col.detailsValue": "Value",
+      "modal:title": "More Details:",
+      "messages:noRecords": "",
+      "placeholder:search": "Enter filename to search",
+      "button:clearFilter": "Clear Filters",
+      "filter:module": "Select module"
+    }
+  },
+  "prv-details-dashboard": {
+    "summary": "This is a config for provider details dashboard, use template {module}-details-dashboard, to add configurations for other member specific details dashboards.",
+    "title": "Provider Details Dashboard",
+    "moduleCode": "PRV",
+    "moduleName": "Provider",
+    "filters": [
+      {
+        "key": "businessFlows",
+        "name": "Business Flow",
+        "options": [
+          {
+            "id": "All",
+            "name": "All"
+          },
+          {
+            "id": "InquireProvider",
+            "name": "Inquire Provider"
+          },
+          {
+            "id": "CreateProvider",
+            "name": "Create Provider"
+          },
+          {
+            "id": "UpdateProvider",
+            "name": "Update Provider"
+          }
+        ],
+        "defaultValue": "All"
+      },
+      {
+        "key": "targetSystems",
+        "name": "Target System",
+        "options": [
+          {
+            "id": "MEM",
+            "name": "MEM"
+          },
+          {
+            "id": "TPL",
+            "name": "TPL"
+          },
+          {
+            "id": "EVV",
+            "name": "EVV"
+          },
+          {
+            "id": "CLM",
+            "name": "CLM"
+          },
+          {
+            "id": "PBM",
+            "name": "PBM"
+          },
+          {
+            "id": "MCA",
+            "name": "MCA"
+          }
+        ]
+      }
+    ],
+    "labels": {
+      "dashboard:title": "Provider Details Dashboard",
+      "sections:summary": "Top Level Summary",
+      "sections:requests": "Request Details",
+      "sections:responses": "Response Details",
+      "sections:errors": "Error Details",
+      "summary:transactionReceived": "Transactions Received",
+      "summary:success": "Transaction Success",
+      "summary:errors": "Transaction Errors",
+      "summary:successRate": "Success Rate",
+      "button:clearFilter": "Clear Filters",
+      "chart:businessFlow": "Business Flow",
+      "chart:targetSystem": "Target System",
+      "chart:exchangeMethod": "Exchange Method",
+      "button:clearFilters": "Clear filters",
+      "select:siTransactionKeys": "SI Transaction Keys",
+      "select:businessFlows": "Business Flows",
+      "select:targetSystem": "Target System",
+      "table:col.siTransactionKey": "SI Transaction Key",
+      "table:col.businessFlow": "Business Flow",
+      "table:col.timestamp": "Timestamp",
+      "table:col.reqSystem": "Requestor System",
+      "table:col.exchangeMethod": "Exchange Method",
+      "table:col.targetSystem": "Target System",
+      "table:col.error": "Errors",
+      "table:col.detailsKey": "Column Name",
+      "table:col.detailsValue": "Value",
+      "table:col.errorCode": "Error Code",
+      "table:col.errorMessage": "Error Message",
+      "table:col.errorDetails": "Error Details",
+      "message:noRecords": "No records available for the selected time range",
+      "label:view": "View",
+      "modal:title": "More Details:",
+      "placeholder:siTxnKey": "Select transaction key"
+    }
+  },
+  "mem-details-dashboard": {
+    "summary": "This is a config for Member details dashboard, use template {module}-details-dashboard, to add configurations for other member specific details dashboards.",
+    "title": "Member Details Dashboard",
+    "moduleCode": "MEM",
+    "moduleName": "Member",
+    "filters": [
+      {
+        "key": "businessFlows",
+        "name": "Business Flow",
+        "options": [
+          {
+            "id": "All",
+            "name": "All"
+          },
+          {
+            "id": "InquireMember",
+            "name": "Inquire Member"
+          },
+          {
+            "id": "CreateMember",
+            "name": "Create Member"
+          },
+          {
+            "id": "UpdateMember",
+            "name": "Update Member"
+          }
+        ],
+        "defaultValue": "All"
+      },
+      {
+        "key": "targetSystems",
+        "name": "Target System",
+        "options": [
+          {
+            "id": "PRV",
+            "name": "PRV"
+          },
+          {
+            "id": "TPL",
+            "name": "TPL"
+          },
+          {
+            "id": "EVV",
+            "name": "EVV"
+          },
+          {
+            "id": "CLM",
+            "name": "CLM"
+          },
+          {
+            "id": "PBM",
+            "name": "PBM"
+          },
+          {
+            "id": "MCA",
+            "name": "MCA"
+          }
+        ]
+      }
+    ],
+    "labels": {
+      "dashboard:title": "Member Details Dashboard",
+      "sections:summary": "Top Level Summary",
+      "sections:requests": "Request Details",
+      "sections:responses": "Response Details",
+      "sections:errors": "Error Details",
+      "summary:transactionReceived": "Transactions Received",
+      "summary:success": "Transaction Success",
+      "summary:errors": "Transaction Errors",
+      "summary:successRate": "Success Rate",
+      "button:clearFilter": "Clear Filters",
+      "chart:businessFlow": "Business Flow",
+      "chart:exchangeMethod": "Exchange Method",
+      "chart:targetSystem": "Target System",
+      "button:clearFilters": "Clear filters",
+      "select:siTransactionKeys": "SI Transaction Keys",
+      "select:businessFlows": "Business Flows",
+      "select:targetSystem": "Target System",
+      "table:col.siTransactionKey": "SI Transaction Key",
+      "table:col.businessFlow": "Business Flow",
+      "table:col.timestamp": "Timestamp",
+      "table:col.reqSystem": "Requestor System",
+      "table:col.exchangeMethod": "Exchange Method",
+      "table:col.targetSystem": "Target System",
+      "table:col.error": "Errors",
+      "table:col.detailsKey": "Column Name",
+      "table:col.detailsValue": "Value",
+      "table:col.errorCode": "Error Code",
+      "table:col.errorMessage": "Error Message",
+      "table:col.errorDetails": "Error Details",
+      "message:noRecords": "No records available for the selected time range",
+      "label:view": "View",
+      "modal:title": "More Details:"
+    }
+  },
+  "subscriber-errors-prv": {
+    "title": "Subscriber Errors for Provider",
+    "moduleCode": "PRV",
+    "moduleName": "Provider",
+    "filters": [
+      {
+        "key": "businessFlows",
+        "name": "Business Flow",
+        "options": [
+          {
+            "id": "All",
+            "name": "All"
+          },
+          {
+            "id": "CreateProvider",
+            "name": "Create Provider"
+          },
+          {
+            "id": "UpdateProvider",
+            "name": "Update Provider"
+          }
+        ],
+        "defaultValue": "All"
+      }
+    ],
+    "labels": {
+      "dashboard:title": "Subscriber Errors for Provider",
+      "sections:summary": "Top Level Summary",
+      "sections:request": "Request Details",
+      "select:businessFlows": "Business Flow",
+      "select:siTransactionKey": "Original SI Transaction Key",
+      "select:errorTransactionKey": "Error SI Transaction Key",
+      "button:clearFilters": "Clear filters",
+      "summary:receivedFromSubscriber": "Received from Subscriber",
+      "summary:forwardedToPublisher": "Forwarded to Publishers",
+      "summary:errorsNotForwarded": "Errors Not Forwarded",
+      "summary:processingRate": "Errors Processing Rate",
+      "table:col.siTransactionKey": "SI Original Transaction Key",
+      "table:col.errorTransactionKey": "SI Error Transaction Key",
+      "table:col.businessFlow": "Business Flow",
+      "table:col.timestamp": "Create Timestamp",
+      "table:col.subscriberSystem": "Subscriber System",
+      "table:col.status": "Status",
+      "table:col.error": "Errors",
+      "table:col.detailsKey": "Key",
+      "table:col.detailsValue": "Value",
+      "table:col.errorCode": "Error Code",
+      "table:col.errorMessage": "Error Message",
+      "table:col.errorDetails": "Error Details",
+      "message:noRecords": "No records available for the selected time range",
+      "label:view": "View",
+      "modal:title": "More Details:"
+    }
+  },
+  "subscriber-errors-mem": {
+    "title": "Subscriber Errors for Member",
+    "moduleCode": "MEM",
+    "moduleName": "Member",
+    "filters": [
+      {
+        "key": "businessFlows",
+        "name": "Business Flow",
+        "options": [
+          {
+            "id": "All",
+            "name": "All"
+          },
+          {
+            "id": "CreateMember",
+            "name": "Create Member"
+          },
+          {
+            "id": "UpdateMember",
+            "name": "Update Member"
+          }
+        ],
+        "defaultValue": "All"
+      }
+    ],
+    "labels": {
+      "dashboard:title": "Subscriber Errors for Member",
+      "sections:summary": "Top Level Summary",
+      "sections:request": "Request Details",
+      "select:businessFlows": "Business Flow",
+      "select:siTransactionKey": "Original SI Transaction Key",
+      "select:errorTransactionKey": "Error SI Transaction Key",
+      "button:clearFilters": "Clear filters",
+      "summary:receivedFromSubscriber": "Received from Subscriber",
+      "summary:forwardedToPublisher": "Forwarded to Publishers",
+      "summary:errorsNotForwarded": "Errors Not Forwarded",
+      "summary:processingRate": "Errors Processing Rate",
+      "table:col.siTransactionKey": "SI Original Transaction Key",
+      "table:col.errorTransactionKey": "SI Error Transaction Key",
+      "table:col.businessFlow": "Business Flow",
+      "table:col.timestamp": "Create Timestamp",
+      "table:col.subscriberSystem": "Subscriber System",
+      "table:col.status": "Status",
+      "table:col.error": "Errors",
+      "table:col.detailsKey": "Key",
+      "table:col.detailsValue": "Value",
+      "table:col.errorCode": "Error Code",
+      "table:col.errorMessage": "Error Message",
+      "table:col.errorDetails": "Error Details",
+      "message:noRecords": "No records available for the selected time range",
+      "label:view": "View",
+      "modal:title": "More Details:"
+    }
+  },
+  "daily-summary": {
+    "title": "Daily Summary Dashboard",
+    "filters": [
+      {
+        "key": "module-list",
+        "name": "Modules for accordion",
+        "options": [
+          {
+            "id": "PRV",
+            "name": "Provider Module"
+          },
+          {
+            "id": "MEM",
+            "name": "Member Module"
+          }
+        ]
+      }
+    ],
+    "labels": {
+      "button:refresh": "Refresh",
+      "accordion:module.provider": "Provider Module Summary",
+      "accordion:module.member": "Member Module Summary",
+      "sections:mft": "Batch MFT Summary",
+      "sections:transactions.prv": "Provider Transactions",
+      "sections:transactions.mem": "Member Transactions",
+      "sections:ser.prv": "Subscriber Errors for Provider",
+      "sections:ser.mem": "Subscriber Errors for Member",
+      "mft:received": "Files Received",
+      "mft:success": "Transaction Success",
+      "mft:failures": "Transaction Failures",
+      "mft:successRate": "Success Rate",
+      "module:received": "Transactions Received",
+      "module:success": "Transaction Success",
+      "module:errors": "Transaction Errors",
+      "module:successRate": "Transaction Success Rate",
+      "ser:received": "Received From Subscriber",
+      "ser:forwarded": "Forwarded To Publishers",
+      "ser:invalid": "Invalid Errors Reported",
+      "ser:processingRate": "Processing Rate",
+      "messages:noRecords": "No records available for the selected date range.",
+      "placeholder:refresh": "Reload dashboard data"
+    }
+  },
+  "clinical-transformation": {
+    "title": "Clinical Transformation Dashboard",
+    "filters": [],
+    "labels": {
+      "dashboard:title": "Clinical Transformation Dashboard",
+      "sections:summary": "Transformation Summary",
+      "sections:transformations": "Transformation Details",
+      "sections:details": "Request Details",
+      "summary:totalTransformations": "Transactions Received",
+      "summary:successfulTransformations": "Success",
+      "summary:failedTransformations": "Errors",
+      "summary:resourcesGenerated": "Resources Created",
+      "summary:processingRate": "Processing Rate",
+      "chart:transactionsOverTime": "Transactions Received Over Time",
+      "chart:total": "Total",
+      "chart:success": "Success",
+      "chart:transactionsByStatus": "Transaction Received By Status",
+      "chart:transactionDurations": "Transaction Durations Average",
+      "chart:duration": "Duration",
+      "chart:errorsByFormat": "Error Count By Format",
+      "chart:errors": "Errors",
+      "chart:resourcesOverTime": "Resources Generated Over Time",
+      "chart:resourcesGenerated": "Resources Generated",
+      "chart:resourcesByFormat": "Resources Generated By Format",
+      "table:col.filename": "File Name",
+      "table:col.ingestedAt": "Ingested At",
+      "table:col.processedAt": "Processed At",
+      "table:col.format": "Format",
+      "table:col.documentCategory": "Document Category",
+      "table:col.fhirResourceCount": "FHIR Resource Count",
+      "table:col.status": "Status",
+      "table:col.detailsKey": "Column Name",
+      "table:col.detailsValue": "Value",
+      "table:col.errorCode": "Error Code",
+      "table:col.errorMessage": "Error Message",
+      "table:col.errorDetails": "Error Details",
+      "table:noErrorRecords": "No error details found.",
+      "button:clearFilters": "Clear filters",
+      "label:view": "View details",
+      "modal:title": "More Details:",
+      "modal:ariaLabel": "More details",
+      "message:noRecords": "No records available for the selected time range.",
+      "placeholder:search": "Search filename",
+      "aria:searchAndFilter": "Search and filter",
+      "aria:searchFilename": "Search filename",
+      "table:errors": "Error details table"
+    }
+  },
+  "transaction-trace": {
+    "title": "Transaction Tracing",
+    "filters": [],
+    "labels": {
+      "dashboard:title": "Transaction Trace",
+      "sections:transactionInformation": "Transaction Information",
+      "sections:traces": "Traces",
+      "sections:timeline": "Timeline",
+      "sections:transactionDetails": "Transaction Details",
+      "sections:requestDetails": "Request Details",
+      "sections:responseDetails": "Response Details",
+      "sections:errorDetails": "Error Details",
+      "form:transactionKeyLabel": "Transaction Key",
+      "form:transactionKeyPlaceholder": "Enter SI Transaction Key",
+      "button:findTransaction": "Find Transaction",
+      "button:back": "Back to home",
+      "card:transactionKey": "Transaction Key",
+      "card:module": "Module",
+      "card:businessFlow": "Business Flow",
+      "card:totalDuration": "Total Duration",
+      "table:col.sequenceId": "Sequence ID",
+      "table:col.targetSystem": "Target System",
+      "table:col.transactionTimestamp": "Transaction Timestamp",
+      "table:col.transactionState": "Transaction State",
+      "table:col.siTransactionKey": "SI Transaction Key",
+      "table:col.businessFlow": "Business Flow",
+      "table:col.timestamp": "Timestamp",
+      "table:col.requestorSystem": "Requestor System",
+      "table:col.exchangeMethod": "Exchange Method",
+      "table:col.errors": "Errors",
+      "table:col.detailsKey": "Column Name",
+      "table:col.detailsValue": "Value",
+      "timeline:eventTime": "Event Time",
+      "timeline:targetSystem": "Target System",
+      "modal:title": "More Details:",
+      "modal:ariaLabel": "More details",
+      "message:transactionKeyRequired": "Transaction key field cannot be empty, Please enter a valid transaction key",
+      "message:transactionKeyMissing": "Transaction Key Missing",
+      "message:invalidRequest": "Invalid request",
+      "message:noData": "No data",
+      "message:unexpectedError": "Unable to fetch transaction traces",
+      "message:somethingWentWrong": "Something went wrong",
+      "message:notAvailable": "Not Available",
+      "label:view": "View",
+      "aria:goBackToHome": "go back to home",
+      "aria:findTransaction": "Find transaction",
+      "aria:transactionInformationSection": "Transaction information section",
+      "aria:transactionInformation": "Transaction information",
+      "aria:transactionTraceGrid": "Transaction trace grid",
+      "aria:transactionTimeline": "Transaction timeline",
+      "aria:transactionTimelineSection": "Transaction timeline section",
+      "aria:transactionDetailsSection": "Transaction details section",
+      "aria:transactionDetails": "Transaction details"
+    }
+  }
+}

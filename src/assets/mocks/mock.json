@@ -1,0 +1,6 @@
+{
+  "PBM": "NationalProviderIdentifier == \"65\"",
+  "TPL": "",
+  "MEM": "NationalProviderIdentifier == \"11\" && TaxId==\"12341\"",
+  "CLM": "MedicareInd == \"2\""
+}

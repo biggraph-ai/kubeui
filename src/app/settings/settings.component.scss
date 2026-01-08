@@ -1,0 +1,264 @@
+//primary colors
+//#01EEAE
+//#009681
+
+.title-txt {
+  font-size: 34px;
+  font-family: "Poppins", Arial, sans-serif;
+  font-weight: 600;
+}
+
+.title {
+  /* background-color: #525f6d; */
+  color: black;
+  font-family: "Poppins", Arial, sans-serif;
+  font-weight: 600;
+  text-align: left;
+  padding: 1rem;
+  margin-bottom: 0;
+  border-bottom: 1px solid #2b3a44;
+}
+
+.content {
+  height: calc(100vh - 66px);
+  background: #f7f7fa;
+  margin-top: 60px;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.form-bg {
+  padding-top: 2rem;
+  padding-left: 2rem;
+  padding-right: 2rem;
+}
+
+.edit-button {
+  background-color: #fff;
+  border: 1px solid #2b3a44;
+  color: #2b3a44;
+  padding: 10px 24px;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  font-size: 16px;
+  margin: 4px 2px;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.edit-button:hover {
+  background-color: #ced4da;
+  color: #2b3a44;
+}
+
+.icon-color {
+  color: #00eeae;
+}
+
+::ng-deep .nav-item:last-child {
+  margin-bottom: 5px;
+}
+
+::ng-deep .nav-item {
+  border-bottom: 1px solid #ced4da;
+  .nav-link {
+    font-size: 20px;
+    font-weight: 400;
+    text-decoration: none;
+    color: #2b3a44;
+  }
+}
+
+::ng-deep .nav-item.active {
+  background: #fff;
+  border-bottom: 2px solid #009681;
+
+  .nav-link {
+    background: #fff;
+    font-weight: bold;
+    font-size: 20px;
+    line-height: 24px;
+    color: #009681;
+    text-decoration: none;
+  }
+}
+
+.btn-group {
+  span {
+    border-color: #2b3a44;
+    background-color: #fff;
+    color: #2b3a44;
+  }
+
+  span:hover {
+    background-color: #fff;
+    color: #2b3a44;
+  }
+
+  span.active {
+    background-color: #2b3a44;
+    color: #01eeae;
+  }
+}
+
+.dropdown-button-color {
+  border: 1px solid #2b3a44;
+  background-color: #2b3a44;
+  color: #01eeae;
+}
+
+.titles {
+  font-size: 1rem;
+  font-weight: bolder;
+  color: #2b3a44;
+  padding-bottom: 1rem;
+}
+
+.card-header {
+  background-color: #fff;
+  color: #2b3a44;
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+  font-size: 18px;
+}
+
+.content-form {
+  border-color: #ced4da;
+}
+
+.submit-button {
+  background-color: #2b3a44;
+  color: #01eeae;
+  cursor: pointer;
+  padding: 10px 24px;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  font-size: 16px;
+  margin: 4px 2px;
+}
+
+.submit-button:hover {
+  background-color: #00eeae;
+  color: #2b3a44;
+  cursor: pointer;
+}
+
+ul.nav.nav-pills {
+  li.nav-item {
+    background: #fff;
+    font-weight: bold;
+    font-size: 20px;
+    line-height: 24px;
+    color: #009681;
+    text-decoration: none;
+  }
+  li.nav-item.active {
+    background: #fff;
+    border-bottom: 2px solid #009681;
+  }
+}
+
+.header-top {
+  padding-left: 115px;
+  padding-right: 115px;
+  padding-top: 54px;
+}
+
+.page-title {
+  font-family: "GraphikTT-Light", Arial, sans-serif;
+  font-weight: 200;
+  padding-bottom: 38px;
+}
+
+.padding-button {
+  margin-right: 15px;
+}
+
+.mat-mdc-form-field-wrapper {
+  padding: 0;
+}
+
+::ng-deep .mat-mdc-form-field-appearance-fill .mat-mdc-form-field-flex {
+  padding-top: 0 !important;
+}
+
+::ng-deep .mat-mdc-select-arrow-wrapper {
+  display: block !important;
+}
+
+.padding-row {
+  padding-left: 1.25rem;
+  padding-right: 2rem;
+  padding-top: 1rem;
+}
+
+::ng-deep .mat-mdc-option[aria-disabled="true"] {
+  opacity: 0.38;
+  .mat-mdc-option-text:hover {
+    color: #2b3a44;
+  }
+}
+
+@media screen and (max-width: 390px) and (orientation: portrait) {
+  .content {
+    padding: 1rem !important;
+    margin-top: 0px;
+  }
+
+  .form-bg {
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .header-top {
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .padding-row {
+    padding-left: 0;
+    padding-right: 0;
+  }
+}
+
+@media screen and (max-width: 844px) and (orientation: landscape) {
+  .content {
+    padding: 1rem !important;
+    margin-top: 0px;
+  }
+
+  .form-bg {
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .header-top {
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .padding-row {
+    padding-left: 0;
+    padding-right: 0;
+  }
+}
+@media screen and (min-width: 743.98px) and (max-width: 1199.98px) and (orientation: portrait) {
+  .header-top {
+    padding: 0;
+  }
+}
+
+@media screen and (min-width: 844.98px) and (max-width: 1199.98px) and (orientation: landscape) {
+  .header-top {
+    padding: 0;
+  }
+  @media (-webkit-min-device-pixel-ratio: 1.25) and (-webkit-max-device-pixel-ratio: 3) {
+    .header-top {
+      padding: 0;
+    }
+  }
+}

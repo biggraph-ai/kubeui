@@ -1,0 +1,14 @@
+[
+  {
+    "content": "<h1 class='font-size--20'>Application Overview</h1><p>After a successful login, users are directed to the home screen, which acts as the main dashboard for the application. The home screen displays various tiles representing different modules and functionalities. </p>",
+    "type": "summary"
+  },
+  {
+    "content": "<div class='snapshot'> <img src='/assets/support/images/home-2.png' alt='Home Screen Dashboard with Navigation Tiles' /> </div> <p>Users can navigate to specific modules by clicking on the corresponding tiles. </p>",
+    "type": "summary"
+  },
+  {
+    "content": "<div><h1 class='font-size--20'>Application Metrics</h1><ul><li>Provider Counts Summary</li><li>Provider Detail Information</li><li>Member Counts Summary</li><li>Member Detail Information</li><li>Subscriber Errors for Provider</li><li>Subscriber Errors for Member</li><li>Batch MFT Metrics</li></ul><h1>Platform Metrics</h1><ul><li>Application Performance Monitoring (APM)</li><li>Infrastructure Monitoring</li><li>Real User Monitoring (RUM)</li></ul><h1>Provider Management</h1><p>Manages provider information within the application.</p><h1>Member Management</h1><p>Handles member-related data and functionalities.</p><h1>Open Text Provision</h1><p>Access to the Open Text Provision document management solution.</p><h1>Settings</h1><p>Configure various settings and options related to the application, such as Product Configurations and Product Harness.</p><h1>Daily Summary</h1><p>Provides a summary or overview of daily activities or metrics within the application.</p></div>",
+    "type": "summary"
+  }
+]

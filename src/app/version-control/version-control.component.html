@@ -1,0 +1,16 @@
+<app-loader></app-loader>
+<div class="grid-container">
+  <gwt-title-bar [title]="pageTitle" [showBackNavigation]="true" [attr.id]="pageTitle"
+    (backClick)="back()"></gwt-title-bar>
+  <nav mat-tab-nav-bar [tabPanel]="tabPanel" class="gwt-tab-custom" preserveContent [mat-stretch-tabs]="false">
+    @for (tab of tabLinks(); track tab.path) {
+    <a mat-tab-link (click)="setActiveTab(tab)" [routerLink]="tab.path" [active]="activeTab == tab.path" data-testId="matTabLinks"
+      [class.tab-custom__link__active]="activeTab == tab.path"> {{tab.label}} </a>
+    }
+  </nav>
+  <mat-tab-nav-panel #tabPanel>
+    <div class="mt-3">
+      <router-outlet></router-outlet>
+    </div>
+  </mat-tab-nav-panel>
+</div>

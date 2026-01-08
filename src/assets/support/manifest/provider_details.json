@@ -1,0 +1,83 @@
+[
+  {
+    "type": "summary",
+    "content": [
+      "<div>",
+      "<h1>Overview</h1>",
+      "<p>This guide will help you navigate and utilize the dashboard to monitor provider service. The dashboard provides insights into the provider request, response, and error counts for different business flows and exchange methods.</p>",
+      "<div class='snapshot'> <img alt='Overview of provider details dashboard showing transactions, requests, responses, and errors' src='/assets/support/images/apm/details/provider_details_overview.jpg' /> </div>",
+      "</div>"
+    ]
+  },
+  {
+    "question": "Top Level Summary",
+    "type": "faq",
+    "content": [
+      "Provides the overall summary of transactions for the provider modules.",
+      "<div class='snapshot'> <img alt='Overview of provider transaction counts including received, successes, errors, and success rate' src='/assets/support/images/apm/counts/provider-top-summary.jpg' /> </div>",
+      "<h2> Transaction Received - </h2>",
+      "<p class='ms-0'>This metric represents the total number of transactions received by the provider module.</p>",
+      "<h2> Successes - </h2>",
+      "<p class='ms-0'>This metric represents the total number of transactions that were successfully processed by the provider module.</p>",
+      "<h2> Errors- </h2>",
+      "<p class='ms-0'> This metric represents the total number of transactions that failed to get processed by the provider module.</p>",
+      "<h2>Success Rate - </h2>",
+      "<p class='ms-0'>Represents the percentage of successful provider transactions compared to total transactions received.</p>"
+    ]
+  },
+  {
+    "question": "Requests",
+    "type": "faq",
+    "content": [
+      "<div class='snapshot'> <img alt='Provider requests categorized by business flow and exchange method' src='/assets/support/images/apm/details/prv_requests.jpg' /> </div>",
+      "<h2> By business flow - </h2>",
+      "<p class='ms-0'> This metric provides the count of requests categorized for each business flow.</p>",
+      "<p> The business flows include: </p>",
+      "<ol><li> Create Provider </li> <li> Inquire Provider</li> <li> Update Provider</li></ol>",
+      "<h2> By exchange method - </h2>",
+      "<p class='ms-0'>This metric provides the count of requests categorized by the exchange method.</p>",
+      "The exchange methods include:",
+      "<ol><li> Real Time </li> <li> Near Real Time </li></ol>",
+      "<h2> Request detail - </h2>",
+      "<p class='ms-0'> This section provides the detailed request log information in a grid. The content listed will be only relevant to the currently selected timeline.</p>"
+    ]
+  },
+  {
+    "question": "Responses",
+    "type": "faq",
+    "content": [
+      "<div class='snapshot'> <img alt='Provider responses categorized by business flow, exchange method, and target system' src='/assets/support/images/apm/details/prv_responses.jpg' /> </div>",
+      "<h2> By business flow - </h2>",
+      "<p class='ms-0'> This metric provides the count of responses categorized for each business flow.</p>",
+      "<p> The business flows include: </p>",
+      "<ol><li> Create Provider </li> <li> Inquire Provider</li> <li> Update Provider</li></ol>",
+      "<h2> By exchange method - </h2>",
+      "<p class='ms-0'>This metric provides the count of responses categorized by the exchange method.</p>",
+      "The exchange methods include:",
+      "<ol><li> Real Time </li> <li> Near Real Time </li></ol>",
+      "<h2> By target system - </h2>",
+      "<p class='ms-0'>This metric provides the count of responses categorized by the target system.</p>",
+      "The target systems include:",
+      "<ol><li>Claims</li><li>Pharmacy</li><li>Provider</li><li>Member</li><li>TPL</li></ol>",
+      "<h2> Response details - </h2>",
+      "<p class='ms-0'> This section provides the detailed request log information in a grid. The content listed will be only relevant to the currently selected timeline.</p>"
+    ]
+  },
+  {
+    "question": "Errors",
+    "type": "faq",
+    "content": [
+      "<div class='snapshot'> <img alt='Provider transaction errors categorized by business flow and exchange method' src='/assets/support/images/apm/details/prv_errors.jpg' /> </div>",
+      "<h2> By business flow - </h2>",
+      "<p class='ms-0'> This metric provides the count of errored transactions, categorized into each business flow.</p>",
+      "<p> The business flows include: </p>",
+      "<ol><li> Create Provider </li> <li> Inquire Provider</li> <li> Update Provider</li></ol>",
+      "<h2> By exchange method - </h2>",
+      "<p class='ms-0'>This metric provides the count of errored transactions categorized by the exchange method.</p>",
+      "The exchange methods include:",
+      "<ol><li> Real Time </li> <li> Near Real Time </li></ol>",
+      "<h2> Error details - </h2>",
+      "<p class='ms-0'> This section provides the detailed request log information in a grid. The content listed will be only relevant to the currently selected timeline.</p>"
+    ]
+  }
+]

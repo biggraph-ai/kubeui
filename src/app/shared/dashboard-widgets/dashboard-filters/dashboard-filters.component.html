@@ -1,0 +1,51 @@
+<div class="filter__text mx-3 p-2 d-none d-md-block d-lg-block">
+  {{this.selectedFilterLabel}}
+</div>
+<button class="filter__button" type="button" cdkOverlayOrigin #trigger="cdkOverlayOrigin" (click)="toggleTimeFilter()"
+  [class.open]="detailsOpen" title="Dashboard Filters">
+  Filters <i class="bi bi-filter"></i>
+</button>
+
+<ng-template cdkConnectedOverlay [cdkConnectedOverlayOrigin]="trigger" [cdkConnectedOverlayOpen]="detailsOpen"
+  cdkConnectedOverlayWidth="auto" (overlayOutsideClick)="detailsOpen = false" cdkConnectedOverlayPush="true"
+  [cdkConnectedOverlayViewportMargin]="3" class="">
+  <div class="overlay__container mat-elevation-z2">
+    <div class="col-md-12 d-flex flex-row">
+      <div class="my-2">
+        <span> <strong> Time Range </strong> </span>
+        <mat-divider></mat-divider>
+        <mat-radio-group aria-label="Select an option" class="mat-primary filter-radio-group">
+          @for (label of dateRangeLabels; track label) {
+            <mat-radio-button [value]="label" class="filter-radio-button" color="primary"
+              (click)="setDateRange(label)" [checked]="label === selectedFilterLabel">
+              {{label}}
+            </mat-radio-button>
+          }
+        </mat-radio-group>
+      </div>
+      @if (filters.length) {
+        <div class="my-2 mx-3">
+          <div class="d-flex flex-column">
+            <span> <strong> Data Filters </strong> </span>
+            <mat-divider></mat-divider>
+            @for (filter of filters; track filter) {
+              <mat-form-field>
+                <mat-label>{{filter.name}}</mat-label>
+                <mat-select [(ngModel)]="filter.value">
+                  <mat-option value="All"> All</mat-option>
+                  @for (opt of filter.options; track opt) {
+                    <mat-option value="{{opt}}"> {{opt | frequencyPipe}}</mat-option>
+                  }
+                </mat-select>
+              </mat-form-field>
+            }
+          </div>
+        </div>
+      }
+    </div>
+    <div class="col-md-12 d-flex flex-row-reverse">
+      <button class="m-2" mat-raised-button color="primary" (click)="onFilterApply()"> Apply </button>
+      <button class="m-2" mat-stroked-button color="primary" (click)="detailsOpen = false"> Cancel </button>
+    </div>
+  </div>
+</ng-template>

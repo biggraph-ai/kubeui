@@ -1,0 +1,325 @@
+{
+    "tileCategories": [
+        {
+            "id": "default",
+            "name": "Home",
+            "description": "Default tile category"
+        },
+        {
+            "id": "navlinks",
+            "name": "Navigation Links",
+            "description": "Tiles related to modules requiring navigation to an external page"
+        }
+    ],
+    "modules": [
+        {
+            "id": "_appMetrics",
+            "name": "Application Metrics",
+            "code": "APP_METRICS",
+            "categoryId": "default",
+            "description": "Monitor and analyze application performance metrics including provider, member, batch, and clinical data",
+            "icon": "/assets/images/cards/application-metrics.jpg",
+            "isEnabled": true,
+            "subModules": [
+                {
+                    "id": "_providerDetailInformation",
+                    "name": "Provider Detail Information",
+                    "code": "PROVIDER_DETAIL_INFORMATION",
+                    "description": "View detailed provider application performance metrics and analytics",
+                    "link": "si/application-metrics/dashboard/details/prv",
+                    "showModuleGroup": true,
+                    "moduleGroup": "Provider",
+                    "isEnabled": true
+                },
+                {
+                    "id": "_providerErrors",
+                    "name": "Subscriber Errors for Provider",
+                    "code": "SUBSCRIBER_ERRORS_FOR_PROVIDER",
+                    "description": "Monitor and analyze subscriber errors specific to provider operations",
+                    "link": "si/application-metrics/dashboard/errors/prv",
+                    "moduleGroup": "Provider",
+                    "isEnabled": true
+                },
+                {
+                    "id": "_memberDetailInformation",
+                    "name": "Member Detail Information",
+                    "code": "MEMBER_DETAIL_INFORMATION",
+                    "description": "View detailed member application performance metrics and analytics",
+                    "link": "si/application-metrics/dashboard/details/mem",
+                    "showModuleGroup": true,
+                    "moduleGroup": "Member",
+                    "isEnabled": true
+                },
+                {
+                    "id": "_memberErrors",
+                    "name": "Subscriber Errors for Member",
+                    "code": "SUBSCRIBER_ERRORS_FOR_MEMBER",
+                    "description": "Monitor and analyze subscriber errors specific to member operations",
+                    "link": "si/application-metrics/dashboard/errors/mem",
+                    "moduleGroup": "Member",
+                    "isEnabled": true
+                },
+                {
+                    "id": "_mftMetrics",
+                    "name": "Batch MFT Metrics",
+                    "code": "MFT_DASHBOARD",
+                    "description": "Monitor managed file transfer (MFT) batch processing metrics and status",
+                    "link": "si/application-metrics/dashboard/mft",
+                    "showModuleGroup": true,
+                    "moduleGroup": "MFT",
+                    "isEnabled": true
+                },
+                {
+                    "id": "_clinicalTransformations",
+                    "name": "Clinical Transformation Metrics",
+                    "code": "CLINICAL_DASHBOARD",
+                    "description": "Track clinical data transformation processes and performance metrics",
+                    "link": "si/application-metrics/dashboard/clinical-transformation",
+                    "showModuleGroup": true,
+                    "moduleGroup": "Clinical",
+                    "isEnabled": true
+                }
+            ]
+        },
+        {
+            "id": "_platformMetrics",
+            "name": "Platform Metrics",
+            "code": "PLATFORM_METRICS",
+            "categoryId": "default",
+            "description": "Comprehensive platform monitoring including application performance, infrastructure, and user experience metrics",
+            "icon": "/assets/images/cards/platform-metrics.jpg",
+            "isEnabled": true,
+            "subModules": [
+                {
+                    "id": "_apmDashboard",
+                    "name": "Application Performance Monitoring",
+                    "code": "SI_APM_DASHBOARD",
+                    "description": "Real-time application performance monitoring with detailed analytics and alerting",
+                    "isEnabled": true
+                },
+                {
+                    "id": "_infrastructureMonitoring",
+                    "name": "Infrastructure Monitoring",
+                    "code": "SI_APM_DASHBOARD",
+                    "description": "Monitor infrastructure components including servers, databases, and network performance",
+                    "isEnabled": true
+                },
+                {
+                    "id": "_userMonitoring",
+                    "name": "Real User Monitoring (RUM)",
+                    "code": "SI_APM_DASHBOARD",
+                    "description": "Track real user experience and behavior patterns across the application",
+                    "isEnabled": true
+                }
+            ]
+        },
+        {
+            "id": "_dailySummary",
+            "name": "Daily Summary",
+            "code": "DAILY_SUMMARY",
+            "categoryId": "default",
+            "description": "Consolidated daily operational summary with key metrics and system status overview",
+            "icon": "/assets/images/cards/daily-summary.jpg",
+            "link": "si/application-metrics/dashboard/daily-summary",
+            "isEnabled": true,
+            "subModules": []
+        },
+        {
+            "id": "_versionControl",
+            "name": "Version Control",
+            "code": "VERSION_CONTROL",
+            "categoryId": "default",
+            "description": "Track and manage application versions, deployments, and configuration changes",
+            "icon": "/assets/images/cards/version-control.jpg",
+            "link": "si/version-control",
+            "isEnabled": true,
+            "subModules": []
+        },
+        {
+            "id": "_txnTrace",
+            "name": "Transaction Tracing",
+            "code": "TRANSACTION_TRACE",
+            "categoryId": "default",
+            "description": "Detailed transaction tracing and debugging capabilities for system troubleshooting",
+            "icon": "/assets/images/cards/transaction-trace.jpg",
+            "link": "si/transaction-trace",
+            "isEnabled": true,
+            "subModules": []
+        },
+        {
+            "id": "_settings",
+            "name": "Settings",
+            "code": "SETTINGS",
+            "categoryId": "default",
+            "description": "System configuration management including product settings and administrative tools",
+            "icon": "/assets/images/cards/settings.jpg",
+            "link": "si/settings",
+            "isEnabled": true,
+            "subModules": [
+                {
+                    "id": "_productConfiguration",
+                    "name": "Product Configurations",
+                    "code": "DATA_FILTERING_RULES",
+                    "description": "Configure data filtering rules and product-specific settings",
+                    "link": "si/settings-page",
+                    "isEnabled": true
+                },
+                {
+                    "id": "_providerHarness",
+                    "name": "Product Harness",
+                    "code": "PROVIDER_HARNESS",
+                    "description": "Provider testing and validation harness for system integration testing",
+                    "link": "si/provider-harness-page",
+                    "isEnabled": true
+                }
+            ]
+        },
+        {
+            "id": "_providerManagement",
+            "name": "Provider Management",
+            "code": "PROVIDER_MANAGEMENT",
+            "categoryId": "navlinks",
+            "description": "Comprehensive provider administration and management system for healthcare providers",
+            "icon": "/assets/images/cards/provider-management.jpg",
+            "isEnabled": true,
+            "subModules": []
+        },
+        {
+            "id": "_memberManagement",
+            "name": "Member Management",
+            "code": "MEMBER_MANAGEMENT",
+            "categoryId": "navlinks",
+            "description": "Complete member administration and management system for healthcare members",
+            "icon": "/assets/images/cards/member-management.jpg",
+            "subModules": [],
+            "isEnabled": true
+        },
+        {
+            "id": "_claimsManagement",
+            "name": "Claims Management",
+            "code": "CLAIMS_MANAGEMENT",
+            "categoryId": "navlinks",
+            "description": "Healthcare claims processing and management system for adjudication and payment",
+            "icon": "/assets/images/cards/claims-management.jpg",
+            "isEnabled": true,
+            "subModules": []
+        },
+        {
+            "id": "_openText",
+            "name": "Open Text Provision",
+            "code": "OPEN_TEXT_PROVISION",
+            "categoryId": "navlinks",
+            "description": "Document management and content services integration with OpenText platform",
+            "icon": "/assets/images/cards/open-text-integration.jpg",
+            "link": "http://www.mmismodelingcenter.com/KEServer/webvision",
+            "isEnabled": true,
+            "subModules": []
+        },
+        {
+            "id": "_edwLink",
+            "name": "Enterprise Data Warehouse",
+            "code": "ENTERPRISE_DATA_WAREHOUSE",
+            "categoryId": "navlinks",
+            "description": "Enterprise data warehouse access for business intelligence and reporting analytics",
+            "icon": "/assets/images/cards/enterprise-data-warehouse.jpg",
+            "isEnabled": true,
+            "subModules": []
+        }
+    ],
+    "permissions": {
+        "APP_METRICS": [
+            "gwt_int_si_gwt_internal",
+            "gwt_int_si_appmetrics_mem_user",
+            "gwt_int_si_appmetrics_prv_user",
+            "gwt_int_si_appmetrics_batch_user",
+            "gwt_int_si_appmetrics_batch_mem_user",
+            "gwt_int_si_appmetrics_batch_prv_user",
+            "gwt_int_si_appmetrics_batch_clm_user",
+            "gwt_int_si_appmetrics_batch_evv_user",
+            "gwt_int_si_appmetrics_batch_cmm_user",
+            "gwt_int_si_appmetrics_batch_dms_user",
+            "gwt_int_si_clinical_dashboard_viewer"
+        ],
+        "PLATFORM_METRICS": [
+            "gwt_int_si_gwt_internal",
+            "gwt_int_si_apm_user"
+        ],
+        "PROVIDER_MANAGEMENT": [
+            "gwt_int_si_gwt_internal",
+            "gwt_int_si_prv_app_user"
+        ],
+        "MEMBER_MANAGEMENT": [
+            "gwt_int_si_gwt_internal",
+            "gwt_int_si_mem_app_user"
+        ],
+        "OPEN_TEXT_PROVISION": [
+            "gwt_int_si_gwt_internal",
+            "gwt_int_si_opentext_user"
+        ],
+        "SETTINGS": [
+            "gwt_int_si_gwt_internal",
+            "gwt_int_si_prv_admin",
+            "gwt_int_si_mem_admin"
+        ],
+        "PROVIDER_DETAIL_INFORMATION": [
+            "gwt_int_si_gwt_internal",
+            "gwt_int_si_appmetrics_prv_user"
+        ],
+        "SI_APM_DASHBOARD": [
+            "gwt_int_si_gwt_internal",
+            "gwt_int_si_apm_user"
+        ],
+        "DATA_FILTERING_RULES": [
+            "gwt_int_si_gwt_internal",
+            "gwt_int_si_prv_admin"
+        ],
+        "PROVIDER_HARNESS": [
+            "gwt_int_si_gwt_internal",
+            "gwt_int_si_prv_admin"
+        ],
+        "MEMBER_DETAIL_INFORMATION": [
+            "gwt_int_si_gwt_internal",
+            "gwt_int_si_appmetrics_mem_user"
+        ],
+        "SUBSCRIBER_ERRORS_FOR_PROVIDER": [
+            "gwt_int_si_gwt_internal",
+            "gwt_int_si_appmetrics_prv_user"
+        ],
+        "SUBSCRIBER_ERRORS_FOR_MEMBER": [
+            "gwt_int_si_gwt_internal",
+            "gwt_int_si_appmetrics_mem_user"
+        ],
+        "MFT_DASHBOARD": [
+            "gwt_int_si_gwt_internal",
+            "gwt_int_si_appmetrics_batch_user",
+            "gwt_int_si_appmetrics_batch_mem_user",
+            "gwt_int_si_appmetrics_batch_prv_user",
+            "gwt_int_si_appmetrics_batch_clm_user",
+            "gwt_int_si_appmetrics_batch_evv_user",
+            "gwt_int_si_appmetrics_batch_cmm_user",
+            "gwt_int_si_appmetrics_batch_dms_user"
+        ],
+        "DAILY_SUMMARY": [
+            "gwt_int_si_gwt_internal",
+            "gwt_int_si_appmetrics_user"
+        ],
+        "TRANSACTION_TRACE": [
+            "gwt_int_si_gwt_internal",
+            "gwt_int_si_transaction_trace_viewer"
+        ],
+        "ENTERPRISE_DATA_WAREHOUSE": [
+            "gwt_int_si_gwt_internal"
+        ],
+        "CLAIMS_MANAGEMENT": [
+            "gwt_int_si_gwt_internal"
+        ],
+        "CLINICAL_DASHBOARD": [
+            "gwt_int_si_gwt_internal",
+            "gwt_int_si_clinical_dashboard_viewer"
+        ],
+        "VERSION_CONTROL": [
+            "gwt_int_si_gwt_internal",
+            "gwt_int_si_version_control_viewer"
+        ]
+    }
+}

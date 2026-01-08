@@ -1,0 +1,48 @@
+@if (isMasterDataLoading()) {
+<div class="d-flex col-12 justify-content-center align-items-center mt-5">
+  {{vcText.LOADING}}
+</div>
+}
+@else if(hasMasterDataError()){
+<div class="no-filters" data-testId="no-filters-message">
+  <div class="alert alert-warning" role="alert">
+    <i class="bi bi-exclamation-triangle me-2"></i>
+    {{vcText.FILTER_DATA_NOT_AVAILABLE}}
+  </div>
+</div>
+}
+@else {
+<div class="version-filters" data-testId="version-control-form">
+  <product-config-filters [filterOptions]="filterOptions()"
+    (onFilterApply)="onFilterApply($event)"></product-config-filters>
+</div>
+<div class="version-data-table mt-5" data-testId="version-control-table-container">
+  <div class="grid__search__container col-12 d-flex flex-grow-1 justify-content-end" role="search"
+    aria-label="Search and filter">
+    @if (showClearButton) {
+    <button type="button" class="gw-button__outline mx-2" (click)="clearFilter()" id="clearFilterGrid"
+      aria-label="Clear filters">
+      <i class="fa-solid fa-filter-circle-xmark" aria-hidden="true"></i>
+      {{vcText.CLEAR_FILTERS}}
+    </button>
+    }
+    <label class="searchLabelWrap" for="searchInput">
+      <span class="visually-hidden">{{vcText.SEARCH_USERNAME_PLACEHOLDER}}</span>
+      <img [src]="iconSearchMagnifying" alt="Search magnifying glass image" aria-hidden="true" />
+      <input id="searchInput" type="search" placeholder="{{vcText.SEARCH_USERNAME_PLACEHOLDER}}" class="searchInput" name="searchInput"
+        [disabled]="searchDisabled" [readOnly]="searchDisabled" [(ngModel)]="searchText"
+        (ngModelChange)="onSearchInput($event)" autocomplete="off" aria-label="'vcText.SEARCH_USERNAME_PLACEHOLDER'" />
+    </label>
+  </div>
+  <app-table-widget [dataSource]="changeLogs()" [title]="'Change Log'" [attr.data-testId]="'versionControlTable'"
+    [tableSettings]="tableOptions.columns" [id]="'reqDetails'" [paginationOptions]="tableOptions.paginationOptions"
+    (onPageChange)="onPageChange($event)" (onPageSizeChange)="onPageSizeChange($event)"
+    [emptyMessage]="tableEmptyMessage">
+  </app-table-widget>
+</div>
+}
+
+<ng-template #payloadTemplate let-data="data" let-row="row">
+  <button type="button" class="btn btn-link pe-auto" (click)="onTableAction(row)"
+    [attr.aria-label]="vcText.VIEW_ARIAL_LABEL + row['Version'] || ''"> {{vcText.VIEW}} </button>
+</ng-template>

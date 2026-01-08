@@ -1,0 +1,65 @@
+$alert-info-body: #E5EFFF;
+$alert-info-border: #0062FF;
+$alert-nav-dot: #5A6978;
+$alert-text-color: #2B3A44;
+
+.user-annoucements{
+    button:hover {
+      cursor: pointer;
+    }
+
+    .annoucement__container {
+      height: clamp(3rem,5rem, 6.5rem);
+      background: $alert-info-body;
+      border-style: solid;
+      border-width: 0.1rem 0;
+      border-color: $alert-info-border;
+      color: $alert-text-color;
+
+      @media screen and (max-width: 799px) and (orientation: portrait)  {
+        height: 7rem;
+      }
+    }
+
+    .alert__body {
+      line-height: 1.45rem;
+      padding: 0.25rem;
+    }
+
+    .alert__body__truncate {
+      display: -webkit-box;
+      line-clamp: 2;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      @media screen and (max-width: 799px) and (orientation: portrait)  {
+        line-clamp: 3;
+        -webkit-line-clamp: 3;
+      }
+    }
+
+    .alert__navigation{
+      i {
+        &.fa-solid {
+          font-size: 0.75rem;
+        }
+        &.fa-circle {
+          color: $alert-nav-dot;
+        }
+        &.fa-circle-dot{
+          color: $alert-info-border;
+        }
+        &:is(.fa-chevron-left, .fa-chevron-right) {
+          color: $alert-text-color
+        }
+      }
+    }
+}
+
+
+ .custom-popover .popover-body {
+   max-width: 300px;
+   /* Adjust as needed */
+   width: auto;
+   /* Or a fixed width */
+ }

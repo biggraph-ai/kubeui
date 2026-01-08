@@ -1,0 +1,57 @@
+<div class="content mobile-layout">
+    @if (!hasPermittedModules) {
+      <div>
+        <div class="alert alert-danger alert-dismissible show col-2">
+          <i class="bi bi-x-octagon-fill"></i>
+          <span class="move-right">No roles assigned, Please contact Admin</span>
+        </div>
+      </div>
+    }
+    <div>
+      @if (groupedItems) {
+        <div class="row justify-content-start">
+          @for (category of cardCategories; track category) {
+            @if(groupedItems[category.id] && groupedItems[category.id].length) {
+              <section role="region" [attr.aria-labelledby]="'category-' + category.id">
+                <gwt-title-bar [title]="category.name" [showBackNavigation]="false" [attr.id]="'category-' + category.id"
+                  role="heading" aria-level="2">
+                </gwt-title-bar>
+                <div class="card-grid mb-4" role="list">
+                  @for (item of groupedItems[category.id]; track item) {
+                    <div class="square-card" role="listitem" tabindex="0">
+                      <img [src]="item.icon" [alt]="'Thumbnail image for' + item.name" (click)="!item.subModules?.length && item.link ? goToLink(item) : ''" [id]='item.id' />
+                      @if (item.subModules?.length) {
+                          <button class="square-card-menu" [matMenuTriggerFor]="menu" id="btnMenu{{item.id}}" [attr.aria-label]="'Dashboard options for ' + item.name + ' dashboard'" type='button' [title]="'Dashboard options for ' + item.name + ' dashboard'"> <i class="fa-solid fa-ellipsis-vertical"></i> </button>
+                      }
+                      <div class="square-card-title d-flex justify-content-center align-items-center text-center" role="text">
+                        {{ item.name }}
+                      </div>
+                      <mat-menu #menu="matMenu" [id]='"menuLink" + item.id' class="custom-menu-theme">
+                        @for (childLink of item?.subModules; track childLink; let first = $first) {
+                          @if (!first && childLink.showModuleGroup) {
+                            <mat-divider class='my-1'></mat-divider>
+                          }
+                          @if (childLink.showModuleGroup) {
+                            <span
+                            class='font-weight--600 p-2 text-body-tertiary font-size--14'>{{childLink.moduleGroup}} Metrics</span>
+                          }
+                          <button mat-menu-item [id]="childLink.id"
+                            (click)="goToLink(childLink, item.code)" [attr.aria-label]="childLink.name">{{ childLink.name }}</button>
+                        }
+                      </mat-menu>
+                    </div>
+                  }
+                </div>
+              </section>
+            }
+          }
+        </div>
+      }
+    </div>
+    <div class="bottom-container col-12">
+      @if (showNotificationBar) {
+        <app-user-announcements [announcements]="(announcements$ | async) ?? []"></app-user-announcements>
+      }
+      <app-footer></app-footer>
+    </div>
+</div>

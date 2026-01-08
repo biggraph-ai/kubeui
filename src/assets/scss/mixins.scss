@@ -1,0 +1,166 @@
+@use "./colors.scss" as *;
+@use "sass:map";
+/* SCSS variables for Colors, Fonts */
+$colors: (
+  1: $page-background,
+  2: $header-bg,
+  3: $header-badge,
+  4: $dark-text,
+  5: $input-border-color,
+  6: $negative,
+  7: $active-state,
+  8: $gw-orange,
+  9: $green,
+  10: $button-primary,
+  11: $link-text-hover
+);
+
+@mixin color($colorNumber) {
+  color: map.get($colors, $colorNumber) !important;
+}
+
+@mixin bgcolor($colorNumber) {
+  background-color: map.get($colors, $colorNumber) !important;
+}
+
+@each $i, $color in $colors {
+  .gw-color-#{$i} {
+    @include color($i);
+  }
+
+  .gw-bg-color-#{$i} {
+    @include bgcolor($i);
+  }
+}
+
+$borderRadius: 5, 10;
+
+@each $var in $borderRadius {
+  .gw-brs#{$var} {
+    border-radius: #{$var}px;
+  }
+}
+
+$spacings: 15, 10, 5, 0;
+
+@each $var in $spacings {
+  .gw-p#{$var} {
+    padding: #{$var}px;
+  }
+
+  .gw-pr#{$var} {
+    padding-right: #{$var}px !important;
+  }
+
+  .gw-pl#{$var} {
+    padding-left: #{$var}px !important;
+  }
+
+  .gw-pt#{$var} {
+    padding-top: #{$var}px !important;
+  }
+
+  .gw-pb#{$var} {
+    padding-bottom: #{$var}px !important;
+  }
+
+  .gw-m#{$var} {
+    margin: #{$var}px;
+  }
+
+  .gw-mr#{$var} {
+    margin-right: #{$var}px !important;
+  }
+
+  .gw-ml#{$var} {
+    margin-left: #{$var}px !important;
+  }
+
+  .gw-mt#{$var} {
+    margin-top: #{$var}px !important;
+  }
+
+  .gw-mb#{$var} {
+    margin-bottom: #{$var}px !important;
+  }
+}
+
+.gw-text-bold {
+  font-weight: bolder;
+}
+
+.gw-text-italic {
+  font-style: italic;
+}
+
+.no-pointer {
+  pointer-events: none;
+}
+
+$word-wrap-values: normal, break-word, inherit, unset;
+@each $value in $word-wrap-values {
+  .word-wrap--#{$value} {
+    word-wrap: #{$value} !important;
+    overflow-wrap: #{$value} !important;
+  }
+}
+
+$font-size-values: 12,14,16,18,20,22,24,26,28,30,32,34,36;
+@each $value in $font-size-values {
+  .font-size--#{$value} {
+    font-size: #{$value}px !important;
+  }
+}
+
+$shadow-sizes: (
+  "xs": 4px,
+  "s": 8px,
+  "m": 12px,
+  "l": 16px,
+  "xl": 20px
+);
+
+// Mixin doing the magic
+@mixin box-shadow-list($map) {
+  @each $shadow-size, $size in $map {
+    &--#{$shadow-size} {
+      box-shadow: 0 $size 10px rgba(0, 0, 0, 0.1) !important;
+    }
+  }
+}
+
+.gw-shadow {
+  @include box-shadow-list($shadow-sizes);
+  &--none{
+    box-shadow: none !important;
+  }
+}
+
+
+$font-weight-values: normal, bold, 100, 200,300,400,500,600,700,800,900,inherit,initial,unset,lighter,bolder;
+@each $value in $font-weight-values {
+  .font-weight--#{$value} {
+    font-weight: #{$value};
+  }
+}
+
+$font-sizes: (
+  "xs": 0.75rem, // 12px
+  "sm": 0.875rem, // 14px
+  "base": 1rem // 16px
+);
+
+
+// Mixin for named font-size utility classes
+@mixin font-size-list($map) {
+  @each $size-name, $size-value in $map {
+    &--#{$size-name} {
+      font-size: $size-value !important;
+    }
+  }
+}
+
+// Usage example for named font sizes
+.gw-font-size {
+  @include font-size-list($font-sizes);
+}

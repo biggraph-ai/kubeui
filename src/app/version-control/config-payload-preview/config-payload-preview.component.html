@@ -1,0 +1,16 @@
+<div class="col-12 d-flex modal__heading justify-content-between align-items-center" mat-dialog-title>
+  <div class="font-size--18 font-weight--600 modal__title" id="dialog-title">{{vcText.PAYLOAD_INFO}}</div>
+  <button mat-icon-button [attr.aria-label]="vcText.PAYLOAD_PREVIEW_CLOSE_ARIA" (click)="onClose()" type="button">
+    <mat-icon aria-hidden="true">close</mat-icon>
+  </button>
+</div>
+<mat-dialog-content class="mat-typography">
+  @if(hasPayloadData()){
+    <pre aria-label="JSON payload content"><code>{{ displayPayload() }}</code></pre>
+  } @else {
+  <section aria-label="Payload content">{{vcText.PAYLOAD_NOT_AVAILABLE}}</section>
+  }
+</mat-dialog-content>
+<mat-dialog-actions align="end" class="px-3 mat-elevation-z2">
+  <button mat-button mat-dialog-close class="custom-button-cancel" [attr.aria-label]="vcText.PAYLOAD_PREVIEW_CLOSE_ARIA" type="button">{{vcText.CLOSE}}</button>
+</mat-dialog-actions>

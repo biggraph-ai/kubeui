@@ -1,0 +1,233 @@
+<div class="content">
+  <div class="container-fluid header-top">
+    <div class="page-title d-flex">
+      <a class="back-button me-3" role="button" aria-label="go back to home" title="Back to home"
+        (click)="onBackClick()" id="btnBack"><i class="bi bi-arrow-left fs-2"></i></a>
+        <h1>Product Configurations</h1>
+        <hr />
+      </div>
+      <div class="card">
+        <div class="card-body">
+          @if (tabs) {
+            <div>
+              <ul class="nav nav-pills nav-fill">
+                @for (tabItem of tabs; track tabItem) {
+                  <li class="nav-item" [ngClass]="{ active: tabItem.active }">
+              <button [ngClass]="{
+                  active: tabItem.active,
+                  disabled: tabItem.disabled
+                }" [disabled]="tabItem.disabled" class="nav-link" [id]="tabItem.id" (click)="onTabClick(tabItem)"
+                      tabindex="0">
+                      {{ tabItem.title }}
+                    </button>
+                  </li>
+                }
+              </ul>
+              <div>
+                <div class="row padding-row">
+                  <div class="col-md-4">
+                    <div class="titles">Select Module</div>
+                    @if (selectedFirstStep) {
+                      <div dropdown>
+                        <mat-form-field appearance="fill" id="selectModule" [style.width.%]="100">
+                          <mat-select (selectionChange)="onSecondStepClick($event)">
+                            @for (item of secondStep; track item) {
+                              <mat-option [value]="item.id" id="selectModule{{item.id}}" [disabled]="!item.show">
+                                {{ item.label }}
+                              </mat-option>
+                            }
+                          </mat-select>
+                        </mat-form-field>
+                      </div>
+                    }
+                  </div>
+                  <div class="col-md-4">
+                    @if (selectedSecondStep) {
+                      <div>
+                        <div class="titles">Select Flow</div>
+                        <div class="btn-group btn-group-lg">
+                          <span class="btn btn-outline-primary" name="rd-flow" id="btnFlow_Inquiry" [(ngModel)]="radioModel" btnRadio="Left"
+                            tabindex="-1" role="button" (click)="onButtonClick('Inquiry')"
+                          (keyup.space)="onButtonClick('Inquiry')">Inquiry</span>
+                          <span class="btn btn-outline-primary" name="rd-flow" id="btnFlow_Create" [(ngModel)]="radioModel" btnRadio="Middle"
+                            tabindex="-1" role="button" (click)="onButtonClick('Create')"
+                          (keyup.space)="onButtonClick('Create')">Create</span>
+                          <span class="btn btn-outline-primary" name="rd-flow" id="btnFlow_Update" [(ngModel)]="radioModel" btnRadio="Right"
+                            tabindex="-1" role="button" (click)="onButtonClick('Update')"
+                          (keyup.space)="onButtonClick('Update')">Update</span>
+                        </div>
+                      </div>
+                    }
+                  </div>
+                </div>
+                @if (selectedThirdStep) {
+                  <div class="pt-3">
+                    @if (showError) {
+                      <div class="alert alert-danger" role="alert">
+                        {{ errorMessage }}
+                      </div>
+                    }
+                    @if (selectedFirstStep.id === 'df') {
+                      <div>
+                        @if (!showError) {
+                          <div class="content-form">
+                            <div class="card-header">Customize Data Filtering Rules</div>
+                            <form class="form-bg" (ngSubmit)="f.form.valid && onSubmit()" #f="ngForm">
+                              <div class="col-12 d-flex flex-wrap">
+                                <div class="col-3 col-form-label col-lg-1">
+                                  <strong> Module </strong>
+                                </div>
+                                <div class="col-9 col-form-label col-lg-11">
+                                  <strong> Filtering Condition</strong>
+                                </div>
+                              </div>
+                              @if (filterData) {
+                                <div>
+                                  @for (k of filterData; track k; let i = $index) {
+                                    <div class="mb-3 col-12 d-flex flex-wrap">
+                                      <label [for]="k.Module + i" class="col-3 col-form-label col-lg-1">{{ k.Module }}</label>
+                                      <div class="col-9 col-lg-8">
+                                        <input type="text" class="form-control" [name]="k.Module" [id]="k.Module + i"
+                            [value]="k.Filter" [disabled]="!allowEdit" [(ngModel)]="k.Filter" [ngClass]="{
+                              'is-invalid': !f.form.value[k.Module]
+                            }" />
+                                          @if (!f.form.value[k.Module]) {
+                                            <div class="text-danger">
+                                              This is a required field. Business rule cannot be
+                                              empty.
+                                            </div>
+                                          }
+                                        </div>
+                                      </div>
+                                    }
+                                  </div>
+                                }
+                                <div class="col-sm-12 d-flex justify-content-between mb-3">
+                                  <div class="col-sm-6">
+                                    <div>
+                                      <button type="button" id="btnDfEdit" class="btn edit-button" (click)="shouldAllowEdit($event)">
+                                        Edit
+                                      </button>
+                                    </div>
+                                  </div>
+                                  <div class="col-sm-6">
+                                    <div class="text-end">
+                                      <button type="submit" id="btnDfSubmit" class="btn submit-button" [disabled]="disableSubmit()">
+                                        Submit
+                                      </button>
+                                    </div>
+                                  </div>
+                                </div>
+                              </form>
+                            </div>
+                          }
+                        </div>
+                      }
+                      @if (selectedFirstStep.id === 'log') {
+                        <div>
+                          @if (!showError) {
+                            <div class="content-form">
+                              <div class="card-header">
+                                Customize Additional Logging Values
+                              </div>
+                              <form class="form-bg">
+                                @if (filterData) {
+                                  <div>
+                                    @for (k of filterData; track k; let i = $index) {
+                                      <div class="col-12 d-flex flex-wrap">
+                                        <label [for]="k.Module + i" class="col-3 col-form-label col-lg-1">{{ k.Module }}</label>
+                                        <div class="col-9 col-form-label col-lg-11">
+                                          <input type="text" class="form-control" [name]="k.Module" [id]="k.Module + i"
+                                            [value]="k.Filter" [disabled]="!allowEdit" [(ngModel)]="k.Filter" />
+                                          </div>
+                                        </div>
+                                      }
+                                    </div>
+                                  }
+                                  <div class="col-sm-12 d-flex mb-3 py-3 justify-content-between">
+                                    <div class="col-sm-6">
+                                      <div>
+                                        <button type="button" id="btnLogEdit"  class="btn edit-button" (click)="shouldAllowEdit($event)">
+                                          Edit
+                                        </button>
+                                      </div>
+                                    </div>
+                                    <div class="col-sm-6">
+                                      <div class="text-end">
+                                        <button type="submit" id="btnLogSubmit"  class="btn submit-button" (click)="onSubmit()">
+                                          Submit
+                                        </button>
+                                      </div>
+                                    </div>
+                                  </div>
+                                </form>
+                              </div>
+                            }
+                          </div>
+                        }
+                        @if (selectedFirstStep.id === 'er') {
+                          <div>
+                            @if (!showError) {
+                              <div class="content-form">
+                                <div class="card-header">Customize Error Messages</div>
+                                <form class="form-bg" (ngSubmit)="f.form.valid && onSubmit()" #f="ngForm">
+                                  <div class="mb-3 col-12 d-flex flex-wrap">
+                                    <div class="col-3 col-form-label col-lg-1">
+                                      <strong> Error Code </strong>
+                                    </div>
+                                    <div class="col-9 col-form-label col-lg-11">
+                                      <strong> Error Messages</strong>
+                                    </div>
+                                  </div>
+                                  @if (filterData) {
+                                    <div>
+                                      @for (k of filterData; track k; let i = $index) {
+                                        <div class="mb-3 col-12 d-flex flex-wrap">
+                                          <label [for]="k.Code + i" class="col-3 col-form-label col-lg-1">{{ k.Code }}</label>
+                                          <div class="col-9 col-lg-8">
+                                            <input type="text" class="form-control" [name]="k.Code" [id]="k.Code + i" [value]="k.Message"
+                            [disabled]="!allowEdit" [(ngModel)]="k.Message" [ngClass]="{
+                              'is-invalid': !f.form.value[k.Code]
+                            }" />
+                                              @if (!f.form.value[k.Code]) {
+                                                <div class="text-danger">
+                                                  This is a required field. Error Description cannot
+                                                  empty.
+                                                </div>
+                                              }
+                                            </div>
+                                          </div>
+                                        }
+                                      </div>
+                                    }
+                                    <div class="col-sm-12 d-flex justify-content-between mb-3">
+                                      <div class="col-sm-6">
+                                        <div>
+                                          <button type="button" id="btnErrEdit" class="btn edit-button" (click)="shouldAllowEdit($event)">
+                                            Edit
+                                          </button>
+                                        </div>
+                                      </div>
+                                      <div class="col-sm-6">
+                                        <div class="text-end">
+                                          <button type="submit" id="btnErrEdit" class="btn submit-button" [disabled]="disableSubmit()">
+                                            Submit
+                                          </button>
+                                        </div>
+                                      </div>
+                                    </div>
+                                  </form>
+                                </div>
+                              }
+                            </div>
+                          }
+                        </div>
+                      }
+                    </div>
+                  </div>
+                }
+              </div>
+            </div>
+          </div>
+          <app-footer></app-footer>
+        </div>

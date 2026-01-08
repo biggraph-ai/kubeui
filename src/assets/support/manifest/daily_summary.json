@@ -1,0 +1,83 @@
+[
+  {
+    "question": "Provider Module",
+    "type": "faq",
+    "content": [
+      "<h1></h1>Provides the overall summary of transactions for the provider modules.",
+      "<div class='snapshot'> <img alt='Provider Module Transaction Summary' src='/assets/support/images/daily/provider.jpg' /> </div>",
+      "<h2> Transaction Received - </h2>",
+      "<p class='ms-0'>This metric represents the total number of transactions received by the provider module.</p>",
+      "<h2> Successes - </h2>",
+      "<p class='ms-0'>This metric represents the total number of transactions that were successfully processed by the provider module.</p>",
+      "<h2> Errors- </h2>",
+      "<p class='ms-0'> This metric represents the total number of transactions that failed to get processed by the provider module.</p>",
+      "<h2>Success Rate - </h2>",
+      "<p class='ms-0'>Represents the percentage of successful provider transactions compared to total transactions received.</p>"
+    ]
+  },
+  {
+    "question": "Member Module",
+    "type": "faq",
+    "content": [
+      "Provides the overall summary of transactions for the member modules.",
+      "<div class='snapshot'> <img alt='Member Module Transaction Summary' src='/assets/support/images/daily/member.jpg' /> </div>",
+      "<h2> Transaction Received - </h2>",
+      "<p class='ms-0'>This metric represents the total number of transactions received by the member module.</p>",
+      "<h2> Successes - </h2>",
+      "<p class='ms-0'>This metric represents the total number of transactions that were successfully processed by the member module.</p>",
+      "<h2> Errors- </h2>",
+      "<p class='ms-0'> This metric represents the total number of transactions that failed to get processed by the member module.</p>",
+      "<h2>Success Rate - </h2>",
+      "<p class='ms-0'>Represents the percentage of successful member transactions compared to total transactions received.</p>"
+    ]
+  },
+  {
+    "question": "Batch MFT",
+    "type": "faq",
+    "content": [
+      "<div>",
+      "<div class='snapshot'> <img alt='Batch MFT File Transfer Summary' src='/assets/support/images/daily/batch_mft.jpg' /> </div>",
+      "<h2>MFT - Files Received - </h2>",
+      "<p class='ms-0'>This metric represents the total number of files received by the MFT system for processing during a specified time period.It provides an overview of the workload and helps you understand the volume of files entering the system. Monitor this count to gauge the incoming file traffic and ensure the system is equipped to handle the load.</p>",
+      "<h2>MFT - Successes - </h2>",
+      "<p class='ms-0'>Shows the number of files that were successfully transferred from the source to the destination. Indicates the effectiveness of the file transfer process. A high number of successes reflects a well-functioning system.Use this metric to track performance and identify trends in successful transfers</p>",
+      "<h2>MFT - Failures - </h2>",
+      "<p class='ms-0'>Displays the count of file transfers that failed due to various issues such as network problems, file corruption, or system errors.Helps in identifying and troubleshooting issues that are preventing successful file transfers.Review this data to investigate the causes of failures and implement corrective measures.</p>",
+      "<h2>MFT - Success Rate -</h2>",
+      "<p class='ms-0'>Represents the percentage of successful file transfers compared to the total number of attempts.Provides a quick overview of the efficiency and reliability of the file transfer system.Track this rate to assess overall system performance and to spot any declining trends in success rates.</p>",
+      "</div>"
+    ]
+  },
+  {
+    "question": "Subscriber errors for provider",
+    "type": "faq",
+    "content": [
+      "Provides the summary of counts of errors received from subscribers, forwarded to publishers, invalid errors reported, and also gives the processing rate of these errors.",
+      "<div class='snapshot'> <img alt='Subscriber Errors for Provider Summary' src='/assets/support/images/daily/subscriber_errors.jpg' /> </div>",
+      "<h2> Received from subscribers - </h2>",
+      "<p class='ms-0'> This metric is the count of errors reported by the subscribers of the provider services. </p>",
+      "<h2> Forwarded to publishers - </h2>",
+      "<p class='ms-0'> This metric is the count of errors that were processed in SI and forwarded to the publishers.</p>",
+      "<h2> Invalid Errors reported to SI - </h2>",
+      "<p class='ms-0'> This metric is the count of errors marked as invalid.</p>",
+      "<h2>Processing Rate - </h2>",
+      "<p class='ms-0'> This metric is a percentage value representing the total errors received versus total processed (forwarded or marked as invalid) </p>"
+    ]
+  },
+  {
+    "question": "Subscriber errors for member",
+    "type": "faq",
+    "content": [
+      "Provides the summary of counts of errors received from subscribers, forwarded to publishers, invalid errors reported, and also gives the processing rate of these errors.",
+      "<div class='snapshot'> <img alt='Subscriber Errors for Member Summary' src='/assets/support/images/daily/subscriber_errors_member.jpg' /> </div>",
+      "<h2> Received from subscribers - </h2>",
+      "<p class='ms-0'> This metric is the count of errors reported by the subscribers of the member services. </p>",
+      "<h2> Forwarded to publishers - </h2>",
+      "<p class='ms-0'> This metric is the count of errors that were processed in SI and forwarded to the publishers.</p>",
+      "<h2> Invalid Errors reported to SI - </h2>",
+      "<p class='ms-0'> This metric is the count of errors marked as invalid.</p>",
+      "<h2>Processing Rate - </h2>",
+      "<p class='ms-0'> This metric is a percentage value representing the total errors received versus total processed (forwarded or marked as invalid) </p>"
+    ]
+  }
+]

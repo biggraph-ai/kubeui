@@ -1,0 +1,72 @@
+.guide-card {
+  height: auto;
+  width: 300px;
+  box-shadow: 0px 4px 10px 1px #00000014;
+  border: 1px solid #EFF0F6;
+  cursor: pointer;
+
+  &:hover {
+    transform: scale(1.03);
+  }
+}
+
+.content-card {
+  width: 100%;
+  height: auto;
+  box-shadow: 0px 4px 10px 1px #00000014;
+  border: 1px solid #EFF0F6;
+  padding: 0;
+
+  .card-header {
+    background-color: #ffffff;
+  }
+
+  .card-body {
+    padding: inherit;
+  }
+}
+
+
+:host ::ng-deep .card-summary {
+  width: min(1200px, 92%);
+  height: auto;
+  display: grid;
+
+  .snapshot {
+    margin: 1rem auto;
+    max-height: 400px;
+    width: auto;
+
+    img {
+      height: min(400px, 100%);
+      max-width: min(800px, 100%);
+      object-fit: contain;
+      box-shadow: 0px 4px 10px 1px #00000014;
+      border: 1px solid #EFF0F6;
+      &:hover {
+        cursor: zoom-in;
+      }
+    }
+  }
+
+  h1 {
+    font-size: 22px;
+  }
+
+  h2 {
+    font-size: 20px;
+  }
+}
+
+
+.card-summary ol {
+  list-style: lower-roman !important;
+}
+
+@media only screen {
+  @media (max-width: 843px) and (orientation: portrait) {
+    .guide-card {
+      width: 275px;
+    }
+  }
+}

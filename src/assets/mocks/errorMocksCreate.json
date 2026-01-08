@@ -1,0 +1,12 @@
+{
+  "FilterList": [
+    {
+      "Module": "R11101",
+      "Filter": "Birth Date has to be before Death Date"
+    },
+    {
+      "Module": "R11102",
+      "Filter": "Effective Date has to be before End Date"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+<div class="page__title__container mb-4">
+  <div class="d-flex align-items-center">
+    <ng-content select="[page-title-back]"></ng-content>
+    @if (!hasCustomBack && showBackNavigation) {
+      <button
+        class="back-button btn btn-link"
+        aria-label="Go back"
+        title="Back"
+        (click)="backClick.emit()">
+        <i class="bi bi-arrow-left fs-3"></i>
+      </button>
+    }
+
+    <h1 class="page__title ms-3">{{ title }}</h1>
+  </div>
+
+  <div class="page_title__actions d-flex">
+    <ng-content select="[page-title-actions]"></ng-content>
+  </div>
+</div>

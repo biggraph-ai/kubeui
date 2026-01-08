@@ -1,0 +1,41 @@
+[
+  {
+    "type": "summary",
+    "content": ["<h4>Overview</h4>",
+    "Kafka monitoring focuses on tracking key metrics like latency and consumer lag to ensure optimal performance and timely data processing. Latency measures the time taken for messages to travel from producers to consumers, while consumer lag indicates how far behind consumers are in processing messages. ",
+    "<div class='snapshot'> <img src='/assets/support/images/platform/kafka-overview.jpg' /> </div>"
+
+  ]
+  },
+  {
+    "question": "Input/Output latency",
+    "type": "faq",
+    "content": [
+      "<div class='snapshot'> <img src='/assets/support/images/platform/kafka-inout-latency.jpg' /> </div>",
+      "This metric shows the \"latency\", or the time it takes a message to be produced by a producer and consumed by a consumer. It shows the overall summary for the input / output latencies for all Kafka streams"
+      ]
+  },
+  {
+    "question": "Latency by topic",
+    "type": "faq",
+    "content": [
+      "<div class='snapshot'> <img src='/assets/support/images/platform/kafka-topic-latency.jpg' /> </div>",
+      "This metric shows the overall \"latency\" of kafka streams for each kafka topic"
+      ]
+  },
+  {
+    "question": "Average Latency",
+    "type": "faq",
+    "content": [
+      "<div class='snapshot'> <img src='/assets/support/images/platform/kafka-avg-latency.jpg' /> </div>",
+      "This metric shows the average latency for messages produced by a producer and the average latency for message to be consumed by a consumer"
+      ]
+  },{
+    "question": "End-to-end latency",
+    "type": "faq",
+    "content": [
+      "<div class='snapshot'> <img src='/assets/support/images/platform/kafka-e2e-member.jpg' /> </div>",
+      "This metric shows the end-to-end latency for messages produced by any related kafka topic to be consumed by the member service."
+      ]
+  }
+]

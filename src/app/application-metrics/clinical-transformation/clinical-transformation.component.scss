@@ -1,0 +1,121 @@
+:host {
+  display: block;
+
+  .grid-container {
+    padding: 0 5rem;
+
+    .widget-container {
+      display: grid;
+      grid-template-columns: 1fr;
+      grid-template-rows: 1fr;
+
+      &.widget__stats {
+        grid-column-gap: 0.5rem;
+        grid-row-gap: 0.5rem;
+
+        @media screen and (min-width: 1199px) {
+          grid-template-columns: repeat(5, 1fr) !important;
+          grid-template-rows: 1fr !important;
+        }
+      }
+
+      &.widget__charts {
+        grid-column-gap: 0.5rem;
+        grid-row-gap: 0.5rem;
+        grid-template-columns: repeat(2, 1fr) !important;
+        grid-template-rows: auto !important;
+
+        .card-width {
+          min-width: 25rem;
+        }
+
+        @media screen and (min-width: 501px) and (max-width: 1198.98px) {
+          grid-template-rows: repeat(1, 1fr) !important;
+
+          .card-width {
+            min-width: 20rem;
+          }
+        }
+
+        @media screen and (min-width: 1199px) {
+          grid-template-columns: repeat(3, 1fr) !important;
+          grid-template-rows: 1fr;
+        }
+
+      }
+    }
+  }
+
+  .grid__search__container {
+    margin: 1rem auto;
+
+    input[type=search] {
+      height: 40px;
+      width: 95%;
+    }
+
+    .searchLabelWrap {
+      display: flex;
+      gap: 0.5rem;
+      background: #fff;
+      padding: 0.5rem 1rem;
+      border-radius: 0.5rem;
+      border: 1px solid #CED4DA;
+      min-width: 18rem;
+
+      &:focus-within {
+        outline: 2px solid var(--focus-blue);
+        outline-offset: 2px;
+      }
+    }
+
+    .searchInput {
+      border: 0;
+      outline: 0;
+      /* focus style on parent */
+      background: transparent;
+      font: inherit;
+    }
+
+    .i {
+      width: 1rem;
+      aspect-ratio: 1;
+      fill: currentColor;
+    }
+  }
+}
+
+.table-fixed {
+  table {
+    display: flex;
+    flex-flow: column;
+    width: 100%;
+  }
+
+  thead {
+    flex: 0 0 auto;
+  }
+
+  tbody {
+    flex: 1 1 auto;
+    display: block;
+    overflow-y: auto;
+    overflow-x: hidden;
+    max-height: 12.5rem;
+  }
+
+  tr {
+    width: 100%;
+    display: table;
+    table-layout: fixed;
+
+    th {
+      color: #fff;
+      background-color: #0062FF;
+    }
+
+    td {
+      word-break: break-all;
+    }
+  }
+}

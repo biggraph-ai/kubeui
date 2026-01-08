@@ -1,0 +1,21 @@
+
+mat-mdc-dialog-actions {
+  padding-top: 0.5rem;
+}
+.login-button {
+  background-color: #2b3a44;
+  color: #01eeae;
+  cursor: pointer;
+  padding: 0.5rem 1.5rem;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  font-size: 1rem;
+  margin:0.25rem 0.125rem;
+}
+
+.login-button:hover {
+  background-color: #00eeae;
+  color: #2b3a44;
+  cursor: pointer;
+}

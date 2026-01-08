@@ -1,0 +1,12 @@
+:host {
+  display: block;
+
+  .grid-container {
+    padding: 0 5rem;
+    min-height: calc(80vh - 2rem);
+  }
+}
+
+.tab-custom__link__active {
+  font-weight: 600;
+}

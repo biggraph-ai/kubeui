@@ -1,0 +1,126 @@
+.ng-select.ng-select-single .ng-select-container {
+  min-height: 2.75rem;
+
+  .ng-value-container {
+
+    .ng-placeholder,
+    .ng-value {
+      font-weight: 600;
+    }
+  }
+}
+
+.ng-select.ng-select-focused:not(.ng-select-opened)>.ng-select-container {
+  border: 2px solid #CB1AC6 !important;
+  box-shadow: inset 0 1px 1px rgba(206, 26, 209, 0.1), 0 0 0 3px rgba(206, 26, 209, 0.1);
+}
+
+.ng-dropdown-panel-items .ng-option {
+  &.ng-option-selected {
+    background-color: #1F46AF !important;
+    color: #fff !important;
+  }
+
+  &.ng-option-marked:not(.ng-option-selected) {
+    background-color: #E5EFFF !important;
+    color: #333 !important;
+  }
+}
+
+.material-icons {
+  font-family: 'Material Icons';
+  font-weight: normal;
+  font-style: normal;
+  font-size: 1.5rem;
+  /* Preferred icon size (24px) */
+  display: inline-block;
+  line-height: 1;
+  text-transform: none;
+  letter-spacing: normal;
+  word-wrap: normal;
+  white-space: nowrap;
+  direction: ltr;
+
+  /* Support for all WebKit browsers. */
+  -webkit-font-smoothing: antialiased;
+  /* Support for Safari and Chrome. */
+  text-rendering: optimizeLegibility;
+
+  /* Support for Firefox. */
+  -moz-osx-font-smoothing: grayscale;
+
+  /* Support for IE. */
+  font-feature-settings: 'liga';
+}
+
+.custom-date-range {
+  min-width: 18rem;
+
+  .mat-mdc-text-field-wrapper {
+    min-height: 2.75rem;
+    height: 2.75rem;
+  }
+
+  .mat-mdc-form-field-infix {
+    padding: 0.5rem 0 !important;
+    height: 2.75rem;
+  }
+
+  .mat-mdc-form-field-flex {
+    height: 2.75rem;
+  }
+
+  .mat-date-range-input-container {
+    font-weight: 600;
+  }
+
+  .mat-mdc-form-field-icon-suffix {
+    display: inline-flex;
+  }
+
+  .mat-mdc-form-field-subscript-wrapper {
+    height: 0;
+  }
+}
+
+
+// Date picker theming
+:root {
+  --mat-form-field-outlined-focus-outline-color: #CB1AC6;
+  --mat-datepicker-calendar-date-selected-state-background-color: #1F46AF;
+  --mat-datepicker-calendar-date-in-range-state-background-color: #d7e3ff;
+  --mat-datepicker-calendar-date-hover-state-background-color: #d7e3ff;
+  --mat-datepicker-calendar-date-today-outline-color: #1F46AF;
+  --mat-datepicker-calendar-date-focus-state-background-color: var(--mat-datepicker-calendar-date-focus-state-background-color);
+  --mat-datepicker-calendar-date-selected-disabled-state-background-color: #1F46AF;
+  --mat-datepicker-toggle-active-state-icon-color: #1F46AF;
+  --mat-datepicker-calendar-date-focus-state-background-color: #d7e3ff;
+}
+
+.gwt-tab-custom .mat-mdc-tab-group,
+.mat-mdc-tab-nav-bar {
+  --mat-tab-active-indicator-color: #1F46AF;
+  --mat-tab-disabled-ripple-color: rgba(0, 0, 0, 0.38);
+  --mat-tab-pagination-icon-color: black;
+  --mat-tab-inactive-label-text-color: rgba(0, 0, 0, 0.6);
+  --mat-tab-active-label-text-color: #1F46AF;
+  --mat-tab-active-ripple-color: #1F46AF;
+  --mat-tab-inactive-ripple-color: #1F46AF;
+  --mat-tab-inactive-focus-label-text-color: rgba(0, 0, 0, 0.6);
+  --mat-tab-inactive-hover-label-text-color: rgba(0, 0, 0, 0.6);
+  --mat-tab-active-focus-label-text-color: #1F46AF;
+  --mat-tab-active-hover-label-text-color: #1F46AF;
+  --mat-tab-active-focus-indicator-color: #1F46AF;
+  --mat-tab-active-hover-indicator-color: #1F46AF;
+  --mat-tab-divider-height: 1px;
+  --mat-tab-active-indicator-height: 3px;
+  --mat-tab-divider-color: rgba(0, 0, 0, 0.377);
+  a:hover {
+    text-decoration: none;
+  }
+
+}
+
+.custom-button-cancel{
+  --mat-button-text-label-text-color: #1F46AF;
+}

@@ -1,0 +1,99 @@
+:host {
+  --required-color: #CB1AC6;
+  --button-primary-color: #0062FF;
+  --button-primary-color-hover: #1F46AF;
+  display: block;
+
+
+  .filter__container {
+    padding: 2rem 1rem;
+    min-height: 9rem;
+
+    & label {
+      position: relative;
+      font-weight: 600;
+
+      &.required::before {
+        content: '*';
+        color: var(--required-color);
+        font-size: 1.25em;
+        vertical-align: middle;
+        padding-right: 2px;
+      }
+    }
+  }
+}
+
+.btn-primary {
+  color: #ffffff;
+  background-color: var(--button-primary-color);
+  padding: 0.5rem 3rem;
+
+  &:hover {
+    background-color: var(--button-primary-color-hover);
+  }
+}
+
+.form-control {
+  min-height: 2.75rem;
+}
+
+.date-range-input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.date-range-input-wrapper input.form-control {
+  padding-right: 2.5rem;
+}
+
+.calendar-icon-btn {
+  position: absolute;
+  right: 0.5rem;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  height: 100%;
+}
+
+.reset__button {
+  font-size: 14px;
+  color: #0062FF;
+  border-radius: 5px;
+  border: 1px solid #0062FF;
+  background-color: #fff;
+  padding: 0.5rem 0.5rem;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(19rem, 1fr));
+  gap: 1rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-action-buttons {
+  min-width: 8rem;
+  width: fit-content;
+  margin-top: 1.4rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.date-range-actions {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+
+  .btn-link {
+    text-decoration: none;
+    font-weight: 600;
+  }
+}

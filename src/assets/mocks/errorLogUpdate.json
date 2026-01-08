@@ -1,0 +1,12 @@
+{
+  "FilterList": [
+    {
+      "Module": "Request",
+      "Filter": "ProviderID"
+    },
+    {
+      "Module": "Response",
+      "Filter": "ProviderID, FirstName, LastName, ErrorMessage"
+    }
+  ]
+}

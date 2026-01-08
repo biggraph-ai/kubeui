@@ -1,0 +1,184 @@
+<app-loader></app-loader>
+<div class="grid-container p-0 px-lg-3">
+  <div class="page__title__container">
+    <div class="d-flex align-items-center">
+      <button class="back-button btn btn-link" aria-label="go back to home" title="Back to home"
+        (click)="onBackClick()"><i class="bi bi-arrow-left fs-3"></i></button>
+        <h1 class="page__title ms-3"> {{pageTitle}} </h1>
+      </div>
+      <div class="page_title__actions">
+        <app-dashboard-filters (onFilterSelect)="onApplyDashboardFilter($event)"
+        [defaultTimeFrame]="'Last 1 Day'"></app-dashboard-filters>
+      </div>
+    </div>
+    @if (siTransactionKeys && siErrorTransactionKeys) {
+      <div class="bg-white d-flex flex-lg-row flex-md-row flex-column m-2 p-3 border dashboard__global__filter justify-content-start align-items-center">
+        <div class="col-sm-12 col-md-4 col-lg-2">
+          <div class="form-row">
+            <div class="form-group col-lg-10 col-sm-12 col-md-10">
+              <label for="businessFlowsGlobal">Business Flow</label>
+              <ng-select [items]="businessFlows" [searchable]="false" [clearable]="false" bindValue="id" bindLabel="name" [id]="'businessFlowsGlobal'"
+                labelForId="businessFlowsGlobal" placeholder="Select business flow" (change)="onChangeBusinessFlow($event)"
+              [(ngModel)]="selectedBusinessFlow"></ng-select>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-3 col-sm-12">
+          <div class="d-flex flex-column flex-md-row form-row gap-4">
+            <div class="form-group col-lg-10 col-sm-12 col-md-10">
+              <label for="siTransactionKeyGlobal">Original SI Transaction Key</label>
+              <ng-select [items]="siTransactionKeys" [clearable]="true" (change)="onTransactionKeyChange($event, 'orig_si_txn_key')"
+                bindValue="siTransactionKey" bindLabel="siTransactionKey" [placeholder]="'Select original transaction key'" [id]="'siTransactionKeyGlobal'"
+                [searchable]="true" labelForId="siTransactionKeyGlobal" [(ngModel)]="selectedTransaction"
+                #transactionSelect>
+                <ng-template ng-option-tmp let-item='item'>
+                  <div class="d-inline-flex flex-column">
+                    {{item.siTransactionKey}}
+                    <div class="d-flex flex-row">
+                      <div class='badge bg-light border border-1 border-secondary text-body-secondary me-2'> {{item.businessFlow}} </div>
+                      <span class='badge bg-light border border-1 border-secondary text-body-secondary'> {{item.createTs}} </span>
+                    </div>
+                  </div>
+                </ng-template>
+              </ng-select>
+            </div>
+            <span class='font-size--18 mt-3 d-none d-md-block'> OR </span>
+            <div class="form-group col-lg-10 col-sm-12 col-md-10">
+              <label for="siErrorTransactionKeyGlobal">Error SI Transaction Key</label>
+              <ng-select [items]="siErrorTransactionKeys" [clearable]="true" (change)="onTransactionKeyChange($event, 'si_error_txn_key')"
+                bindValue="siErrorTransactionKey"bindLabel="siErrorTransactionKey" [placeholder]="'Select error transaction key'"
+                [searchable]="true" labelForId="siErrorTransactionKeyGlobal" [(ngModel)]="selectedErrorTransaction" [id]="'siErrorTransactionKeyGlobal'"
+                #transactionErrorSelect>
+                <ng-template ng-option-tmp let-item='item'>
+                  <div class="d-inline-flex flex-column">
+                    {{item.siErrorTransactionKey}}
+                    <div class="d-flex flex-row">
+                      <div class='badge bg-light border border-1 border-secondary text-body-secondary me-2'> {{item.businessFlow}} </div>
+                      <span class='badge bg-light border border-1 border-secondary text-body-secondary'> {{item.createTs}} </span>
+                    </div>
+                  </div>
+                </ng-template>
+              </ng-select>
+            </div>
+          </div>
+        </div>
+        <div class='ms-auto'>
+          <button type="button" class="reset__button mx-2" (click)="clearFilter()" id="clearFilterGlobal"> <i
+          class="fa-solid fa-filter-circle-xmark"></i> Clear filters </button>
+        </div>
+      </div>
+    }
+    @for (widgetGroup of topSummary; track widgetGroup; let i = $index) {
+      <div class="m-3">
+        <div class="group-title ms-3 my-1">
+          <h2 class="font-size--22 font-weight--600">
+            {{widgetGroup.title}}
+          </h2>
+        </div>
+        <div class='widget-container widget__stats my-3'>
+          @if (widgetGroup.widgetGroupType == widgetType.Card) {
+            @for (widget of widgetGroup.widgets; track widget) {
+              <div class='card-width'>
+                @if (widget.type == widgetType.Card) {
+                  <app-stat-card-widget [label]="widget.title" [value]="widget.data"
+                    [prevStatValue]="widget.subText || 0" [timeFilter]="selectedTimeFilter" [refColumnName]='widget?.colRef' (onClick)="onCardClickFilter($event, 'err_status', widget?.colRef)"
+                    [color]="getStatColor(widget)">{{widget.data}} {{(widget.valueType == widgetValueType.Percent ? '%' :
+                  '')}}</app-stat-card-widget>
+                }
+              </div>
+            }
+          }
+        </div>
+      </div>
+    }
+
+    @if (this.errorDetails) {
+      <div class="m-3">
+        <div class="group-title ms-3 my-1">
+          <h2 class="font-size--22 font-weight--600">
+            {{this.errorDetails.title}}
+          </h2>
+        </div>
+        <div class='widget-container widget__table'>
+          <div class='card-width'>
+            <app-table-widget [dataSource]="errorDetails.data" [title]="errorDetails.title"
+              [tableSettings]="tableOptions.columns" [paginationOptions]="tableOptions.paginationOptions"
+              [id]="'serDetails'" (onPageChange)="onPaginationAction($event)" (onPageSizeChange)="onPaginationAction($event)">
+            </app-table-widget>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+
+  <ng-template #statusTemplate let-data="data">
+    <strong class="status__chip"
+      [ngClass]="{'success': data === 'SentToPublisher', 'warning': data === 'SendError', 'info': data === 'Received'}">
+    {{ data}} </strong>
+  </ng-template>
+  <ng-template #rowDetails let-data>
+    <div class="col-12 p-3">
+      <div class="col-12 d-flex modal__heading justify-content-between">
+        <div class="font-size--18 font-weight--500 modal__title">More Details: {{data.title}}</div>
+        <button mat-icon-button aria-label="Close" color="primary" (click)="closeModal()" id="modalClose">
+          <i class="bi bi-x-lg"></i>
+        </button>
+      </div>
+      <div class="col-12 modal__body">
+        <div class="col-12 d-flex py-2 pe-2 font-weight--500 font-size--16">
+          <div class="col-5">
+            Column
+          </div>
+          <div class="col-7">
+            Value
+          </div>
+        </div>
+        @for (key of data.keys; track key) {
+          <div class="col-12 d-flex py-2 pe-2">
+            <div class="col-5 text-primary">
+              {{key}}
+            </div>
+            <div class="col-7 text-light-emphasis">
+              @switch (key) {
+                <!-- Case for 'errors' -->
+                @case ('errors') {
+                  <div>
+                    <table class="table table-fixed" aria-label="Error details table">
+                      <thead>
+                        <tr>
+                          <th scope="col">Error Code</th>
+                          <th scope="col">Error Message</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        @for (error of data.rowData[key]; track error) {
+                          <tr>
+                            <td aria-label="Error Code">{{error.ErrorCode}}</td>
+                            <td aria-label="Error Message">{{error.ErrorMessage}}</td>
+                          </tr>
+                        }
+                      </tbody>
+                    </table>
+                  </div>
+                }
+                @case ('errorStatus') {
+                  <div [ngTemplateOutlet]="statusTemplate" [ngTemplateOutletContext]="{ data: data.rowData[key]}">
+                  </div>
+                }
+                @case ('errorTimestamp') {
+                  {{data.rowData[key] | date: 'long'}}
+                }
+                <!-- Default case for other keys -->
+                @default {
+                  {{data.rowData[key]}}
+                }
+              }
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  </ng-template>
+  <ng-template #errorTemplate let-data="data" let-row='row'>
+    <a class="pe-auto" (click)='onTableAction(row)'> View more </a>
+  </ng-template>

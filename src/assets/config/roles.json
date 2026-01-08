@@ -1,0 +1,22 @@
+{
+  "gwt_int_si_gwt_internal": "aad-sip-nj-dev-gwt-internal",
+  "gwt_int_si_opentext_user": "aad-sip-nj-dev-opentext-user",
+  "gwt_int_si_appmetrics_user": "aad-sip-nj-dev-appmetrics-user",
+  "gwt_int_si_datadog_user": "aad-sip-nj-dev-datadog-user",
+  "gwt_int_si_apm_user": "aad-sip-nj-dev-apm-user",
+  "gwt_int_si_prv_admin": "aad-sip-nj-dev-prv-admin,kc-si-nj-dev-prv-admin",
+  "gwt_int_si_mem_admin": "aad-sip-nj-dev-mem-admin,kc-si-nj-dev-mem-admin",
+  "gwt_int_si_prv_app_user": "aad-sip-nj-dev-prv-app-user",
+  "gwt_int_si_mem_app_user": "aad-sip-nj-dev-mem-app-user",
+  "gwt_int_si_appmetrics_prv_user": "aad-sip-nj-dev-appmetrics-prv-user",
+  "gwt_int_si_appmetrics_mem_user": "aad-sip-nj-dev-appmetrics-mem-user",
+  "gwt_int_si_appmetrics_batch_user": "aad-sip-nj-dev-appmetrics-batch-user",
+  "gwt_int_si_appmetrics_batch_mem_user": "aad-sip-nj-dev-appmetrics-batch-mem-user",
+  "gwt_int_si_appmetrics_batch_prv_user": "aad-sip-nj-dev-appmetrics-batch-prv-user",
+  "gwt_int_si_appmetrics_batch_cmm_user": "aad-sip-nj-dev-appmetrics-batch-cmm-user",
+  "gwt_int_si_appmetrics_batch_clm_user": "aad-sip-nj-dev-appmetrics-batch-clm-user",
+  "gwt_int_si_appmetrics_batch_evv_user": "aad-sip-nj-dev-appmetrics-batch-evv-user",
+  "gwt_int_si_transaction_trace_viewer": "aad-sip-nj-dev-transaction-trace-viewer",
+  "gwt_int_si_clinical_dashboard_viewer": "aad-sip-nj-dev-clinical-dashboard-viewer",
+  "gwt_int_si_version_control_viewer": "aad-sip-nj-dev-version-control-viewer"
+}

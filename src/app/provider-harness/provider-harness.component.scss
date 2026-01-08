@@ -1,0 +1,172 @@
+.page-title {
+  font-family: "GraphikTT-Light", Arial, sans-serif;
+  font-weight: 200;
+  padding-bottom: 38px;
+}
+
+::ng-deep .panel-heading.card-header {
+  background-color: #ffffff;
+  color: #2b3a44;
+  font-family: "Poppins", Arial, sans-serif !important;
+  font-weight: 600 !important;
+  padding: 1rem !important;
+}
+
+::ng-deep .panel {
+  .bi-chevron-down {
+    display: none;
+  }
+  .bi-chevron-up {
+    display: block;
+    font-size: 1.5rem;
+  }
+
+  &.panel-open {
+    .bi-chevron-down {
+      display: block;
+      font-size: 1.5rem;
+    }
+    .bi-chevron-up {
+      display: none;
+    }
+    .panel-class {
+      border-top: 2px solid #009681;
+    }
+  }
+}
+
+::ng-deep .panel-class {
+  border-top: 1px solid #ced4da;
+  border-left: 1px solid #ced4da;
+  border-right: 1px solid #ced4da;
+  border-radius: 0;
+  border-collapse: collapse;
+  border-bottom: 1px solid white;
+  margin-bottom: -2px;
+}
+
+hr.solid {
+  border-top: 2px solid #999;
+}
+
+.title {
+  color: #2b3a44;
+  font-family: "GraphikTT", Arial, sans-serif;
+  text-align: left;
+  font-size: 18px;
+  text-decoration: none;
+}
+
+.submit-button {
+  font: normal normal bold 16px Arial, sans-serif;
+  background-color: #2b3a44;
+  color: #01eeae;
+  cursor: pointer;
+  padding-top: 10px;
+  padding-bottom: 10px;
+  padding-right: 30px;
+  padding-left: 30px;
+}
+
+.submit-button:hover {
+  background-color: #00eeae;
+  color: #2b3a44;
+  cursor: pointer;
+}
+
+.login-input {
+  background: #eff0f6;
+  border: none;
+  border-bottom: 1px solid #8e99a8;
+  border-radius: 0;
+  box-shadow: none;
+  outline: none;
+  color: inherit;
+  width: 100%;
+}
+
+::ng-deep .toast-success {
+  background-color: #00eeae !important;
+  color: #2b3a44 !important;
+  margin-bottom: 1rem !important;
+}
+
+.padding {
+  padding-top: 32px !important;
+}
+
+.header-top {
+  padding-left: 115px;
+  padding-right: 115px;
+  padding-top: 54px;
+}
+
+label {
+  font-size: 14px;
+  font-weight: bold;
+  color: #2b3a44;
+}
+@media only screen {
+  @media (max-width: 843px) and (orientation: portrait) {
+    .content {
+      padding: 1rem !important;
+      margin-top: 0px;
+    }
+
+    .form-bg {
+      padding-left: 0;
+      padding-right: 0;
+    }
+
+    .header-top {
+      padding-left: 0;
+      padding-right: 0;
+    }
+
+    .padding-row {
+      padding-left: 0;
+      padding-right: 0;
+    }
+
+    .submit-button {
+      width: 100%;
+    }
+
+    .button-container {
+      display: flex;
+      justify-content: center;
+    }
+  }
+
+  @media (max-width: 844px) and (orientation: landscape) {
+    .content {
+      padding: 1rem !important;
+      margin-top: 0px;
+    }
+
+    .form-bg {
+      padding-left: 0;
+      padding-right: 0;
+    }
+
+    .header-top {
+      padding-left: 0;
+      padding-right: 0;
+    }
+
+    .padding-row {
+      padding-left: 0;
+      padding-right: 0;
+    }
+  }
+  @media (min-width: 699.98px) {
+    .submit-button {
+      width: 50%;
+    }
+    @media (max-width: 1200px) and (orientation: landscape) {
+      .submit-button {
+        width: 100%;
+      }
+    }
+  }
+}

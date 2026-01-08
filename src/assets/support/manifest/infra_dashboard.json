@@ -1,0 +1,80 @@
+[
+  {
+    "type": "summary",
+    "content": [
+      "<div class='snapshot'> <img alt='Kubernetes Platform Overview' src='/assets/support/images/platform/k8s-top-summary.jpg' /> </div>",
+      "This dashboard provides detailed overview of the kubernetes platform infrastructure. The node condition and utilization, cluster utilization, pod utilization, available resources etc."
+    ]
+  },
+  {
+    "question": "Cluster overview",
+    "type": "faq",
+    "content": [
+      "<div class='snapshot'> <img alt='Kubernetes Cluster Overview' src='/assets/support/images/platform/k8s-cluster-overview.jpg' /> </div>",
+      "This section of the dashboard provides on overview of the Kubernetes cluster performance.",
+      "<h1> Number of nodes- </h1>",
+      "<p class='ms-0'>These metrics provide details on number of nodes available within each of the cluster.</p>",
+      "<h1> Full stack Kubernetes nodes - </h1>",
+      "<p class='ms-0'>This metric shows state of each node in the cluster.</p>"
+    ]
+  },
+  {
+    "question": "Pods overview",
+    "type": "faq",
+    "content": [
+      "<div class='snapshot'> <img alt='Kubernetes Pods Overview' src='/assets/support/images/platform/k8s-pod-overview.jpg' /> </div>",
+      "<h1> Running pods- </h1>",
+      "<p class='ms-0'>This metrics lists out each of the nodes running on the cluster.</p>",
+      "<h1> Pods by phase - </h1>",
+      "<p class='ms-0'>This metrics provide counts on the nodes by its current phase, i.e Running, Succeeded, Pending, Failed </p>",
+      "<h1> Failed pods - </h1>",
+      "<p class='ms-0'>This metrics lists out the failed nodes within the cluster.</p>",
+      "<h1> Pending pods - </h1>",
+      "<p class='ms-0'>This metrics lists out the nodes which are in pending phase.</p>"
+    ]
+  },
+  {
+    "question": "Cluster resources",
+    "type": "faq",
+    "content": [
+      "<div class='snapshot'> <img alt='Kubernetes Cluster Resource Overview' src='/assets/support/images/platform/k8s-cluster-resources.jpg' /> </div>",
+      "<h1> CPU Utilization - </h1>",
+      "<div class='snapshot'> <img alt='Kubernetes Cluster CPU Utilization' src='/assets/support/images/platform/k8s-cluster-resources-1.jpg' /> </div>",
+      "<p class='ms-0'> This section of the dashboard shows the summary of CPU cores available for allocation, and also gives information percentage of CPU core currently allocated in the cluster.</p>",
+      "<h1> Memory Utilization - </h1>",
+      "<div class='snapshot'> <img alt='Kubernetes Cluster Memory Utilization' src='/assets/support/images/platform/k8s-cluster-resources-2.jpg' /> </div>",
+      "<p class='ms-0'>  This section of the dashboard shows the summary of overall memory usage within the cluster, it gives the information on the percentage of memory currently allocated within the cluster and also shows the available memory in MiB's</p>"
+    ]
+  },
+  {
+    "question": "Node resources",
+    "type": "faq",
+    "content": [
+      "<div class='snapshot'> <img alt='Kubernetes Node Resource Overview' src='/assets/support/images/platform/k8s-node-resources.jpg' /> </div>",
+      "<h1> Allocatable CPU - </h1>",
+      "<div class='snapshot'> <img alt='Kubernetes Node Allocatable CPU' src='/assets/support/images/platform/k8s-node-resources-1.jpg' /> </div>",
+      "<p class='ms-0'> This section of the dashboard shows the summary of CPU cores available for allocation per node.</p>",
+      "<h1> CPU Requests in % of allocatable - </h1>",
+      "<div class='snapshot'> <img alt='Kubernetes Node CPU Request Percentage' src='/assets/support/images/platform/k8s-node-resources-2.jpg' /> </div>",
+      "<p class='ms-0'>  This section of the dashboard gives information percentage of allocatable CPU cores currently allocated per node. </p>",
+      "<h1>Allocatable Memory </h1>",
+      "<div class='snapshot'> <img alt='Kubernetes Node Allocatable Memory' src='/assets/support/images/platform/k8s-node-resources-3.jpg' /> </div>",
+      "<p class='ms-0'>  This section of the dashboard shows summary of memory available for allocation per node in MiB's</p>",
+      "<h1> Memory Requests in % of allocatable - </h1>",
+      "<div class='snapshot'> <img alt='Kubernetes Node Memory Request Percentage' src='/assets/support/images/platform/k8s-node-resources-4.jpg' /> </div>",
+      "<p class='ms-0'>  This section of the dashboard gives information of the percentage of memory allocated per node.</p>",
+      "<h1> Top 10 CPU usage - </h1>",
+      "<div class='snapshot'> <img alt='Top 10 Kubernetes Nodes by CPU Usage' src='/assets/support/images/platform/k8s-node-resources-5.jpg' /> </div>",
+      "<p class='ms-0'>  This section of the dashboard give information top 10 CPU usage statistics at the node level.</p>",
+      "<h1> Top 10 memory usage - </h1>",
+      "<div class='snapshot'> <img alt='Top 10 Kubernetes Nodes by Memory Usage' src='/assets/support/images/platform/k8s-node-resources-6.jpg' /> </div>",
+      "<p class='ms-0'>  This section of the dashboard give information top 10 Memory usage statistics at the node level.</p>",
+      "<h1> Top 10 disk usage - </h1>",
+      "<div class='snapshot'> <img alt='Top 10 Kubernetes Nodes by Disk Usage' src='/assets/support/images/platform/k8s-node-resources-7.jpg' /> </div>",
+      "<p class='ms-0'>  This section of the dashboard shows the summary of top 10 nodes with highest disk usage statistics at the node level.</p>",
+      "<h1> Top 10 traffic in/out - </h1>",
+      "<div class='snapshot'> <img alt='Top 10 Kubernetes Nodes by Traffic In/Out' src='/assets/support/images/platform/k8s-node-resources-8.jpg' /> </div>",
+      "<p class='ms-0'>  This section of the dashboard shows the summary of top 10 nodes with high traffic, includes both incoming and outgoing traffic.</p>"
+    ]
+  }
+]

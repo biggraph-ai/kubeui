@@ -1,0 +1,73 @@
+[
+  {
+    "question": "",
+    "type": "summary",
+    "content": [
+      "<h1>Overview of APM Dashboard Metrics</h1>",
+      "<div class='snapshot'> <img alt='Overview of APM Dashboard' src='/assets/support/images/platform/apm-overview-1.jpg' /> </div>",
+      "<div>This guide provides a summary of key metrics and visualizations in the APM dashboard.</div>",
+      "<div><strong>Total Request</strong> Includes graphs for Total Requests, Latency, Total Time Spent by Service, and Latency Distribution.</div>",
+      "<div><strong>Latency</strong> Visual summary of CPU usage for a pod using hexagonal icons.</div>",
+      "<div><strong>Service Calls Duration:</strong> Line graph showing service call durations over time.</div>",
+      "<div><strong>Memory Usage</strong> Graph showing latency in seconds and number of requests.</div>",
+      "<div><strong>CPU Usage</strong> Summary of errors across services and environments.</div>"
+    ]
+  },
+  {
+    "question": "Total Requests",
+    "type": "faq",
+    "content": [
+      "<div>This section provides a comprehensive overview of total requests handled by the platform.</div>",
+      "<div class='snapshot'> <img alt='Total Requests Stacked Bar Chart' src='/assets/support/images/platform/apm-section-1.jpg' /> </div>",
+      "<ul>",
+      "<li><strong>Total Requests:</strong> A stacked bar chart showing the number of requests over time based on the selected time frame. This helps in understanding the traffic load on the services under Gainwell Connect Platform.</li>",
+      "</ul>"
+    ]
+  },
+  {
+    "question": "Latency",
+    "type": "faq",
+    "content": [
+      "<div class='snapshot'> <img alt='Latency Graph with Percentiles' src='/assets/support/images/platform/apm-section-2.jpg' /> </div>",
+      "<p>This section provides a visual summary of the latency of a service. The graph shows the latency in seconds on the y-axis and the number of requests on the x-axis. The lines represent a percentile, p99, indicating the latency experienced by 99% of the requests, respectively.</p>",
+      "<p>This information is crucial for understanding the performance and reliability of web services, helping to identify potential bottlenecks and areas for improvement.</p>"
+    ]
+  },
+  {
+    "question": "Service Calls Duration",
+    "type": "faq",
+    "content": [
+      "<div class='snapshot'> <img alt='Service Call Duration Line Graph' src='/assets/support/images/platform/apm-section-3.jpg' /> </div>",
+      "<p>This section provides a visual summary of the duration of service calls over time. The line graph shows the duration in seconds on the y-axis and time on the x-axis. The spikes in the graph indicate variations in service call durations.</p>",
+      "<p>This information is crucial for identifying performance issues and patterns in system behavior.</p>"
+    ]
+  },
+  {
+    "question": "Memory Usage",
+    "type": "faq",
+    "content": [
+      "<div class='snapshot'> <img alt='Memory Usage Line Graph' src='/assets/support/images/platform/apm-section-4.jpg' /> </div>",
+      "<p>This section provides a visual summary of the memory usage over time. The line graph shows the memory used in MiB on the y-axis and time frame on the x-axis. The spikes in the graph indicate variations in memory usage.</p>",
+      "<p>Each line represents an individual service's memory utilization, This information is crucial for identifying performance issues and patterns in system behavior.</p>"
+    ]
+  },
+  {
+    "question": "CPU Usage",
+    "type": "faq",
+    "content": [
+      "<div class='snapshot'> <img alt='CPU Usage Line Graph' src='/assets/support/images/platform/apm-section-5.jpg' /> </div>",
+      "<p>This section provides a visual summary of the CPU usage over time. The line graph shows the CPU mCores used on the y-axis and time frame on the x-axis. The spikes in the graph indicate variations in CPU usage.</p>",
+      "<p>Each line represents an individual service's CPU utilization, This information is crucial for identifying performance issues and patterns in system behavior.</p>"
+    ]
+  },
+  {
+    "question": "How to Interpret the Graphs",
+    "type": "faq",
+    "content": [
+      "<p>Bar Charts: The height of each bar represents the value of the metric being measured. Taller bars indicate higher values.</p>",
+      "<div class='snapshot'> <img alt='APM Bar Chart Example' src='/assets/support/images/platform/apm-bar.jpg' /> </div>",
+      "<p>Line Charts: The position of each point on the line represents the value of the metric at a specific time. Higher points indicate higher values.</p>",
+      "<div class='snapshot'> <img alt='APM Line Chart Example' src='/assets/support/images/platform/apm-line.jpg' /> </div>"
+    ]
+  }
+]
